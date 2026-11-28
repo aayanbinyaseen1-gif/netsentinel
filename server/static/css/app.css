@@ -485,13 +485,15 @@ tr.expand td { background: rgba(4, 12, 18, 0.5) !important; cursor: default; whi
 
 /* ---------------- popover / toasts ---------------- */
 .popover {
-  position: absolute; top: 54px; right: 26px; width: min(460px, calc(100vw - 32px)); z-index: 30;
+  /* lives at the top level of <body> with its own layer, so the glass panels can never paint over it */
+  position: fixed; top: 58px; right: 26px; width: min(460px, calc(100vw - 32px)); z-index: 30;
+  max-height: calc(100vh - 76px); overflow-y: auto; transform: translateZ(0); backdrop-filter: blur(18px);
   background: linear-gradient(180deg, rgba(16, 38, 52, 0.98), rgba(9, 23, 33, 0.98));
   border: 1px solid var(--edge-strong); border-radius: var(--r-lg); padding: 18px;
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
   display: none;
 }
-.popover.is-open { display: block; animation: pop 0.18s ease-out; }
+.popover.is-open { display: block; }   /* no entrance animation: it made Chrome paint the glass panels over the popover */
 .popover h3 { margin: 0 0 4px; font-size: var(--t-md); }
 .popover .tabs { display: flex; gap: 6px; margin: 10px 0 14px; }
 .popover .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; font-size: var(--t-sm); color: var(--ink-2); }

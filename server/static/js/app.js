@@ -197,10 +197,16 @@ async function fillLauncher() {
       : r.kind === "health" ? "Network health" : "Other recordings";
     groups[g].push(r);
   }
+  groups["Demos"].sort((a, b) => (b.name === "demo_mixed") - (a.name === "demo_mixed"));   // the attack demo first
   const nice = { demo_mixed: "Office day with four attacks (3 min)", demo_health: "Speed test through five network conditions (2 min)" };
   $("#rec-select").innerHTML = Object.entries(groups).filter(([, v]) => v.length).map(([g, v]) =>
     `<optgroup label="${esc(g)}">${v.map((r) => `<option value="${esc(r.path)}">${esc(nice[r.name] || r.name.replaceAll("_", " "))}${r.incidents.length && !nice[r.name] ? ` (${esc(r.incidents.join(", "))})` : ""}</option>`).join("")}</optgroup>`).join("");
   const ifs = s.interfaces && s.interfaces.length ? s.interfaces : ["lo0", "en0"];
+  try {
+    const lab = await api("/api/lab", { noRun: true });
+    $("#lab-state").textContent = lab.ready ? "(only between 10.10.x.x addresses on this Mac)" : "(run ./lab/setup_lab.sh first)";
+    $$("#lab-actions .chip").forEach((c) => (c.disabled = !lab.ready));
+  } catch (_) { /* server without the lab endpoint */ }
   $("#iface-select").innerHTML = ifs.map((i) => `<option${i === "lo0" ? " selected" : ""}>${esc(i)}</option>`).join("");
 }
 
@@ -221,7 +227,9 @@ $$("#session-pop [data-mode]").forEach((b) => b.addEventListener("click", () => 
 }));
 $("#start-btn").addEventListener("click", async () => {
   const body = mode === "live"
-    ? { mode: "live", iface: $("#iface-select").value, bpf: $("#bpf-input").value.trim(), learn: +$("#learn-input").value || 0 }
+    ? { mode: "live", iface: $("#iface-select").value,
+        bpf: $("#bpf-input").value.trim() || ($("#iface-select").value === "lo0" ? "net 10.10.0.0/16" : ""),
+        learn: +$("#learn-input").value || 0 }
     : { mode: "replay", recording: $("#rec-select").value, speed: +$("#speed-select").value };
   $("#start-btn").disabled = true;
   try {
@@ -236,6 +244,16 @@ $("#start-btn").addEventListener("click", async () => {
     pollSensor();
   }
 });
+$$("#lab-actions .chip").forEach((c) => c.addEventListener("click", async () => {
+  const log = $("#sensor-log");
+  log.hidden = false;
+  try {
+    await api("/api/lab/run", { body: { kind: c.dataset.kind }, noRun: true });
+    log.textContent = `Started: ${c.textContent}. Watch the Overview.`;
+  } catch (e) {
+    log.textContent = `Could not start ${c.textContent}: ${e.message}`;
+  }
+}));
 $("#stop-btn").addEventListener("click", async () => {
   await api("/api/sensor/stop", { body: {}, noRun: true });
   pollSensor();

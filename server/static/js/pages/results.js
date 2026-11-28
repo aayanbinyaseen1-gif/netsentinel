@@ -62,6 +62,8 @@ export async function mount(el) {
         <p class="muted" style="font-size:13px;margin:10px 0 0">Each row is the condition we created; each column what the analyzer concluded.</p></section>
     </div>
 
+    ${d.live ? livePanel(d.live) : ""}
+
     <section class="panel">
       <div class="panel-head"><h2>Attack timelines</h2><span class="note">every test run, the real attack against the alerts each detector raised</span></div>
       <div class="legend-row" style="margin-bottom:8px"><span class="l-truth">Real attack</span><span class="l-benign">Large legitimate download</span><span class="l-rule">Rule alert</span><span class="l-stat">Statistical alert</span></div>
@@ -96,6 +98,22 @@ export async function mount(el) {
   drawDelay(pd);
   $("#swim").innerHTML = swimlanes(runs);
   setupPlayground(d);
+}
+
+function livePanel(L) {
+  const card = (det, name) => {
+    const r = L.results[det];
+    const k = r.incidents.filter((i) => i.detected).length;
+    return `<div class="tile"><div class="k">${name}</div><div class="row"><div>${k} of ${r.incidents.length}<small>attacks caught</small></div>
+      <div style="color:${r.false_alerts.length ? "var(--amber)" : "inherit"}">${r.false_alerts.length}<small>false alerts</small></div></div></div>`;
+  };
+  const run = { name: "live test", kind: "attack", start: L.start, duration: L.duration, incidents: L.incidents, alerts: L.alerts, benign: [] };
+  return `<section class="panel">
+    <div class="panel-head"><h2>Live loopback lab</h2><span class="note">real packets from the macOS kernel, captured on lo0, ${esc(L.generated)}</span></div>
+    <div class="stat-tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))">${card("rule", "Rule-based")}${card("statistical", "Statistical")}${card("combined", "Both together")}</div>
+    <div style="margin-top:14px">${swimlanes([run])}</div>
+    <p class="muted" style="font-size:13px;margin:8px 0 0">The statistical baseline here was learned from a separate clean live capture (${esc(L.baseline.source)}).</p>
+  </section>`;
 }
 
 function tile(k, f, sub) {
@@ -196,7 +214,7 @@ function swimlanes(runs, opts = {}) {
   s += `</g>`;
   rs.forEach((r, i) => {
     const y = top + i * (laneH + gap);
-    const nm = r.kind === "attack" ? `${ATTACK_NAMES[r.attack]}, ${r.level} ${r.name.at(-1)}` : r.name.replace("_", " ");
+    const nm = r.kind === "attack" && r.attack ? `${ATTACK_NAMES[r.attack]}, ${r.level} ${r.name.at(-1)}` : r.name.replaceAll("_", " ");
     s += `<text class="lane-label" x="${labelW - 10}" y="${y + 13}" text-anchor="end">${esc(nm)}</text>`;
     s += `<rect class="lane-bg" x="${labelW}" y="${y}" width="${W - labelW - 10}" height="${laneH}" rx="3"/>`;
     for (const inc of r.incidents) {

@@ -461,6 +461,30 @@ def create_app(db_path=None, api_key=None, port=5050):
         sensor.stop()
         return jsonify(sensor.status())
 
+    # ---------------- live loopback lab (traffic stays on lo0, see lab/live.py) ----------------
+    lab_procs = []
+
+    @app.post("/api/lab/run")
+    def lab_run():
+        from lab.live import lab_ready
+        kind = (request.get_json(force=True) or {}).get("kind")
+        if kind not in ("scan", "burst", "brute", "flood", "normal", "goodput"):
+            return jsonify(error="unknown lab action"), 400
+        missing = lab_ready()
+        if missing:
+            return jsonify(error=f"The loopback lab is not set up (missing {', '.join(missing)}). "
+                                 "Run ./lab/setup_lab.sh in a terminal first."), 409
+        args = [sys.executable, "-m", "lab.live", "run", kind] + (["--seconds", "60"] if kind == "normal" else [])
+        lab_procs.append(subprocess.Popen(args, cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+        return jsonify(ok=True, kind=kind)
+
+    @app.get("/api/lab")
+    def lab_status():
+        from lab.live import lab_ready
+        missing = lab_ready()
+        running = sum(1 for p in lab_procs if p.poll() is None)
+        return jsonify(ready=not missing, missing=missing, running=running)
+
     @app.get("/api/config")
     def config():
         from sensor.config import SensorConfig

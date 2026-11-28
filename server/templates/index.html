@@ -40,35 +40,40 @@
       <button class="btn" id="session-btn" aria-haspopup="dialog" aria-expanded="false">
         <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg><span>Start a session</span></button>
     </header>
-
-    <div class="popover" id="session-pop" role="dialog" aria-label="Start a session">
-      <h3>Start a sensor session</h3>
-      <p class="muted" style="margin:0;font-size:13.5px">The sensor runs as a separate program and reports here over HTTP, exactly as it would from another machine.</p>
-      <div class="tabs chips" role="tablist">
-        <button class="chip is-on" data-mode="replay" role="tab">Replay a recording</button>
-        <button class="chip" data-mode="live" role="tab">Capture live</button>
-      </div>
-      <div data-pane="replay">
-        <div class="field"><label for="rec-select">Recording</label><select class="select" id="rec-select"></select></div>
-        <div class="field"><label for="speed-select">Speed</label>
-          <select class="select" id="speed-select">
-            <option value="1">Real time</option><option value="2">2× faster</option><option value="5">5× faster</option><option value="0">As fast as possible</option>
-          </select></div>
-      </div>
-      <div data-pane="live" hidden>
-        <div class="field"><label for="iface-select">Interface</label><select class="select" id="iface-select"></select></div>
-        <div class="field"><label for="bpf-input">Capture filter (optional)</label><input class="input" id="bpf-input" placeholder="net 10.10.0.0/16"></div>
-        <div class="field"><label for="learn-input">Learn normal traffic first for (seconds, 0 = use saved baseline)</label><input class="input" id="learn-input" type="number" min="0" value="0"></div>
-      </div>
-      <div class="actions">
-        <button class="btn danger" id="stop-btn" hidden>Stop sensor</button>
-        <button class="btn primary" id="start-btn">Start sensor</button>
-      </div>
-      <div class="log" id="sensor-log" hidden></div>
-    </div>
-
     <main id="page" tabindex="-1"></main>
   </div>
+</div>
+
+<div class="popover" id="session-pop" role="dialog" aria-label="Start a session">
+  <h3>Start a sensor session</h3>
+  <p class="muted" style="margin:0;font-size:13.5px">The sensor runs as a separate program and reports here over HTTP, exactly as it would from another machine.</p>
+  <div class="tabs chips" role="tablist">
+    <button class="chip is-on" data-mode="replay" role="tab">Replay a recording</button>
+    <button class="chip" data-mode="live" role="tab">Capture live</button>
+  </div>
+  <div data-pane="replay">
+    <div class="field"><label for="rec-select">Recording</label><select class="select" id="rec-select"></select></div>
+    <div class="field"><label for="speed-select">Speed</label>
+      <select class="select" id="speed-select">
+        <option value="1">Real time</option><option value="2">2× faster</option><option value="5">5× faster</option><option value="0">As fast as possible</option>
+      </select></div>
+  </div>
+  <div data-pane="live" hidden>
+    <div class="field"><label for="iface-select">Interface</label><select class="select" id="iface-select"></select></div>
+    <div class="field"><label for="bpf-input">Capture filter (optional)</label><input class="input" id="bpf-input" placeholder="net 10.10.0.0/16"></div>
+    <div class="field"><label for="learn-input">Learn normal traffic first for (seconds, 0 = use the saved synthetic baseline)</label><input class="input" id="learn-input" type="number" min="0" value="60"></div>
+    <div class="field"><span>Loopback lab traffic <span class="muted" id="lab-state"></span></span>
+      <div class="chips" id="lab-actions">
+        <button class="chip" data-kind="normal">Normal browsing, 60 s</button><button class="chip" data-kind="scan">Port scan</button>
+        <button class="chip" data-kind="burst">Connection flood</button><button class="chip" data-kind="brute">Failed logins</button>
+        <button class="chip" data-kind="flood">Volume flood</button><button class="chip" data-kind="goodput">Speed test, 30 s</button>
+      </div></div>
+  </div>
+  <div class="actions">
+    <button class="btn danger" id="stop-btn" hidden>Stop sensor</button>
+    <button class="btn primary" id="start-btn">Start sensor</button>
+  </div>
+  <div class="log" id="sensor-log" hidden></div>
 </div>
 <div class="drawer-backdrop" id="drawer-backdrop"></div>
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
