@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 00:39:21",
+ "generated": "2026-11-29 01:02:34",
  "config": {
   "syn_timeout": 3.0,
   "tcp_idle": 120.0,
@@ -42,54 +42,39 @@
  "baseline": {
   "stats": {
    "attempts": {
-    "mean": 0.6483649300773753,
-    "std": 0.8900104928025693
+    "mean": 0.6423212290624888,
+    "std": 0.8903275213095556
    },
    "failures": {
-    "mean": 0.0037014947527973475,
-    "std": 0.05485383435360043
+    "mean": 0.004912340582539905,
+    "std": 0.0633070824726422
    },
    "bytes": {
-    "mean": 8.510257704267813,
-    "std": 2.7032206415675333
+    "mean": 8.502049377227916,
+    "std": 2.7578740829378887
    }
   },
-  "samples": 7805,
+  "samples": 7822,
   "source": "6 clean synthetic training runs",
   "transform": "log",
   "hosts": {
-   "192.168.10.1": {
-    "n": 732,
-    "attempts": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 6.020334961738736,
-     "std": 0.5719935179954204
-    }
-   },
    "192.168.10.15": {
-    "n": 422,
+    "n": 404,
     "attempts": {
-     "mean": 1.5511100538157694,
-     "std": 0.6445745937792906
+     "mean": 1.5247008098571573,
+     "std": 0.6338007773507832
     },
     "failures": {
-     "mean": 0.06846011029759072,
-     "std": 0.2265663614849677
+     "mean": 0.09510972286293841,
+     "std": 0.26301895839297135
     },
     "bytes": {
-     "mean": 7.687743576634689,
-     "std": 1.601752908977545
+     "mean": 7.563653253268669,
+     "std": 1.6657557262349423
     }
    },
-   "13.107.42.14": {
-    "n": 565,
+   "192.168.10.1": {
+    "n": 734,
     "attempts": {
      "mean": 0.0,
      "std": 0.0
@@ -99,12 +84,12 @@
      "std": 0.0
     },
     "bytes": {
-     "mean": 12.158960113298772,
-     "std": 1.277999586531371
+     "mean": 6.007728687472425,
+     "std": 0.57963540674447
     }
    },
    "104.16.132.229": {
-    "n": 614,
+    "n": 637,
     "attempts": {
      "mean": 0.0,
      "std": 0.0
@@ -114,192 +99,42 @@
      "std": 0.0
     },
     "bytes": {
-     "mean": 12.232985678556897,
-     "std": 1.3077039048835497
+     "mean": 12.320428836177376,
+     "std": 1.229825748614877
     }
    },
    "192.168.10.16": {
-    "n": 402,
+    "n": 399,
     "attempts": {
-     "mean": 1.593656616907108,
-     "std": 0.622046911546954
+     "mean": 1.5999893445813225,
+     "std": 0.6465846870917423
     },
     "failures": {
      "mean": 0.0,
      "std": 0.0
     },
     "bytes": {
-     "mean": 7.960139587754223,
-     "std": 1.3663989548763886
-    }
-   },
-   "192.168.10.12": {
-    "n": 408,
-    "attempts": {
-     "mean": 1.604043738295059,
-     "std": 0.7105580186964461
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 8.245771813537553,
-     "std": 1.6030751513213501
+     "mean": 7.962290589133034,
+     "std": 1.4171098054460747
     }
    },
    "192.168.10.13": {
-    "n": 731,
+    "n": 734,
     "attempts": {
-     "mean": 0.8956788188942899,
-     "std": 0.9449732981942399
+     "mean": 0.8589197204993367,
+     "std": 0.958495244479362
     },
     "failures": {
      "mean": 0.0,
      "std": 0.0
     },
     "bytes": {
-     "mean": 7.074881078324267,
-     "std": 1.4760628995248617
-    }
-   },
-   "192.168.10.18": {
-    "n": 384,
-    "attempts": {
-     "mean": 1.663720477744191,
-     "std": 0.6434035250296251
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 8.115891182167232,
-     "std": 1.3792659222817156
-    }
-   },
-   "192.168.10.5": {
-    "n": 364,
-    "attempts": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 10.529849912229453,
-     "std": 0.8633938911120392
-    }
-   },
-   "192.168.10.14": {
-    "n": 362,
-    "attempts": {
-     "mean": 1.528546868837124,
-     "std": 0.686038901121933
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 7.796074685764522,
-     "std": 1.5133448006656813
-    }
-   },
-   "192.168.10.11": {
-    "n": 438,
-    "attempts": {
-     "mean": 1.6506834860350392,
-     "std": 0.6441169545879694
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 8.014989278499955,
-     "std": 1.3748161901185827
-    }
-   },
-   "192.168.10.7": {
-    "n": 725,
-    "attempts": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 5.743799311930559,
-     "std": 0.34795879665707924
-    }
-   },
-   "162.159.200.1": {
-    "n": 355,
-    "attempts": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 4.690874960532278,
-     "std": 0.31282436458948987
-    }
-   },
-   "192.168.10.17": {
-    "n": 353,
-    "attempts": {
-     "mean": 1.5322289457641167,
-     "std": 0.6787389210058912
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 7.78926552324772,
-     "std": 1.536366934752574
-    }
-   },
-   "185.199.108.153": {
-    "n": 320,
-    "attempts": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 11.568525562745274,
-     "std": 1.2902194472751738
-    }
-   },
-   "142.250.74.46": {
-    "n": 309,
-    "attempts": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 11.604202181602703,
-     "std": 1.2335398961064354
+     "mean": 7.001828085858117,
+     "std": 1.4788099458164181
     }
    },
    "151.101.1.69": {
-    "n": 252,
+    "n": 247,
     "attempts": {
      "mean": 0.0,
      "std": 0.0
@@ -309,12 +144,177 @@
      "std": 0.0
     },
     "bytes": {
-     "mean": 11.364911153088219,
-     "std": 1.0978440262755937
+     "mean": 11.778930777867467,
+     "std": 1.4232592521368315
+    }
+   },
+   "192.168.10.12": {
+    "n": 411,
+    "attempts": {
+     "mean": 1.6056054169639344,
+     "std": 0.7201191692527174
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 8.55374449234877,
+     "std": 1.5855125379180546
+    }
+   },
+   "192.168.10.18": {
+    "n": 376,
+    "attempts": {
+     "mean": 1.591204134652509,
+     "std": 0.6890127181918031
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 7.924681193791127,
+     "std": 1.5093203308038523
+    }
+   },
+   "192.168.10.5": {
+    "n": 362,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 10.53339585215175,
+     "std": 0.859452474070117
+    }
+   },
+   "162.159.200.1": {
+    "n": 375,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 4.636946385255577,
+     "std": 0.2729955200834094
+    }
+   },
+   "192.168.10.11": {
+    "n": 449,
+    "attempts": {
+     "mean": 1.6431164531621827,
+     "std": 0.6991091771409915
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 7.966265738352592,
+     "std": 1.4762457247696217
+    }
+   },
+   "192.168.10.7": {
+    "n": 729,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 5.747448951906045,
+     "std": 0.3539607944674692
+    }
+   },
+   "192.168.10.14": {
+    "n": 371,
+    "attempts": {
+     "mean": 1.528727345543418,
+     "std": 0.6552736305745084
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 7.804302732091126,
+     "std": 1.4799017631686737
+    }
+   },
+   "142.250.74.46": {
+    "n": 578,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 11.905398270801877,
+     "std": 1.2074952724872792
+    }
+   },
+   "192.168.10.17": {
+    "n": 367,
+    "attempts": {
+     "mean": 1.5703024238204042,
+     "std": 0.6584714982598264
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 7.896482938174962,
+     "std": 1.4719391751727455
+    }
+   },
+   "185.199.108.153": {
+    "n": 250,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 11.890171202921158,
+     "std": 1.076250223867003
+    }
+   },
+   "13.107.42.14": {
+    "n": 288,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 11.73399166242338,
+     "std": 1.2115345821412313
     }
    },
    "192.168.10.9": {
-    "n": 37,
+    "n": 49,
     "attempts": {
      "mean": 0.0,
      "std": 0.0
@@ -324,12 +324,12 @@
      "std": 0.0
     },
     "bytes": {
-     "mean": 4.155228254853373,
-     "std": 0.28546792171349766
+     "mean": 4.160887504966418,
+     "std": 0.28835993265228804
     }
    },
    "192.168.10.6": {
-    "n": 32,
+    "n": 62,
     "attempts": {
      "mean": 0.0,
      "std": 0.0
@@ -339,8 +339,8 @@
      "std": 0.0
     },
     "bytes": {
-     "mean": 15.25088040919519,
-     "std": 0.8873787502245969
+     "mean": 14.828033493028254,
+     "std": 0.8808447554486627
     }
    }
   }
@@ -449,9 +449,9 @@
     "flood": 0.3839282989501953,
     "flood/medium": 0.3839282989501953
    },
-   "fpr": 0.00018456995201181247,
+   "fpr": 0.00018416206261510129,
    "fp_units": 1,
-   "benign_units": 5418,
+   "benign_units": 5430,
    "normal_run_fpr": 0.125,
    "normal_runs_with_alerts": [
     "normal_5"
@@ -521,14 +521,14 @@
    "delay_mean": {
     "scan": 0.8405907154083252,
     "scan/strong": 0.2397669553756714,
-    "all": 2.246065545082092,
+    "all": 2.4460655450820923,
     "scan/medium": 1.441414475440979,
     "burst": 1.133647084236145,
     "burst/strong": 1.133647084236145,
     "brute": 4.249669551849365,
     "brute/strong": 4.249669551849365,
-    "flood": 4.165829658508301,
-    "flood/strong": 4.165829658508301
+    "flood": 5.165829658508301,
+    "flood/strong": 5.165829658508301
    },
    "delay_median": {
     "scan": 0.8207062482833862,
@@ -539,28 +539,28 @@
     "burst/strong": 1.133647084236145,
     "brute": 4.249669551849365,
     "brute/strong": 4.249669551849365,
-    "flood": 4.165829658508301,
-    "flood/strong": 4.165829658508301
+    "flood": 5.165829658508301,
+    "flood/strong": 5.165829658508301
    },
    "decay_mean": {
     "scan": 5.1867005825042725,
     "scan/strong": 5.7449791431427,
-    "all": 4.466745829582214,
+    "all": 4.366745829582214,
     "scan/medium": 4.628422021865845,
     "burst": 4.654449462890625,
     "burst/strong": 4.654449462890625,
     "brute": 6.1397329568862915,
     "brute/strong": 6.1397329568862915,
-    "flood": 1.1661455631256104,
-    "flood/strong": 1.1661455631256104
+    "flood": 0.6661455631256104,
+    "flood/strong": 0.6661455631256104
    },
-   "fpr": 0.0,
-   "fp_units": 0,
-   "benign_units": 5418,
+   "fpr": 0.00018416206261510129,
+   "fp_units": 1,
+   "benign_units": 5430,
    "normal_run_fpr": 0.0,
    "normal_runs_with_alerts": [],
-   "false_alerts": 0,
-   "false_alerts_per_hour": 0.0
+   "false_alerts": 1,
+   "false_alerts_per_hour": 0.9375
   },
   "combined": {
    "detector": "combined",
@@ -624,7 +624,7 @@
    "delay_mean": {
     "scan": 22.561915000279743,
     "scan/strong": 0.05064749717712402,
-    "all": 15.57249465584755,
+    "all": 15.69749465584755,
     "scan/medium": 1.441414475440979,
     "scan/low": 66.19368302822113,
     "burst": 0.8933080434799194,
@@ -632,14 +632,14 @@
     "brute": 23.22594577074051,
     "brute/strong": 4.249669551849365,
     "brute/medium": 42.20222198963165,
-    "flood": 4.774506330490112,
-    "flood/strong": 4.165829658508301,
+    "flood": 5.274506330490112,
+    "flood/strong": 5.165829658508301,
     "flood/medium": 5.383183002471924
    },
    "delay_median": {
     "scan": 1.441414475440979,
     "scan/strong": 0.05064749717712402,
-    "all": 4.165829658508301,
+    "all": 5.165829658508301,
     "scan/medium": 1.441414475440979,
     "scan/low": 66.19368302822113,
     "burst": 0.8933080434799194,
@@ -647,8 +647,8 @@
     "brute": 23.509111523628235,
     "brute/strong": 4.249669551849365,
     "brute/medium": 42.20222198963165,
-    "flood": 4.767327785491943,
-    "flood/strong": 4.165829658508301,
+    "flood": 5.267327785491943,
+    "flood/strong": 5.165829658508301,
     "flood/medium": 5.383183002471924
    },
    "decay_mean": {
@@ -665,15 +665,15 @@
     "flood": 0.3839282989501953,
     "flood/medium": 0.3839282989501953
    },
-   "fpr": 0.00018456995201181247,
-   "fp_units": 1,
-   "benign_units": 5418,
+   "fpr": 0.00036832412523020257,
+   "fp_units": 2,
+   "benign_units": 5430,
    "normal_run_fpr": 0.125,
    "normal_runs_with_alerts": [
     "normal_5"
    ],
-   "false_alerts": 1,
-   "false_alerts_per_hour": 0.9375
+   "false_alerts": 2,
+   "false_alerts_per_hour": 1.875
   }
  },
  "per_run": {
@@ -688,21 +688,21 @@
    "normal_2": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 156,
+    "benign_units": 153,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_3": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 163,
+    "benign_units": 166,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_4": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 171,
+    "benign_units": 172,
     "fp_units": 0,
     "alerts": 0
    },
@@ -716,28 +716,28 @@
       "explanation": "192.168.10.6 sent more than 1.00 MB/s for 13 seconds in a row (limit 5 s). Average 1.55 MB/s, peak 1.56 MB/s. Main destination 192.168.10.12:56121 (100% of this second's bytes)."
      }
     ],
-    "benign_units": 180,
+    "benign_units": 179,
     "fp_units": 1,
     "alerts": 1
    },
    "normal_6": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 164,
+    "benign_units": 171,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_7": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 170,
+    "benign_units": 171,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_8": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 172,
+    "benign_units": 168,
     "fp_units": 0,
     "alerts": 0
    },
@@ -756,7 +756,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 172,
+    "benign_units": 170,
     "fp_units": 0,
     "alerts": 2
    },
@@ -775,7 +775,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 160,
+    "benign_units": 158,
     "fp_units": 0,
     "alerts": 2
    },
@@ -794,7 +794,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 162,
+    "benign_units": 163,
     "fp_units": 0,
     "alerts": 2
    },
@@ -813,7 +813,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 160,
+    "benign_units": 163,
     "fp_units": 0,
     "alerts": 2
    },
@@ -831,7 +831,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 180,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 1
    },
@@ -849,7 +849,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 172,
+    "benign_units": 174,
     "fp_units": 0,
     "alerts": 2
    },
@@ -867,7 +867,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 160,
+    "benign_units": 161,
     "fp_units": 0,
     "alerts": 1
    },
@@ -885,7 +885,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 169,
+    "benign_units": 170,
     "fp_units": 0,
     "alerts": 1
    },
@@ -899,7 +899,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 174,
+    "benign_units": 169,
     "fp_units": 0,
     "alerts": 0
    },
@@ -913,7 +913,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 179,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 0
    },
@@ -927,7 +927,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 170,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 0
    },
@@ -941,7 +941,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 168,
+    "benign_units": 166,
     "fp_units": 0,
     "alerts": 0
    },
@@ -959,7 +959,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 162,
+    "benign_units": 167,
     "fp_units": 0,
     "alerts": 1
    },
@@ -977,7 +977,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 172,
+    "benign_units": 180,
     "fp_units": 0,
     "alerts": 1
    },
@@ -995,7 +995,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 186,
+    "benign_units": 188,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1027,7 +1027,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 164,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1041,7 +1041,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 173,
+    "benign_units": 176,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1059,7 +1059,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 174,
+    "benign_units": 169,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1077,7 +1077,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 179,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1095,7 +1095,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 166,
+    "benign_units": 165,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1127,7 +1127,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 163,
+    "benign_units": 165,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1141,7 +1141,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 161,
+    "benign_units": 165,
     "fp_units": 0,
     "alerts": 0
    }
@@ -1157,49 +1157,49 @@
    "normal_2": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 156,
+    "benign_units": 153,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_3": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 163,
+    "benign_units": 166,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_4": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 171,
+    "benign_units": 172,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_5": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 180,
+    "benign_units": 179,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_6": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 164,
+    "benign_units": 171,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_7": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 170,
+    "benign_units": 171,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_8": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 172,
+    "benign_units": 168,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1218,7 +1218,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 172,
+    "benign_units": 170,
     "fp_units": 0,
     "alerts": 2
    },
@@ -1237,7 +1237,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 160,
+    "benign_units": 158,
     "fp_units": 0,
     "alerts": 2
    },
@@ -1255,7 +1255,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 162,
+    "benign_units": 163,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1273,7 +1273,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 160,
+    "benign_units": 163,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1287,7 +1287,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 180,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1301,7 +1301,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 172,
+    "benign_units": 174,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1319,7 +1319,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 160,
+    "benign_units": 161,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1337,7 +1337,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 169,
+    "benign_units": 170,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1351,7 +1351,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 174,
+    "benign_units": 169,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1365,7 +1365,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 179,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1379,7 +1379,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 170,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1393,7 +1393,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 168,
+    "benign_units": 166,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1410,10 +1410,17 @@
       "decay": 4.412114143371582
      }
     ],
-    "false_alerts": [],
-    "benign_units": 162,
-    "fp_units": 0,
-    "alerts": 1
+    "false_alerts": [
+     {
+      "type": "stat_attempts",
+      "src": "192.168.10.14",
+      "detected_ts": 1775909260.0,
+      "explanation": "192.168.10.14: 33.0 attempts in the last 5 s. Compared with this host's own normal (learned from 371 of its seconds of clean traffic): typically about 3.6 attempts, and the normal range ends at 31.9 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.0 > 3."
+     }
+    ],
+    "benign_units": 167,
+    "fp_units": 1,
+    "alerts": 2
    },
    "brute_strong_2": {
     "incidents": [
@@ -1429,7 +1436,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 172,
+    "benign_units": 180,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1443,7 +1450,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 186,
+    "benign_units": 188,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1471,7 +1478,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 164,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1485,7 +1492,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 173,
+    "benign_units": 176,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1498,12 +1505,12 @@
       "alert_types": [
        "stat_bytes"
       ],
-      "delay": 4.138904809951782,
+      "delay": 5.138904809951782,
       "decay": 1.1392207145690918
      }
     ],
     "false_alerts": [],
-    "benign_units": 174,
+    "benign_units": 169,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1516,12 +1523,12 @@
       "alert_types": [
        "stat_bytes"
       ],
-      "delay": 4.192754507064819,
-      "decay": 1.193070411682129
+      "delay": 5.192754507064819,
+      "decay": 0.1930704116821289
      }
     ],
     "false_alerts": [],
-    "benign_units": 179,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1535,7 +1542,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 166,
+    "benign_units": 165,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1563,7 +1570,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 163,
+    "benign_units": 165,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1577,7 +1584,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 161,
+    "benign_units": 165,
     "fp_units": 0,
     "alerts": 0
    }
@@ -1593,21 +1600,21 @@
    "normal_2": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 156,
+    "benign_units": 153,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_3": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 163,
+    "benign_units": 166,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_4": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 171,
+    "benign_units": 172,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1621,28 +1628,28 @@
       "explanation": "192.168.10.6 sent more than 1.00 MB/s for 13 seconds in a row (limit 5 s). Average 1.55 MB/s, peak 1.56 MB/s. Main destination 192.168.10.12:56121 (100% of this second's bytes)."
      }
     ],
-    "benign_units": 180,
+    "benign_units": 179,
     "fp_units": 1,
     "alerts": 1
    },
    "normal_6": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 164,
+    "benign_units": 171,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_7": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 170,
+    "benign_units": 171,
     "fp_units": 0,
     "alerts": 0
    },
    "normal_8": {
     "incidents": [],
     "false_alerts": [],
-    "benign_units": 172,
+    "benign_units": 168,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1663,7 +1670,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 172,
+    "benign_units": 170,
     "fp_units": 0,
     "alerts": 4
    },
@@ -1684,7 +1691,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 160,
+    "benign_units": 158,
     "fp_units": 0,
     "alerts": 4
    },
@@ -1704,7 +1711,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 162,
+    "benign_units": 163,
     "fp_units": 0,
     "alerts": 3
    },
@@ -1724,7 +1731,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 160,
+    "benign_units": 163,
     "fp_units": 0,
     "alerts": 3
    },
@@ -1742,7 +1749,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 180,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1760,7 +1767,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 172,
+    "benign_units": 174,
     "fp_units": 0,
     "alerts": 2
    },
@@ -1779,7 +1786,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 160,
+    "benign_units": 161,
     "fp_units": 0,
     "alerts": 2
    },
@@ -1798,7 +1805,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 169,
+    "benign_units": 170,
     "fp_units": 0,
     "alerts": 2
    },
@@ -1812,7 +1819,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 174,
+    "benign_units": 169,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1826,7 +1833,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 179,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1840,7 +1847,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 170,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1854,7 +1861,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 168,
+    "benign_units": 166,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1872,10 +1879,17 @@
       "decay": 55.41211414337158
      }
     ],
-    "false_alerts": [],
-    "benign_units": 162,
-    "fp_units": 0,
-    "alerts": 2
+    "false_alerts": [
+     {
+      "type": "stat_attempts",
+      "src": "192.168.10.14",
+      "detected_ts": 1775909260.0,
+      "explanation": "192.168.10.14: 33.0 attempts in the last 5 s. Compared with this host's own normal (learned from 371 of its seconds of clean traffic): typically about 3.6 attempts, and the normal range ends at 31.9 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.0 > 3."
+     }
+    ],
+    "benign_units": 167,
+    "fp_units": 1,
+    "alerts": 3
    },
    "brute_strong_2": {
     "incidents": [
@@ -1892,7 +1906,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 172,
+    "benign_units": 180,
     "fp_units": 0,
     "alerts": 2
    },
@@ -1910,7 +1924,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 186,
+    "benign_units": 188,
     "fp_units": 0,
     "alerts": 1
    },
@@ -1942,7 +1956,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 164,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1956,7 +1970,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 173,
+    "benign_units": 176,
     "fp_units": 0,
     "alerts": 0
    },
@@ -1970,12 +1984,12 @@
        "high_volume",
        "stat_bytes"
       ],
-      "delay": 4.138904809951782,
+      "delay": 5.138904809951782,
       "decay": null
      }
     ],
     "false_alerts": [],
-    "benign_units": 174,
+    "benign_units": 169,
     "fp_units": 0,
     "alerts": 2
    },
@@ -1989,12 +2003,12 @@
        "high_volume",
        "stat_bytes"
       ],
-      "delay": 4.192754507064819,
+      "delay": 5.192754507064819,
       "decay": null
      }
     ],
     "false_alerts": [],
-    "benign_units": 179,
+    "benign_units": 173,
     "fp_units": 0,
     "alerts": 2
    },
@@ -2012,7 +2026,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 166,
+    "benign_units": 165,
     "fp_units": 0,
     "alerts": 1
    },
@@ -2044,7 +2058,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 163,
+    "benign_units": 165,
     "fp_units": 0,
     "alerts": 0
    },
@@ -2058,7 +2072,7 @@
      }
     ],
     "false_alerts": [],
-    "benign_units": 161,
+    "benign_units": 165,
     "fp_units": 0,
     "alerts": 0
    }
@@ -2070,42 +2084,42 @@
     "param": 0.25,
     "label": "limits \u00d70.25",
     "detection": 1.0,
-    "fpr": 0.08564045773348099,
-    "false_alerts_per_hour": 437.8125
+    "fpr": 0.0856353591160221,
+    "false_alerts_per_hour": 438.75
    },
    {
     "param": 0.4,
     "label": "limits \u00d70.4",
     "detection": 0.9166666666666666,
-    "fpr": 0.024916943521594685,
+    "fpr": 0.024861878453038673,
     "false_alerts_per_hour": 126.5625
    },
    {
     "param": 0.6,
     "label": "limits \u00d70.6",
     "detection": 0.9166666666666666,
-    "fpr": 0.002030269472129937,
+    "fpr": 0.0020257826887661143,
     "false_alerts_per_hour": 10.3125
    },
    {
     "param": 0.8,
     "label": "limits \u00d70.8",
     "detection": 0.75,
-    "fpr": 0.00036913990402362494,
+    "fpr": 0.00036832412523020257,
     "false_alerts_per_hour": 1.875
    },
    {
     "param": 1.0,
     "label": "limits \u00d71",
     "detection": 0.6666666666666666,
-    "fpr": 0.00018456995201181247,
+    "fpr": 0.00018416206261510129,
     "false_alerts_per_hour": 0.9375
    },
    {
     "param": 1.5,
     "label": "limits \u00d71.5",
     "detection": 0.5,
-    "fpr": 0.00018456995201181247,
+    "fpr": 0.00018416206261510129,
     "false_alerts_per_hour": 0.9375
    },
    {
@@ -2135,29 +2149,29 @@
     "param": 1.0,
     "label": "k = 1",
     "detection": 1.0,
-    "fpr": 0.24529346622369877,
-    "false_alerts_per_hour": 1581.5625
+    "fpr": 0.23904235727440148,
+    "false_alerts_per_hour": 1563.75
    },
    {
     "param": 1.5,
     "label": "k = 1.5",
     "detection": 0.8333333333333334,
-    "fpr": 0.09302325581395349,
-    "false_alerts_per_hour": 555.9375
+    "fpr": 0.09116022099447514,
+    "false_alerts_per_hour": 549.375
    },
    {
     "param": 2.0,
     "label": "k = 2",
     "detection": 0.75,
-    "fpr": 0.02011812476928756,
-    "false_alerts_per_hour": 109.6875
+    "fpr": 0.01878453038674033,
+    "false_alerts_per_hour": 104.0625
    },
    {
     "param": 3.0,
     "label": "k = 3",
     "detection": 0.4166666666666667,
-    "fpr": 0.0,
-    "false_alerts_per_hour": 0.0
+    "fpr": 0.00018416206261510129,
+    "false_alerts_per_hour": 0.9375
    },
    {
     "param": 4.0,
@@ -3103,6 +3117,7 @@
    "incidents": [],
    "start": 1766403200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   },
   {
@@ -3113,6 +3128,12 @@
    "incidents": [],
    "start": 1766404200.0,
    "duration": 120,
+   "benign": [
+    {
+     "start": 1766404277.864075,
+     "end": 1766404305.8860867
+    }
+   ],
    "alerts": []
   },
   {
@@ -3123,6 +3144,7 @@
    "incidents": [],
    "start": 1766405200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   },
   {
@@ -3133,6 +3155,7 @@
    "incidents": [],
    "start": 1766406200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   },
   {
@@ -3143,6 +3166,12 @@
    "incidents": [],
    "start": 1766407200.0,
    "duration": 120,
+   "benign": [
+    {
+     "start": 1766407220.6630366,
+     "end": 1766407234.0178182
+    }
+   ],
    "alerts": [
     {
      "type": "high_volume",
@@ -3163,6 +3192,7 @@
    "incidents": [],
    "start": 1766408200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   },
   {
@@ -3173,6 +3203,7 @@
    "incidents": [],
    "start": 1766409200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   },
   {
@@ -3183,6 +3214,12 @@
    "incidents": [],
    "start": 1766410200.0,
    "duration": 120,
+   "benign": [
+    {
+     "start": 1766410268.4293613,
+     "end": 1766410288.4401476
+    }
+   ],
    "alerts": []
   },
   {
@@ -3202,6 +3239,7 @@
    ],
    "start": 1775034200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "failed_connections",
@@ -3225,7 +3263,7 @@
      "type": "stat_attempts",
      "src": "192.168.10.66",
      "detected_ts": 1775034235.0,
-     "explanation": "192.168.10.66: 45.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.9 attempts, and the normal range ends at 26.6 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.6 > 3.",
+     "explanation": "192.168.10.66: 45.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 7822 host-seconds of clean traffic): typically about 0.9 attempts, and the normal range ends at 26.5 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.6 > 3.",
      "detector": "statistical",
      "cleared_ts": 1775034243.0,
      "first_ts": 1775034234.0
@@ -3234,7 +3272,7 @@
      "type": "stat_failures",
      "src": "192.168.10.66",
      "detected_ts": 1775034235.0,
-     "explanation": "192.168.10.66: 45.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 7.6 > 3.",
+     "explanation": "192.168.10.66: 45.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7822 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 7.6 > 3.",
      "detector": "statistical",
      "cleared_ts": 1775034243.0,
      "first_ts": 1775034234.0
@@ -3258,6 +3296,7 @@
    ],
    "start": 1775035200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "failed_connections",
@@ -3272,7 +3311,7 @@
      "type": "stat_attempts",
      "src": "192.168.10.66",
      "detected_ts": 1775035229.0,
-     "explanation": "192.168.10.66: 58.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.9 attempts, and the normal range ends at 26.6 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.9 > 3.",
+     "explanation": "192.168.10.66: 58.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 7822 host-seconds of clean traffic): typically about 0.9 attempts, and the normal range ends at 26.5 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.9 > 3.",
      "detector": "statistical",
      "cleared_ts": 1775035237.0,
      "first_ts": 1775035228.0
@@ -3281,7 +3320,7 @@
      "type": "stat_failures",
      "src": "192.168.10.66",
      "detected_ts": 1775035229.0,
-     "explanation": "192.168.10.66: 59.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 8.2 > 3.",
+     "explanation": "192.168.10.66: 59.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7822 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 8.2 > 3.",
      "detector": "statistical",
      "cleared_ts": 1775035237.0,
      "first_ts": 1775035228.0
@@ -3314,12 +3353,13 @@
    ],
    "start": 1774838200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "stat_failures",
      "src": "192.168.10.66",
      "detected_ts": 1774838232.0,
-     "explanation": "192.168.10.66: 7.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 4.2 > 3.",
+     "explanation": "192.168.10.66: 7.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7822 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 4.1 > 3.",
      "detector": "statistical",
      "cleared_ts": 1774838247.0,
      "first_ts": 1774838230.0
@@ -3361,12 +3401,13 @@
    ],
    "start": 1774839200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "stat_failures",
      "src": "192.168.10.66",
      "detected_ts": 1774839230.0,
-     "explanation": "192.168.10.66: 8.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 4.4 > 3.",
+     "explanation": "192.168.10.66: 8.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7822 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 4.4 > 3.",
      "detector": "statistical",
      "cleared_ts": 1774839245.0,
      "first_ts": 1774839228.0
@@ -3408,6 +3449,7 @@
    ],
    "start": 1772717200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "failed_connections",
@@ -3437,6 +3479,7 @@
    ],
    "start": 1772718200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "failed_connections",
@@ -3475,6 +3518,7 @@
    ],
    "start": 1776007200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "connection_burst",
@@ -3489,7 +3533,7 @@
      "type": "stat_attempts",
      "src": "192.168.10.66",
      "detected_ts": 1776007244.0,
-     "explanation": "192.168.10.66: 75.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.9 attempts, and the normal range ends at 26.6 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 4.1 > 3.",
+     "explanation": "192.168.10.66: 75.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 7822 host-seconds of clean traffic): typically about 0.9 attempts, and the normal range ends at 26.5 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 4.1 > 3.",
      "detector": "statistical",
      "cleared_ts": 1776007255.0,
      "first_ts": 1776007242.0
@@ -3513,12 +3557,13 @@
    ],
    "start": 1776008200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "stat_attempts",
      "src": "192.168.10.66",
      "detected_ts": 1776008232.0,
-     "explanation": "192.168.10.66: 60.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.9 attempts, and the normal range ends at 26.6 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.9 > 3.",
+     "explanation": "192.168.10.66: 60.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 7822 host-seconds of clean traffic): typically about 0.9 attempts, and the normal range ends at 26.5 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.9 > 3.",
      "detector": "statistical",
      "cleared_ts": 1776008244.0,
      "first_ts": 1776008231.0
@@ -3551,6 +3596,7 @@
    ],
    "start": 1775811200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   },
   {
@@ -3570,6 +3616,7 @@
    ],
    "start": 1775812200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   },
   {
@@ -3589,6 +3636,7 @@
    ],
    "start": 1773690200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   },
   {
@@ -3608,6 +3656,7 @@
    ],
    "start": 1773691200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   },
   {
@@ -3627,12 +3676,13 @@
    ],
    "start": 1775909200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "stat_failures",
      "src": "192.168.10.66",
      "detected_ts": 1775909240.0,
-     "explanation": "192.168.10.66: 4.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 3.2 > 3.",
+     "explanation": "192.168.10.66: 4.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7822 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 3.2 > 3.",
      "detector": "statistical",
      "cleared_ts": 1775909282.0,
      "first_ts": 1775909237.0
@@ -3645,6 +3695,15 @@
      "detector": "rule",
      "cleared_ts": 1775909333,
      "first_ts": 1775909237.980732
+    },
+    {
+     "type": "stat_attempts",
+     "src": "192.168.10.14",
+     "detected_ts": 1775909260.0,
+     "explanation": "192.168.10.14: 33.0 attempts in the last 5 s. Compared with this host's own normal (learned from 371 of its seconds of clean traffic): typically about 3.6 attempts, and the normal range ends at 31.9 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.0 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1775909261.0,
+     "first_ts": 1775909255.0
     }
    ]
   },
@@ -3665,12 +3724,13 @@
    ],
    "start": 1775910200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "stat_failures",
      "src": "192.168.10.66",
      "detected_ts": 1775910246.0,
-     "explanation": "192.168.10.66: 5.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 3.6 > 3.",
+     "explanation": "192.168.10.66: 5.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7822 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 3.6 > 3.",
      "detector": "statistical",
      "cleared_ts": 1775910287.0,
      "first_ts": 1775910243.0
@@ -3703,6 +3763,7 @@
    ],
    "start": 1775713200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "failed_connections",
@@ -3732,6 +3793,7 @@
    ],
    "start": 1775714200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "failed_connections",
@@ -3761,6 +3823,7 @@
    ],
    "start": 1773592200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   },
   {
@@ -3780,6 +3843,7 @@
    ],
    "start": 1773593200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   },
   {
@@ -3799,16 +3863,8 @@
    ],
    "start": 1775811200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
-    {
-     "type": "stat_bytes",
-     "src": "192.168.10.66",
-     "detected_ts": 1775811240.0,
-     "explanation": "192.168.10.66: 19.44 MB in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.00 MB, and the normal range ends at 16.52 MB (mean + 3 standard deviations on a log(1+x) scale). z = 3.1 > 3.",
-     "detector": "statistical",
-     "cleared_ts": 1775811252.0,
-     "first_ts": 1775811235.0
-    },
     {
      "type": "high_volume",
      "src": "192.168.10.66",
@@ -3816,6 +3872,15 @@
      "explanation": "192.168.10.66 sent more than 1.00 MB/s for 15 seconds in a row (limit 5 s). Average 3.96 MB/s, peak 4.00 MB/s. Main destination 192.168.10.20:9999 (100% of this second's bytes).",
      "detector": "rule",
      "cleared_ts": null,
+     "first_ts": 1775811236.0
+    },
+    {
+     "type": "stat_bytes",
+     "src": "192.168.10.66",
+     "detected_ts": 1775811241.0,
+     "explanation": "192.168.10.66: 19.44 MB in the last 5 s. Compared with the whole network's normal (host not seen in training; 7822 host-seconds of clean traffic): typically about 0.00 MB, and the normal range ends at 19.30 MB (mean + 3 standard deviations on a log(1+x) scale). z = 3.0 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1775811252.0,
      "first_ts": 1775811236.0
     }
    ]
@@ -3837,16 +3902,8 @@
    ],
    "start": 1775812200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
-    {
-     "type": "stat_bytes",
-     "src": "192.168.10.66",
-     "detected_ts": 1775812246.0,
-     "explanation": "192.168.10.66: 19.23 MB in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.00 MB, and the normal range ends at 16.52 MB (mean + 3 standard deviations on a log(1+x) scale). z = 3.1 > 3.",
-     "detector": "statistical",
-     "cleared_ts": 1775812258.0,
-     "first_ts": 1775812241.0
-    },
     {
      "type": "high_volume",
      "src": "192.168.10.66",
@@ -3854,6 +3911,15 @@
      "explanation": "192.168.10.66 sent more than 1.00 MB/s for 15 seconds in a row (limit 5 s). Average 3.95 MB/s, peak 4.00 MB/s. Main destination 192.168.10.20:9999 (100% of this second's bytes).",
      "detector": "rule",
      "cleared_ts": null,
+     "first_ts": 1775812242.0
+    },
+    {
+     "type": "stat_bytes",
+     "src": "192.168.10.66",
+     "detected_ts": 1775812247.0,
+     "explanation": "192.168.10.66: 20.00 MB in the last 5 s. Compared with the whole network's normal (host not seen in training; 7822 host-seconds of clean traffic): typically about 0.00 MB, and the normal range ends at 19.30 MB (mean + 3 standard deviations on a log(1+x) scale). z = 3.0 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1775812257.0,
      "first_ts": 1775812242.0
     }
    ]
@@ -3875,6 +3941,7 @@
    ],
    "start": 1775615200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "high_volume",
@@ -3904,6 +3971,7 @@
    ],
    "start": 1775616200.0,
    "duration": 120,
+   "benign": [],
    "alerts": [
     {
      "type": "high_volume",
@@ -3933,6 +4001,7 @@
    ],
    "start": 1773494200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   },
   {
@@ -3952,6 +4021,7 @@
    ],
    "start": 1773495200.0,
    "duration": 120,
+   "benign": [],
    "alerts": []
   }
  ]

@@ -46,7 +46,7 @@ class Dir:
 
 def diagnose(m, hc):
     """Rule table from project_explained.md section 7. Returns (label, reason)."""
-    if m["data_segments"] < hc.min_segments:
+    if m.get("measured") is None or m["data_segments"] < hc.min_segments:
         return "Unclear", ("No large, sustained transfer to measure in this window (need at least "
                            f"{hc.min_segments} data segments over {hc.min_active * hc.window:g} s or more). "
                            "Light or bursty traffic says nothing about the network's capacity.")

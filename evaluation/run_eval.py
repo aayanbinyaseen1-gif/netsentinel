@@ -156,6 +156,7 @@ def main():
         "runs": [{"name": r["name"], "kind": r["kind"], "attack": r.get("attack"), "level": r.get("level"),
                   "incidents": labels_of(r["name"])["incidents"], "start": labels_of(r["name"])["start"],
                   "duration": durations[r["name"]],
+                  "benign": [{"start": n["start"], "end": n.get("end", n["start"] + 20)} for n in labels_of(r["name"])["benign_notes"]],
                   "alerts": [M.summarise(x) | {"detector": x["detector"], "cleared_ts": x["cleared_ts"],
                                                "first_ts": x["first_ts"]} for x in alerts_by_run[r["name"]]]}
                  for r in test],

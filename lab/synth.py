@@ -239,8 +239,8 @@ def background(sim, duration, heavy=None):
     if heavy:
         rate, size = heavy
         t = s0 + r.uniform(10, max(11, duration - 40))
-        sim.download(CLIENTS[1], FILES, 8443, t, 0.0008, size, rate)
-        return {"type": "benign_heavy_download", "src": FILES, "start": t, "rate_mbps": rate / 1e6}
+        end = sim.download(CLIENTS[1], FILES, 8443, t, 0.0008, size, rate)
+        return {"type": "benign_heavy_download", "src": FILES, "start": t, "end": end, "rate_mbps": rate / 1e6}
     return None
 
 

@@ -1,0 +1,10 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "netsentinel",
+      "url": "http://localhost:5050",
+      "port": 5050
+    }
+  ]
+}

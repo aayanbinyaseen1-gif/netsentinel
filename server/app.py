@@ -124,6 +124,7 @@ def recording_labels(rel):
 def create_app(db_path=None, api_key=None, port=5050):
     app = Flask(__name__, static_folder="static", template_folder="templates")
     app.json.sort_keys = False
+    app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0   # browser always revalidates CSS/JS, so edits show up at once
     db = DB(db_path or os.path.join(os.path.dirname(__file__), "netsentinel.sqlite"))
     key = api_key or os.environ.get("NS_API_KEY", "lab-secret-key")
     broker = Broker()
@@ -399,6 +400,13 @@ def create_app(db_path=None, api_key=None, port=5050):
             with open(live) as f:
                 d["live"] = json.load(f)
         return jsonify(d)
+
+    @app.get("/api/results.csv")
+    def results_csv():
+        path = os.path.join(RESULTS, "summary.csv")
+        if not os.path.exists(path):
+            abort(404)
+        return send_file(path, mimetype="text/csv", as_attachment=True, download_name="detector-results.csv")
 
     @app.get("/api/recordings")
     def recordings():

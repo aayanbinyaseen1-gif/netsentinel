@@ -40,7 +40,7 @@ def test_retransmissions_count_as_loss_but_not_as_goodput():
 
 
 def _m(**kw):
-    base = dict(goodput_mbps=50, rtt_ms=5, jitter_ms=1, loss=0.0, data_segments=1000, rtt_samples=200)
+    base = dict(measured="a:1 -> b:2", goodput_mbps=50, rtt_ms=5, jitter_ms=1, loss=0.0, data_segments=1000, rtt_samples=200)
     base.update(kw)
     return base
 
@@ -79,3 +79,10 @@ def test_biggest_transfer_is_measured_not_a_mix():
         hm.add(f.tcp(0.7 + i * 0.3, S, 80, C, 41000, "A", 1, seq2))
     m = hm.on_second(4)
     assert abs(m["rtt_ms"] - 10) < 0.5 and m["jitter_ms"] < 0.5
+
+
+def test_short_burst_with_many_segments_is_not_measured():
+    """40 segments in 0.4 s: plenty of data but not sustained, so it must say so (regression test)."""
+    m = transfer(0.010, seconds=0.4, seg_per_s=100)
+    assert m["measured"] is None
+    assert m["diagnosis"] == "Unclear" and "No large, sustained transfer" in m["reason"]
