@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# generated data (rebuilt by scripts)
+recordings/synthetic/
+recordings/live/
+results/cache/
+server/*.sqlite*
+sensor/*.sqlite*
+*.spool.sqlite*
