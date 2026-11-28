@@ -339,7 +339,10 @@ def plan(train_runs=6, normal_runs=8, attack_seeds=2):
         runs.append({"name": f"train_normal_{i+1}", "set": "train", "kind": "normal", "seed": 1000 + i,
                      "heavy": i % 3 == 2})
     for i in range(normal_runs):
-        runs.append({"name": f"normal_{i+1}", "set": "test", "kind": "normal", "seed": 2000 + i, "heavy": i % 3 == 1})
+        # normal_2 / normal_8: a 6 Mbit/s backup; normal_5: a 12 Mbit/s (1.5 MB/s) backup that is
+        # legitimately above the volume rule's limit, an honest false-positive case
+        runs.append({"name": f"normal_{i+1}", "set": "test", "kind": "normal", "seed": 2000 + i, "heavy": i % 3 == 1,
+                     "heavy_rate": 12e6 if i == 4 else 6e6})
     for kind in LEVELS:
         for level in ("strong", "medium", "low"):
             for s in range(attack_seeds):
@@ -375,7 +378,7 @@ def build(run, outdir, duration=120):
             labels["incidents"].append(attack(sim, kind, level, sim.start + at))
         labels["duration"] = duration
     else:
-        heavy = (sim.r.choice([6e6, 12e6]), sim.r.randint(12, 22) * 1_000_000) if run.get("heavy") else None
+        heavy = (run.get("heavy_rate", 6e6), sim.r.randint(12, 22) * 1_000_000) if run.get("heavy") else None
         note = background(sim, duration, heavy)
         if note:
             labels["benign_notes"].append(note)

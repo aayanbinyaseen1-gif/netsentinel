@@ -31,10 +31,10 @@ def load_records(path, use_cache=True):
 
 
 def analyze(path_or_records, cfg=None, baseline=None, detectors=("rule", "statistical"), learn_seconds=0,
-            run_id=None, keep_packets=False):
+            run_id=None, keep_packets=False, track_hosts=False):
     recs = load_records(path_or_records) if isinstance(path_or_records, str) else path_or_records
     eng = Engine(cfg or SensorConfig(), run_id=run_id or "offline", baseline=baseline, learn_seconds=learn_seconds,
-                 detectors=detectors, keep_packets=keep_packets)
+                 detectors=detectors, keep_packets=keep_packets, track_hosts=track_hosts)
     for r in recs:
         eng.process(r)
     eng.finish()

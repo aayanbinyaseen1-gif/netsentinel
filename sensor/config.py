@@ -21,10 +21,19 @@ class StatConfig:
     k: float = 3.0
     # Features are summed over a short rolling window to smooth per-second noise
     window: int = 5
-    # Standard deviation floors stop "never seen before" values from dividing by zero
+    # "log": statistics on log(1 + x), suited to heavy-tailed counts and byte totals
+    # "linear": statistics on the raw values (kept for comparison)
+    transform: str = "log"
+    # Standard deviation floors stop "never seen before" values from dividing by zero.
+    # Linear floors are in the feature's own units; the log floor is in log units.
     std_floor_attempts: float = 1.0
     std_floor_failures: float = 1.0
     std_floor_bytes: float = 50_000.0
+    std_floor_log: float = 0.5
+    # Each known host is compared with its OWN learned normal (a server and a laptop behave
+    # very differently). Hosts with too few training samples use the whole-network baseline.
+    per_host: bool = True
+    min_host_samples: int = 30
 
 
 @dataclass

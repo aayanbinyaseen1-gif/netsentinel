@@ -7,8 +7,14 @@ from tests.helpers import Feed
 A, V = "10.10.1.2", "10.10.2.2"
 
 
-def engine(**kw):
-    return Engine(SensorConfig(), run_id="t", **kw)
+def engine(cfg=None, **kw):
+    return Engine(cfg or SensorConfig(), run_id="t", **kw)
+
+
+def linear_cfg():
+    cfg = SensorConfig()
+    cfg.stat.transform = "linear"
+    return cfg
 
 
 def types(e, detector=None):
@@ -89,7 +95,7 @@ def test_benign_traffic_raises_nothing():
 
 def test_statistical_detector_flags_far_above_normal():
     base = Baseline({"attempts": {"mean": 1.0, "std": 1.0}, "failures": {"mean": 0.0, "std": 0.0},
-                     "bytes": {"mean": 10_000, "std": 20_000}}, 1000, "test")
+                     "bytes": {"mean": 10_000, "std": 20_000}}, 1000, "test", transform="linear")
     e = engine(detectors=("statistical",), baseline=base)
     f = Feed(e)
     for i in range(3):                         # 3 attempts in 5 s: z = 2, below 3
@@ -105,7 +111,7 @@ def test_statistical_detector_flags_far_above_normal():
 
 
 def test_statistical_detector_learns_baseline():
-    e = engine(detectors=("statistical",), learn_seconds=30)
+    e = engine(linear_cfg(), detectors=("statistical",), learn_seconds=30)
     f = Feed(e)
     for i in range(30):
         f.connect(100 + i, A, 40000 + i, V, 80)
@@ -115,3 +121,19 @@ def test_statistical_detector_learns_baseline():
     # every active host is a sample: the client (~5 attempts per 5 s) and the server (0),
     # so the population mean is about half of 5
     assert 2.0 <= b.stats["attempts"]["mean"] <= 3.0
+
+
+def test_log_scale_limit_is_reported_in_normal_units():
+    import math
+    # log-scale baseline: typical host ~2 attempts per 5 s, std 0.5 log units
+    base = Baseline({"attempts": {"mean": math.log1p(2), "std": 0.5}, "failures": {"mean": 0.0, "std": 0.0},
+                     "bytes": {"mean": math.log1p(10_000), "std": 1.0}}, 1000, "test", transform="log")
+    e = engine(detectors=("statistical",), baseline=base)
+    f = Feed(e)
+    for i in range(25):
+        f.connect(30 + i * 0.1, A, 41000 + i, V, 80)
+    e.advance(40)
+    a = next(a for a in e.alerts if a.type == "stat_attempts")
+    expected_limit = math.expm1(math.log1p(2) + 3 * 0.5)      # about 12.4 attempts
+    assert abs(a.limit - expected_limit) < 0.01
+    assert "normal range ends at 12.4 attempts" in a.explanation

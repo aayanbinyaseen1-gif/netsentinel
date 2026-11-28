@@ -12,6 +12,11 @@ Training stores the mean and standard deviation of each feature. Afterwards a va
 flagged when its z-score  z = (value - mean) / std  is above k (default 3, i.e. more than
 3 standard deviations above normal). Standard deviations are floored so that a feature
 which was always zero in training does not make every single event "infinitely unusual".
+
+Traffic counts are heavy-tailed: most seconds are quiet, a page load briefly opens many
+connections. A bell curve fitted to the raw numbers puts "3 sigma" far too low. By default
+we therefore compute the statistics on log(1 + x) (transform = "log"); the explanation
+converts the limit back into normal units ("normal is up to 19 attempts per 5 s").
 """
 import json
 import math
@@ -23,18 +28,40 @@ FEATURES = ("attempts", "failures", "bytes")
 UNITS = {"attempts": "attempts", "failures": "failures", "bytes": "bytes"}
 
 
+def forward(x, transform):
+    return math.log1p(x) if transform == "log" else float(x)
+
+
+def inverse(y, transform):
+    return math.expm1(y) if transform == "log" else y
+
+
 class Baseline:
-    def __init__(self, stats=None, samples=0, source=""):
-        self.stats = stats or {}          # feature -> {"mean": m, "std": s}
+    def __init__(self, stats=None, samples=0, source="", transform="log", hosts=None):
+        self.stats = stats or {}          # feature -> {"mean": m, "std": s} in transformed units (whole network)
         self.samples = samples
         self.source = source
+        self.transform = transform
+        self.hosts = hosts or {}          # host -> {"n": samples, feature -> {"mean", "std"}}
 
     def to_dict(self):
-        return {"stats": self.stats, "samples": self.samples, "source": self.source}
+        return {"stats": self.stats, "samples": self.samples, "source": self.source, "transform": self.transform,
+                "hosts": self.hosts}
 
     @classmethod
     def from_dict(cls, d):
-        return cls(d["stats"], d.get("samples", 0), d.get("source", ""))
+        return cls(d["stats"], d.get("samples", 0), d.get("source", ""), d.get("transform", "linear"),
+                   d.get("hosts", {}))
+
+    @classmethod
+    def from_accumulators(cls, pop, hosts, source, transform, min_host_samples):
+        stats = {f: {"mean": w.mean, "std": w.std} for f, w in pop.items()}
+        per = {}
+        for h, accs in hosts.items():
+            n = accs["bytes"].n
+            if n >= min_host_samples:
+                per[h] = {"n": n} | {f: {"mean": w.mean, "std": w.std} for f, w in accs.items()}
+        return cls(stats, pop["bytes"].n, source, transform, per)
 
     def save(self, path):
         with open(path, "w") as f:
@@ -63,6 +90,20 @@ class Welford:
         return math.sqrt(self.m2 / (self.n - 1)) if self.n > 1 else 0.0
 
 
+def merge(accs):
+    """Combine Welford accumulators (e.g. from several training runs) with the parallel formula."""
+    out = Welford()
+    for a in accs:
+        if a.n == 0:
+            continue
+        n = out.n + a.n
+        d = a.mean - out.mean
+        out.m2 = out.m2 + a.m2 + d * d * out.n * a.n / n
+        out.mean = out.mean + d * a.n / n
+        out.n = n
+    return out
+
+
 class StatisticalDetector:
     name = "statistical"
 
@@ -74,23 +115,38 @@ class StatisticalDetector:
         self.learn_left = learn_seconds if baseline is None else 0
         self.learning = baseline is None
         self.acc = {f: Welford() for f in FEATURES}
+        self.host_acc = defaultdict(lambda: {f: Welford() for f in FEATURES})
         self.hist = defaultdict(lambda: deque(maxlen=max(1, self.sc.window)))   # src -> per-second tuples
         self.series = defaultdict(lambda: deque(maxlen=240))
         self.idle = defaultdict(int)
 
+    @property
+    def transform(self):
+        return self.baseline.transform if self.baseline is not None else self.sc.transform
+
     def floor(self, feat):
+        if self.transform == "log":
+            return self.sc.std_floor_log
         return {"attempts": self.sc.std_floor_attempts, "failures": self.sc.std_floor_failures,
                 "bytes": self.sc.std_floor_bytes}[feat]
 
     def finish_learning(self, source="live"):
-        stats = {f: {"mean": w.mean, "std": w.std} for f, w in self.acc.items()}
-        self.baseline = Baseline(stats, self.acc["bytes"].n, source)
+        self.baseline = Baseline.from_accumulators(self.acc, self.host_acc, source, self.sc.transform,
+                                                   self.sc.min_host_samples)
         self.learning = False
         return self.baseline
 
-    def z(self, feat, value):
-        st = self.baseline.stats[feat]
-        return (value - st["mean"]) / max(st["std"], self.floor(feat))
+    def stats_for(self, src, feat):
+        """The 'normal' to compare against: this host's own, or the whole network's."""
+        if self.sc.per_host:
+            h = self.baseline.hosts.get(src)
+            if h is not None:
+                return h[feat], "host", h["n"]
+        return self.baseline.stats[feat], "network", self.baseline.samples
+
+    def z(self, feat, value, src=None):
+        st = self.stats_for(src, feat)[0]
+        return (forward(value, self.transform) - st["mean"]) / max(st["std"], self.floor(feat))
 
     def on_second(self, sample):
         sec = sample.sec
@@ -118,12 +174,14 @@ class StatisticalDetector:
 
             if self.learning:
                 for feat, v in vals.items():
-                    self.acc[feat].add(v)
+                    x = forward(v, self.transform)
+                    self.acc[feat].add(x)
+                    self.host_acc[src][feat].add(x)
                 continue
 
             for i, feat in enumerate(FEATURES):
                 v = vals[feat]
-                z = self.z(feat, v)
+                z = self.z(feat, v, src)
                 self.series[(src, feat)].append([sec, v])
                 key = ("statistical", "stat_" + feat, src)
                 if z > self.sc.k:
@@ -142,9 +200,11 @@ class StatisticalDetector:
                 self.finish_learning()
 
     def _raise(self, key, feat, src, sec, end, v, z, dq):
-        st = self.baseline.stats[feat]
+        st, scope, n = self.stats_for(src, feat)
+        tf = self.transform
         std_used = max(st["std"], self.floor(feat))
-        threshold = st["mean"] + self.sc.k * std_used
+        threshold = inverse(st["mean"] + self.sc.k * std_used, tf)     # the limit in normal units
+        typical = inverse(st["mean"], tf)
 
         def make():
             first = next((x[0] for x in dq if x[{"attempts": 1, "failures": 2, "bytes": 3}[feat]] > 0), sec)
@@ -157,14 +217,17 @@ class StatisticalDetector:
         if z > 2 * self.sc.k:
             a.severity = "high"
         unit = UNITS[feat]
-        if feat == "bytes":
-            vt, mt, stt = f"{v/1e6:.2f} MB", f"{st['mean']/1e6:.3f} MB", f"{std_used/1e6:.3f} MB"
-        else:
-            vt, mt, stt = f"{v:.0f} {unit}", f"{st['mean']:.2f}", f"{std_used:.2f}"
-        a.explanation = (f"{src}: {vt} in the last {self.sc.window} s. Normal traffic averages {mt} ± {stt} "
-                         f"(learned from {self.baseline.samples} host-seconds of clean traffic). "
-                         f"z = {z:.1f}, which is above the limit z > {self.sc.k:g}.")
-        a.details = {"z": round(z, 2), "mean": st["mean"], "std": std_used, "k": self.sc.k, "feature": feat}
+
+        def show(x):
+            return f"{x/1e6:.2f} MB" if feat == "bytes" else f"{x:.1f} {unit}"
+        scale = "on a log(1+x) scale" if tf == "log" else "on the raw values"
+        who = (f"this host's own normal (learned from {n} of its seconds of clean traffic)" if scope == "host" else
+               f"the whole network's normal (host not seen in training; {n} host-seconds of clean traffic)")
+        a.explanation = (f"{src}: {show(v)} in the last {self.sc.window} s. Compared with {who}: typically about "
+                         f"{show(typical)}, and the normal range ends at {show(threshold)} "
+                         f"(mean + {self.sc.k:g} standard deviations {scale}). z = {z:.1f} > {self.sc.k:g}.")
+        a.details = {"z": round(z, 2), "mean": st["mean"], "std": std_used, "k": self.sc.k, "feature": feat,
+                     "transform": tf, "typical": typical, "limit": threshold, "baseline_scope": scope}
         idx = {"attempts": 4, "failures": 5, "bytes": 6}[feat]
         for x in dq:
             a.add_evidence(x[idx], self.cfg.evidence_cap)

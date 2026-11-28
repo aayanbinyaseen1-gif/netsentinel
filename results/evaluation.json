@@ -1,0 +1,3706 @@
+{
+ "generated": "2026-11-29 00:32:00",
+ "config": {
+  "syn_timeout": 3.0,
+  "tcp_idle": 120.0,
+  "udp_idle": 60.0,
+  "closed_linger": 10.0,
+  "packets_per_flow": 100,
+  "evidence_cap": 300,
+  "clear_quiet": 0.0,
+  "reopen_gap": 10.0,
+  "rules": {
+   "burst_limit": 50,
+   "burst_window": 10.0,
+   "fail_limit": 10,
+   "fail_window": 60.0,
+   "volume_limit": 1000000.0,
+   "volume_seconds": 5
+  },
+  "stat": {
+   "k": 3.0,
+   "window": 5,
+   "transform": "log",
+   "std_floor_attempts": 1.0,
+   "std_floor_failures": 1.0,
+   "std_floor_bytes": 50000.0,
+   "std_floor_log": 0.5,
+   "per_host": true,
+   "min_host_samples": 30
+  },
+  "health": {
+   "window": 5.0,
+   "min_segments": 30,
+   "min_rtt_samples": 5,
+   "loss_high": 0.02,
+   "rtt_high_ms": 60.0,
+   "jitter_high_ms": 15.0,
+   "low_goodput_mbps": 8.0
+  }
+ },
+ "baseline": {
+  "stats": {
+   "attempts": {
+    "mean": 0.6483649300773744,
+    "std": 0.8900104928025687
+   },
+   "failures": {
+    "mean": 0.0037014947527973497,
+    "std": 0.05485383435360044
+   },
+   "bytes": {
+    "mean": 8.5102577042678,
+    "std": 2.7032206415675337
+   }
+  },
+  "samples": 7805,
+  "source": "6 clean synthetic training runs",
+  "transform": "log",
+  "hosts": {
+   "104.16.132.229": {
+    "n": 614,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 12.232985678556897,
+     "std": 1.3077039048835497
+    }
+   },
+   "192.168.10.15": {
+    "n": 422,
+    "attempts": {
+     "mean": 1.5511100538157694,
+     "std": 0.6445745937792906
+    },
+    "failures": {
+     "mean": 0.06846011029759072,
+     "std": 0.2265663614849677
+    },
+    "bytes": {
+     "mean": 7.687743576634689,
+     "std": 1.601752908977545
+    }
+   },
+   "192.168.10.16": {
+    "n": 402,
+    "attempts": {
+     "mean": 1.593656616907108,
+     "std": 0.622046911546954
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 7.960139587754223,
+     "std": 1.3663989548763886
+    }
+   },
+   "192.168.10.1": {
+    "n": 732,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 6.020334961738736,
+     "std": 0.5719935179954204
+    }
+   },
+   "13.107.42.14": {
+    "n": 565,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 12.158960113298772,
+     "std": 1.277999586531371
+    }
+   },
+   "192.168.10.13": {
+    "n": 731,
+    "attempts": {
+     "mean": 0.8956788188942899,
+     "std": 0.9449732981942399
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 7.074881078324267,
+     "std": 1.4760628995248617
+    }
+   },
+   "192.168.10.12": {
+    "n": 408,
+    "attempts": {
+     "mean": 1.604043738295059,
+     "std": 0.7105580186964461
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 8.245771813537553,
+     "std": 1.6030751513213501
+    }
+   },
+   "192.168.10.18": {
+    "n": 384,
+    "attempts": {
+     "mean": 1.663720477744191,
+     "std": 0.6434035250296251
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 8.115891182167232,
+     "std": 1.3792659222817156
+    }
+   },
+   "192.168.10.5": {
+    "n": 364,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 10.529849912229453,
+     "std": 0.8633938911120392
+    }
+   },
+   "162.159.200.1": {
+    "n": 355,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 4.690874960532278,
+     "std": 0.31282436458948987
+    }
+   },
+   "192.168.10.7": {
+    "n": 725,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 5.743799311930559,
+     "std": 0.34795879665707924
+    }
+   },
+   "192.168.10.11": {
+    "n": 438,
+    "attempts": {
+     "mean": 1.6506834860350392,
+     "std": 0.6441169545879694
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 8.014989278499955,
+     "std": 1.3748161901185827
+    }
+   },
+   "192.168.10.14": {
+    "n": 362,
+    "attempts": {
+     "mean": 1.528546868837124,
+     "std": 0.686038901121933
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 7.796074685764522,
+     "std": 1.5133448006656813
+    }
+   },
+   "192.168.10.17": {
+    "n": 353,
+    "attempts": {
+     "mean": 1.5322289457641167,
+     "std": 0.6787389210058912
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 7.78926552324772,
+     "std": 1.536366934752574
+    }
+   },
+   "185.199.108.153": {
+    "n": 320,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 11.568525562745274,
+     "std": 1.2902194472751738
+    }
+   },
+   "142.250.74.46": {
+    "n": 309,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 11.604202181602703,
+     "std": 1.2335398961064354
+    }
+   },
+   "151.101.1.69": {
+    "n": 252,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 11.364911153088219,
+     "std": 1.0978440262755937
+    }
+   },
+   "192.168.10.9": {
+    "n": 37,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 4.155228254853373,
+     "std": 0.28546792171349766
+    }
+   },
+   "192.168.10.6": {
+    "n": 32,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 15.25088040919519,
+     "std": 0.8873787502245969
+    }
+   }
+  }
+ },
+ "summary": {
+  "rule": {
+   "detector": "rule",
+   "detection_rate": {
+    "scan": 1.0,
+    "scan/strong": 1.0,
+    "all": 0.6666666666666666,
+    "scan/medium": 1.0,
+    "scan/low": 1.0,
+    "burst": 0.3333333333333333,
+    "burst/strong": 1.0,
+    "burst/medium": 0.0,
+    "burst/low": 0.0,
+    "brute": 0.6666666666666666,
+    "brute/strong": 1.0,
+    "brute/medium": 1.0,
+    "brute/low": 0.0,
+    "flood": 0.6666666666666666,
+    "flood/strong": 1.0,
+    "flood/medium": 1.0,
+    "flood/low": 0.0
+   },
+   "detected": {
+    "scan": 6,
+    "scan/strong": 2,
+    "all": 16,
+    "scan/medium": 2,
+    "scan/low": 2,
+    "burst": 2,
+    "burst/strong": 2,
+    "burst/medium": 0,
+    "burst/low": 0,
+    "brute": 4,
+    "brute/strong": 2,
+    "brute/medium": 2,
+    "brute/low": 0,
+    "flood": 4,
+    "flood/strong": 2,
+    "flood/medium": 2,
+    "flood/low": 0
+   },
+   "incidents": {
+    "scan": 6,
+    "scan/strong": 2,
+    "all": 24,
+    "scan/medium": 2,
+    "scan/low": 2,
+    "burst": 6,
+    "burst/strong": 2,
+    "burst/medium": 2,
+    "burst/low": 2,
+    "brute": 6,
+    "brute/strong": 2,
+    "brute/medium": 2,
+    "brute/low": 2,
+    "flood": 6,
+    "flood/strong": 2,
+    "flood/medium": 2,
+    "flood/low": 2
+   },
+   "delay_mean": {
+    "scan": 22.751654465993244,
+    "scan/strong": 0.05064749717712402,
+    "all": 16.09230151772499,
+    "scan/medium": 2.010632872581482,
+    "scan/low": 66.19368302822113,
+    "burst": 1.002026081085205,
+    "burst/strong": 1.002026081085205,
+    "brute": 24.46620500087738,
+    "brute/strong": 6.730188012123108,
+    "brute/medium": 42.20222198963165,
+    "flood": 5.274506330490112,
+    "flood/strong": 5.165829658508301,
+    "flood/medium": 5.383183002471924
+   },
+   "delay_median": {
+    "scan": 2.010632872581482,
+    "scan/strong": 0.05064749717712402,
+    "all": 5.165829658508301,
+    "scan/medium": 2.010632872581482,
+    "scan/low": 66.19368302822113,
+    "burst": 1.002026081085205,
+    "burst/strong": 1.002026081085205,
+    "brute": 24.509111523628235,
+    "brute/strong": 6.730188012123108,
+    "brute/medium": 42.20222198963165,
+    "flood": 5.267327785491943,
+    "flood/strong": 5.165829658508301,
+    "flood/medium": 5.383183002471924
+   },
+   "decay_mean": {
+    "scan": 38.02955265839895,
+    "scan/strong": 60.7449791431427,
+    "all": 29.209540605545044,
+    "scan/medium": 58.628422021865845,
+    "scan/low": -5.2847431898117065,
+    "burst": 9.654449462890625,
+    "burst/strong": 9.654449462890625,
+    "brute": 40.169874250888824,
+    "brute/strong": 57.63973295688629,
+    "brute/medium": 22.700015544891357,
+    "flood": 0.3839282989501953,
+    "flood/medium": 0.3839282989501953
+   },
+   "fpr": 0.00018456995201181247,
+   "fp_units": 1,
+   "benign_units": 5418,
+   "normal_run_fpr": 0.125,
+   "normal_runs_with_alerts": [
+    "normal_5"
+   ],
+   "false_alerts": 1,
+   "false_alerts_per_hour": 0.9375
+  },
+  "statistical": {
+   "detector": "statistical",
+   "detection_rate": {
+    "scan": 0.6666666666666666,
+    "scan/strong": 1.0,
+    "all": 0.4166666666666667,
+    "scan/medium": 1.0,
+    "scan/low": 0.0,
+    "burst": 0.3333333333333333,
+    "burst/strong": 1.0,
+    "burst/medium": 0.0,
+    "burst/low": 0.0,
+    "brute": 0.3333333333333333,
+    "brute/strong": 1.0,
+    "brute/medium": 0.0,
+    "brute/low": 0.0,
+    "flood": 0.3333333333333333,
+    "flood/strong": 1.0,
+    "flood/medium": 0.0,
+    "flood/low": 0.0
+   },
+   "detected": {
+    "scan": 4,
+    "scan/strong": 2,
+    "all": 10,
+    "scan/medium": 2,
+    "scan/low": 0,
+    "burst": 2,
+    "burst/strong": 2,
+    "burst/medium": 0,
+    "burst/low": 0,
+    "brute": 2,
+    "brute/strong": 2,
+    "brute/medium": 0,
+    "brute/low": 0,
+    "flood": 2,
+    "flood/strong": 2,
+    "flood/medium": 0,
+    "flood/low": 0
+   },
+   "incidents": {
+    "scan": 6,
+    "scan/strong": 2,
+    "all": 24,
+    "scan/medium": 2,
+    "scan/low": 2,
+    "burst": 6,
+    "burst/strong": 2,
+    "burst/medium": 2,
+    "burst/low": 2,
+    "brute": 6,
+    "brute/strong": 2,
+    "brute/medium": 2,
+    "brute/low": 2,
+    "flood": 6,
+    "flood/strong": 2,
+    "flood/medium": 2,
+    "flood/low": 2
+   },
+   "delay_mean": {
+    "scan": 0.8405907154083252,
+    "scan/strong": 0.2397669553756714,
+    "all": 2.246065545082092,
+    "scan/medium": 1.441414475440979,
+    "burst": 1.133647084236145,
+    "burst/strong": 1.133647084236145,
+    "brute": 4.249669551849365,
+    "brute/strong": 4.249669551849365,
+    "flood": 4.165829658508301,
+    "flood/strong": 4.165829658508301
+   },
+   "delay_median": {
+    "scan": 0.8207062482833862,
+    "scan/strong": 0.2397669553756714,
+    "all": 1.4968445301055908,
+    "scan/medium": 1.441414475440979,
+    "burst": 1.133647084236145,
+    "burst/strong": 1.133647084236145,
+    "brute": 4.249669551849365,
+    "brute/strong": 4.249669551849365,
+    "flood": 4.165829658508301,
+    "flood/strong": 4.165829658508301
+   },
+   "decay_mean": {
+    "scan": 5.1867005825042725,
+    "scan/strong": 5.7449791431427,
+    "all": 4.466745829582214,
+    "scan/medium": 4.628422021865845,
+    "burst": 4.654449462890625,
+    "burst/strong": 4.654449462890625,
+    "brute": 6.1397329568862915,
+    "brute/strong": 6.1397329568862915,
+    "flood": 1.1661455631256104,
+    "flood/strong": 1.1661455631256104
+   },
+   "fpr": 0.0,
+   "fp_units": 0,
+   "benign_units": 5418,
+   "normal_run_fpr": 0.0,
+   "normal_runs_with_alerts": [],
+   "false_alerts": 0,
+   "false_alerts_per_hour": 0.0
+  },
+  "combined": {
+   "detector": "combined",
+   "detection_rate": {
+    "scan": 1.0,
+    "scan/strong": 1.0,
+    "all": 0.6666666666666666,
+    "scan/medium": 1.0,
+    "scan/low": 1.0,
+    "burst": 0.3333333333333333,
+    "burst/strong": 1.0,
+    "burst/medium": 0.0,
+    "burst/low": 0.0,
+    "brute": 0.6666666666666666,
+    "brute/strong": 1.0,
+    "brute/medium": 1.0,
+    "brute/low": 0.0,
+    "flood": 0.6666666666666666,
+    "flood/strong": 1.0,
+    "flood/medium": 1.0,
+    "flood/low": 0.0
+   },
+   "detected": {
+    "scan": 6,
+    "scan/strong": 2,
+    "all": 16,
+    "scan/medium": 2,
+    "scan/low": 2,
+    "burst": 2,
+    "burst/strong": 2,
+    "burst/medium": 0,
+    "burst/low": 0,
+    "brute": 4,
+    "brute/strong": 2,
+    "brute/medium": 2,
+    "brute/low": 0,
+    "flood": 4,
+    "flood/strong": 2,
+    "flood/medium": 2,
+    "flood/low": 0
+   },
+   "incidents": {
+    "scan": 6,
+    "scan/strong": 2,
+    "all": 24,
+    "scan/medium": 2,
+    "scan/low": 2,
+    "burst": 6,
+    "burst/strong": 2,
+    "burst/medium": 2,
+    "burst/low": 2,
+    "brute": 6,
+    "brute/strong": 2,
+    "brute/medium": 2,
+    "brute/low": 2,
+    "flood": 6,
+    "flood/strong": 2,
+    "flood/medium": 2,
+    "flood/low": 2
+   },
+   "delay_mean": {
+    "scan": 22.561915000279743,
+    "scan/strong": 0.05064749717712402,
+    "all": 15.57249465584755,
+    "scan/medium": 1.441414475440979,
+    "scan/low": 66.19368302822113,
+    "burst": 0.8933080434799194,
+    "burst/strong": 0.8933080434799194,
+    "brute": 23.22594577074051,
+    "brute/strong": 4.249669551849365,
+    "brute/medium": 42.20222198963165,
+    "flood": 4.774506330490112,
+    "flood/strong": 4.165829658508301,
+    "flood/medium": 5.383183002471924
+   },
+   "delay_median": {
+    "scan": 1.441414475440979,
+    "scan/strong": 0.05064749717712402,
+    "all": 4.165829658508301,
+    "scan/medium": 1.441414475440979,
+    "scan/low": 66.19368302822113,
+    "burst": 0.8933080434799194,
+    "burst/strong": 0.8933080434799194,
+    "brute": 23.509111523628235,
+    "brute/strong": 4.249669551849365,
+    "brute/medium": 42.20222198963165,
+    "flood": 4.767327785491943,
+    "flood/strong": 4.165829658508301,
+    "flood/medium": 5.383183002471924
+   },
+   "decay_mean": {
+    "scan": 38.02955265839895,
+    "scan/strong": 60.7449791431427,
+    "all": 29.209540605545044,
+    "scan/medium": 58.628422021865845,
+    "scan/low": -5.2847431898117065,
+    "burst": 9.654449462890625,
+    "burst/strong": 9.654449462890625,
+    "brute": 40.169874250888824,
+    "brute/strong": 57.63973295688629,
+    "brute/medium": 22.700015544891357,
+    "flood": 0.3839282989501953,
+    "flood/medium": 0.3839282989501953
+   },
+   "fpr": 0.00018456995201181247,
+   "fp_units": 1,
+   "benign_units": 5418,
+   "normal_run_fpr": 0.125,
+   "normal_runs_with_alerts": [
+    "normal_5"
+   ],
+   "false_alerts": 1,
+   "false_alerts_per_hour": 0.9375
+  }
+ },
+ "per_run": {
+  "rule": {
+   "normal_1": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 173,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_2": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 156,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_3": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 163,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_4": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 171,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_5": {
+    "incidents": [],
+    "false_alerts": [
+     {
+      "type": "high_volume",
+      "src": "192.168.10.6",
+      "detected_ts": 1766407226.0,
+      "explanation": "192.168.10.6 sent more than 1.00 MB/s for 13 seconds in a row (limit 5 s). Average 1.55 MB/s, peak 1.56 MB/s. Main destination 192.168.10.12:56121 (100% of this second's bytes)."
+     }
+    ],
+    "benign_units": 180,
+    "fp_units": 1,
+    "alerts": 1
+   },
+   "normal_6": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 164,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_7": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 170,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_8": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "scan_strong_1": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "connection_burst",
+       "failed_connections"
+      ],
+      "delay": 0.05065798759460449,
+      "decay": 60.77924299240112
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "scan_strong_2": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "connection_burst",
+       "failed_connections"
+      ],
+      "delay": 0.050637006759643555,
+      "decay": 60.71071529388428
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 160,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "scan_medium_1": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "connection_burst",
+       "failed_connections"
+      ],
+      "delay": 1.984466314315796,
+      "decay": 58.7135796546936
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 162,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "scan_medium_2": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "connection_burst",
+       "failed_connections"
+      ],
+      "delay": 2.036799430847168,
+      "decay": 58.543264389038086
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 160,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "scan_low_1": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "low",
+      "detected": true,
+      "alert_types": [
+       "failed_connections"
+      ],
+      "delay": 66.35421895980835,
+      "decay": -11.301451921463013
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 180,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "scan_low_2": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "low",
+      "detected": true,
+      "alert_types": [
+       "failed_connections"
+      ],
+      "delay": 66.03314709663391,
+      "decay": 0.7319655418395996
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "burst_strong_1": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "connection_burst"
+      ],
+      "delay": 0.9978625774383545,
+      "decay": 9.505821228027344
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 160,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "burst_strong_2": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "connection_burst"
+      ],
+      "delay": 1.0061895847320557,
+      "decay": 9.803077697753906
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 169,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "burst_medium_1": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "medium",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 174,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "burst_medium_2": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "medium",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 179,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "burst_low_1": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 170,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "burst_low_2": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 168,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "brute_strong_1": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "failed_connections"
+      ],
+      "delay": 4.980904579162598,
+      "decay": 55.41211414337158
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 162,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "brute_strong_2": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "failed_connections"
+      ],
+      "delay": 8.479471445083618,
+      "decay": 59.867351770401
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "brute_medium_1": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "failed_connections"
+      ],
+      "delay": 40.53875160217285,
+      "decay": 21.0476553440094
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 186,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "brute_medium_2": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "failed_connections"
+      ],
+      "delay": 43.865692377090454,
+      "decay": 24.352375745773315
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 171,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "brute_low_1": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 164,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "brute_low_2": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 173,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "flood_strong_1": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "high_volume"
+      ],
+      "delay": 5.138904809951782,
+      "decay": null
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 174,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "flood_strong_2": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "high_volume"
+      ],
+      "delay": 5.192754507064819,
+      "decay": null
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 179,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "flood_medium_1": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "high_volume"
+      ],
+      "delay": 5.42446494102478,
+      "decay": 0.42521023750305176
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 166,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "flood_medium_2": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "high_volume"
+      ],
+      "delay": 5.341901063919067,
+      "decay": 0.34264636039733887
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "flood_low_1": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 163,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "flood_low_2": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 161,
+    "fp_units": 0,
+    "alerts": 0
+   }
+  },
+  "statistical": {
+   "normal_1": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 173,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_2": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 156,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_3": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 163,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_4": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 171,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_5": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 180,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_6": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 164,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_7": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 170,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_8": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "scan_strong_1": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "stat_attempts",
+       "stat_failures"
+      ],
+      "delay": 0.27373194694519043,
+      "decay": 5.779242992401123
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "scan_strong_2": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "stat_attempts",
+       "stat_failures"
+      ],
+      "delay": 0.20580196380615234,
+      "decay": 5.710715293884277
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 160,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "scan_medium_1": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "stat_failures"
+      ],
+      "delay": 1.515148401260376,
+      "decay": 4.7135796546936035
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 162,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "scan_medium_2": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "stat_failures"
+      ],
+      "delay": 1.367680549621582,
+      "decay": 4.543264389038086
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 160,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "scan_low_1": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 180,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "scan_low_2": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "burst_strong_1": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "stat_attempts"
+      ],
+      "delay": 1.4785406589508057,
+      "decay": 4.505821228027344
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 160,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "burst_strong_2": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "stat_attempts"
+      ],
+      "delay": 0.7887535095214844,
+      "decay": 4.803077697753906
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 169,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "burst_medium_1": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "medium",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 174,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "burst_medium_2": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "medium",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 179,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "burst_low_1": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 170,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "burst_low_2": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 168,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "brute_strong_1": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "stat_failures"
+      ],
+      "delay": 2.0198676586151123,
+      "decay": 4.412114143371582
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 162,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "brute_strong_2": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "stat_failures"
+      ],
+      "delay": 6.479471445083618,
+      "decay": 7.867351770401001
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "brute_medium_1": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "medium",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 186,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "brute_medium_2": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "medium",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 171,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "brute_low_1": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 164,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "brute_low_2": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 173,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "flood_strong_1": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "stat_bytes"
+      ],
+      "delay": 4.138904809951782,
+      "decay": 1.1392207145690918
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 174,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "flood_strong_2": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "stat_bytes"
+      ],
+      "delay": 4.192754507064819,
+      "decay": 1.193070411682129
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 179,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "flood_medium_1": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "medium",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 166,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "flood_medium_2": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "medium",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "flood_low_1": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 163,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "flood_low_2": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 161,
+    "fp_units": 0,
+    "alerts": 0
+   }
+  },
+  "combined": {
+   "normal_1": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 173,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_2": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 156,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_3": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 163,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_4": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 171,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_5": {
+    "incidents": [],
+    "false_alerts": [
+     {
+      "type": "high_volume",
+      "src": "192.168.10.6",
+      "detected_ts": 1766407226.0,
+      "explanation": "192.168.10.6 sent more than 1.00 MB/s for 13 seconds in a row (limit 5 s). Average 1.55 MB/s, peak 1.56 MB/s. Main destination 192.168.10.12:56121 (100% of this second's bytes)."
+     }
+    ],
+    "benign_units": 180,
+    "fp_units": 1,
+    "alerts": 1
+   },
+   "normal_6": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 164,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_7": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 170,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "normal_8": {
+    "incidents": [],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "scan_strong_1": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "connection_burst",
+       "failed_connections",
+       "stat_attempts",
+       "stat_failures"
+      ],
+      "delay": 0.05065798759460449,
+      "decay": 60.77924299240112
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 4
+   },
+   "scan_strong_2": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "connection_burst",
+       "failed_connections",
+       "stat_attempts",
+       "stat_failures"
+      ],
+      "delay": 0.050637006759643555,
+      "decay": 60.71071529388428
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 160,
+    "fp_units": 0,
+    "alerts": 4
+   },
+   "scan_medium_1": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "connection_burst",
+       "failed_connections",
+       "stat_failures"
+      ],
+      "delay": 1.515148401260376,
+      "decay": 58.7135796546936
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 162,
+    "fp_units": 0,
+    "alerts": 3
+   },
+   "scan_medium_2": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "connection_burst",
+       "failed_connections",
+       "stat_failures"
+      ],
+      "delay": 1.367680549621582,
+      "decay": 58.543264389038086
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 160,
+    "fp_units": 0,
+    "alerts": 3
+   },
+   "scan_low_1": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "low",
+      "detected": true,
+      "alert_types": [
+       "failed_connections"
+      ],
+      "delay": 66.35421895980835,
+      "decay": -11.301451921463013
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 180,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "scan_low_2": {
+    "incidents": [
+     {
+      "type": "scan",
+      "level": "low",
+      "detected": true,
+      "alert_types": [
+       "failed_connections"
+      ],
+      "delay": 66.03314709663391,
+      "decay": 0.7319655418395996
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "burst_strong_1": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "connection_burst",
+       "stat_attempts"
+      ],
+      "delay": 0.9978625774383545,
+      "decay": 9.505821228027344
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 160,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "burst_strong_2": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "connection_burst",
+       "stat_attempts"
+      ],
+      "delay": 0.7887535095214844,
+      "decay": 9.803077697753906
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 169,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "burst_medium_1": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "medium",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 174,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "burst_medium_2": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "medium",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 179,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "burst_low_1": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 170,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "burst_low_2": {
+    "incidents": [
+     {
+      "type": "burst",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 168,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "brute_strong_1": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "failed_connections",
+       "stat_failures"
+      ],
+      "delay": 2.0198676586151123,
+      "decay": 55.41211414337158
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 162,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "brute_strong_2": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "failed_connections",
+       "stat_failures"
+      ],
+      "delay": 6.479471445083618,
+      "decay": 59.867351770401
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "brute_medium_1": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "failed_connections"
+      ],
+      "delay": 40.53875160217285,
+      "decay": 21.0476553440094
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 186,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "brute_medium_2": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "failed_connections"
+      ],
+      "delay": 43.865692377090454,
+      "decay": 24.352375745773315
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 171,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "brute_low_1": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 164,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "brute_low_2": {
+    "incidents": [
+     {
+      "type": "brute",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 173,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "flood_strong_1": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "high_volume",
+       "stat_bytes"
+      ],
+      "delay": 4.138904809951782,
+      "decay": null
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 174,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "flood_strong_2": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "strong",
+      "detected": true,
+      "alert_types": [
+       "high_volume",
+       "stat_bytes"
+      ],
+      "delay": 4.192754507064819,
+      "decay": null
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 179,
+    "fp_units": 0,
+    "alerts": 2
+   },
+   "flood_medium_1": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "high_volume"
+      ],
+      "delay": 5.42446494102478,
+      "decay": 0.42521023750305176
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 166,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "flood_medium_2": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "medium",
+      "detected": true,
+      "alert_types": [
+       "high_volume"
+      ],
+      "delay": 5.341901063919067,
+      "decay": 0.34264636039733887
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 172,
+    "fp_units": 0,
+    "alerts": 1
+   },
+   "flood_low_1": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 163,
+    "fp_units": 0,
+    "alerts": 0
+   },
+   "flood_low_2": {
+    "incidents": [
+     {
+      "type": "flood",
+      "level": "low",
+      "detected": false,
+      "alert_types": []
+     }
+    ],
+    "false_alerts": [],
+    "benign_units": 161,
+    "fp_units": 0,
+    "alerts": 0
+   }
+  }
+ },
+ "sweep": null,
+ "health": {
+  "confusion": {
+   "matrix": {
+    "Healthy": {
+     "Healthy": 8,
+     "Bandwidth limit": 0,
+     "High delay": 0,
+     "Random loss": 0,
+     "Congestion": 0,
+     "Unclear": 0
+    },
+    "Bandwidth limit": {
+     "Healthy": 0,
+     "Bandwidth limit": 8,
+     "High delay": 0,
+     "Random loss": 0,
+     "Congestion": 0,
+     "Unclear": 0
+    },
+    "High delay": {
+     "Healthy": 0,
+     "Bandwidth limit": 0,
+     "High delay": 8,
+     "Random loss": 0,
+     "Congestion": 0,
+     "Unclear": 0
+    },
+    "Random loss": {
+     "Healthy": 0,
+     "Bandwidth limit": 0,
+     "High delay": 0,
+     "Random loss": 8,
+     "Congestion": 0,
+     "Unclear": 0
+    },
+    "Congestion": {
+     "Healthy": 0,
+     "Bandwidth limit": 0,
+     "High delay": 0,
+     "Random loss": 0,
+     "Congestion": 8,
+     "Unclear": 0
+    },
+    "Unclear": {
+     "Healthy": 0,
+     "Bandwidth limit": 0,
+     "High delay": 0,
+     "Random loss": 0,
+     "Congestion": 0,
+     "Unclear": 0
+    }
+   },
+   "accuracy": 1.0,
+   "n": 40
+  },
+  "windows": [
+   {
+    "run": "health_healthy_1",
+    "truth": "Healthy",
+    "start": 1769410202,
+    "end": 1769410207,
+    "goodput_mbps": 39.973632,
+    "rtt_ms": 3.996133804321289,
+    "rtt_p90_ms": 4.241943359375,
+    "jitter_ms": 0.21495192004229768,
+    "loss": 0.0,
+    "data_segments": 17112,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 8373,
+    "transfers": 1,
+    "diagnosis": "Healthy",
+    "reason": "Everything is near normal (goodput 39.97 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_healthy_1",
+    "truth": "Healthy",
+    "start": 1769410207,
+    "end": 1769410212,
+    "goodput_mbps": 39.99232,
+    "rtt_ms": 3.9958953857421875,
+    "rtt_p90_ms": 4.244089126586914,
+    "jitter_ms": 0.21749266541102255,
+    "loss": 0.0,
+    "data_segments": 17120,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 8388,
+    "transfers": 1,
+    "diagnosis": "Healthy",
+    "reason": "Everything is near normal (goodput 39.99 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_healthy_1",
+    "truth": "Healthy",
+    "start": 1769410212,
+    "end": 1769410217,
+    "goodput_mbps": 39.994656,
+    "rtt_ms": 3.993988037109375,
+    "rtt_p90_ms": 4.241943359375,
+    "jitter_ms": 0.2172987210825858,
+    "loss": 0.0,
+    "data_segments": 17121,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 8394,
+    "transfers": 1,
+    "diagnosis": "Healthy",
+    "reason": "Everything is near normal (goodput 39.99 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_healthy_1",
+    "truth": "Healthy",
+    "start": 1769410217,
+    "end": 1769410222,
+    "goodput_mbps": 39.994656,
+    "rtt_ms": 3.9991140365600586,
+    "rtt_p90_ms": 4.246950149536133,
+    "jitter_ms": 0.21880887086144887,
+    "loss": 0.0,
+    "data_segments": 17121,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 8404,
+    "transfers": 1,
+    "diagnosis": "Healthy",
+    "reason": "Everything is near normal (goodput 39.99 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_healthy_2",
+    "truth": "Healthy",
+    "start": 1769441202,
+    "end": 1769441207,
+    "goodput_mbps": 39.982976,
+    "rtt_ms": 3.993988037109375,
+    "rtt_p90_ms": 4.238128662109375,
+    "jitter_ms": 0.2166962973000281,
+    "loss": 0.0,
+    "data_segments": 17116,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 8394,
+    "transfers": 1,
+    "diagnosis": "Healthy",
+    "reason": "Everything is near normal (goodput 39.98 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_healthy_2",
+    "truth": "Healthy",
+    "start": 1769441207,
+    "end": 1769441212,
+    "goodput_mbps": 39.985312,
+    "rtt_ms": 3.9899349212646484,
+    "rtt_p90_ms": 4.237890243530273,
+    "jitter_ms": 0.21157868163763452,
+    "loss": 0.0,
+    "data_segments": 17117,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 8369,
+    "transfers": 1,
+    "diagnosis": "Healthy",
+    "reason": "Everything is near normal (goodput 39.99 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_healthy_2",
+    "truth": "Healthy",
+    "start": 1769441212,
+    "end": 1769441217,
+    "goodput_mbps": 40.001664,
+    "rtt_ms": 4.000186920166016,
+    "rtt_p90_ms": 4.251003265380859,
+    "jitter_ms": 0.21812109720139278,
+    "loss": 0.0,
+    "data_segments": 17124,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 8401,
+    "transfers": 1,
+    "diagnosis": "Healthy",
+    "reason": "Everything is near normal (goodput 40.00 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_healthy_2",
+    "truth": "Healthy",
+    "start": 1769441217,
+    "end": 1769441222,
+    "goodput_mbps": 40.004,
+    "rtt_ms": 3.9949417114257812,
+    "rtt_p90_ms": 4.237890243530273,
+    "jitter_ms": 0.21759307013516546,
+    "loss": 0.0,
+    "data_segments": 17125,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 8388,
+    "transfers": 1,
+    "diagnosis": "Healthy",
+    "reason": "Everything is near normal (goodput 40.00 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_bandwidth_limit_1",
+    "truth": "Bandwidth limit",
+    "start": 1769418202,
+    "end": 1769418207,
+    "goodput_mbps": 2.997088,
+    "rtt_ms": 4.012465476989746,
+    "rtt_p90_ms": 4.39000129699707,
+    "jitter_ms": 0.32217007903338596,
+    "loss": 0.0,
+    "data_segments": 1283,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 642,
+    "transfers": 1,
+    "diagnosis": "Bandwidth limit",
+    "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_bandwidth_limit_1",
+    "truth": "Bandwidth limit",
+    "start": 1769418207,
+    "end": 1769418212,
+    "goodput_mbps": 2.997088,
+    "rtt_ms": 4.008054733276367,
+    "rtt_p90_ms": 4.378080368041992,
+    "jitter_ms": 0.3274630755186081,
+    "loss": 0.0,
+    "data_segments": 1283,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 641,
+    "transfers": 1,
+    "diagnosis": "Bandwidth limit",
+    "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_bandwidth_limit_1",
+    "truth": "Bandwidth limit",
+    "start": 1769418212,
+    "end": 1769418217,
+    "goodput_mbps": 3.00176,
+    "rtt_ms": 4.00996208190918,
+    "rtt_p90_ms": 4.391908645629883,
+    "jitter_ms": 0.33474265600661995,
+    "loss": 0.0,
+    "data_segments": 1285,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 643,
+    "transfers": 1,
+    "diagnosis": "Bandwidth limit",
+    "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_bandwidth_limit_1",
+    "truth": "Bandwidth limit",
+    "start": 1769418217,
+    "end": 1769418222,
+    "goodput_mbps": 2.999424,
+    "rtt_ms": 3.9849281311035156,
+    "rtt_p90_ms": 4.374980926513672,
+    "jitter_ms": 0.33996220497928803,
+    "loss": 0.0,
+    "data_segments": 1284,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 642,
+    "transfers": 1,
+    "diagnosis": "Bandwidth limit",
+    "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_bandwidth_limit_2",
+    "truth": "Bandwidth limit",
+    "start": 1769449202,
+    "end": 1769449207,
+    "goodput_mbps": 2.997088,
+    "rtt_ms": 3.978610038757324,
+    "rtt_p90_ms": 4.353046417236328,
+    "jitter_ms": 0.3381281300751542,
+    "loss": 0.0,
+    "data_segments": 1283,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 642,
+    "transfers": 1,
+    "diagnosis": "Bandwidth limit",
+    "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_bandwidth_limit_2",
+    "truth": "Bandwidth limit",
+    "start": 1769449207,
+    "end": 1769449212,
+    "goodput_mbps": 2.999424,
+    "rtt_ms": 4.016518592834473,
+    "rtt_p90_ms": 4.361152648925781,
+    "jitter_ms": 0.3347616299824112,
+    "loss": 0.0,
+    "data_segments": 1284,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 642,
+    "transfers": 1,
+    "diagnosis": "Bandwidth limit",
+    "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_bandwidth_limit_2",
+    "truth": "Bandwidth limit",
+    "start": 1769449212,
+    "end": 1769449217,
+    "goodput_mbps": 3.00176,
+    "rtt_ms": 4.011392593383789,
+    "rtt_p90_ms": 4.395008087158203,
+    "jitter_ms": 0.34388290738538724,
+    "loss": 0.0,
+    "data_segments": 1285,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 642,
+    "transfers": 1,
+    "diagnosis": "Bandwidth limit",
+    "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_bandwidth_limit_2",
+    "truth": "Bandwidth limit",
+    "start": 1769449217,
+    "end": 1769449222,
+    "goodput_mbps": 3.004096,
+    "rtt_ms": 4.0130615234375,
+    "rtt_p90_ms": 4.372119903564453,
+    "jitter_ms": 0.3572100790861611,
+    "loss": 0.0,
+    "data_segments": 1286,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 643,
+    "transfers": 1,
+    "diagnosis": "Bandwidth limit",
+    "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_high_delay_1",
+    "truth": "High delay",
+    "start": 1769413202,
+    "end": 1769413207,
+    "goodput_mbps": 19.379456,
+    "rtt_ms": 149.81698989868164,
+    "rtt_p90_ms": 150.70486068725586,
+    "jitter_ms": 0.7332389889988536,
+    "loss": 0.0,
+    "data_segments": 8296,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 3395,
+    "transfers": 1,
+    "diagnosis": "High delay",
+    "reason": "Delay is long but steady and speed is fine (goodput 19.38 Mbit/s, RTT 149.8 ms, jitter 0.7 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_high_delay_1",
+    "truth": "High delay",
+    "start": 1769413207,
+    "end": 1769413212,
+    "goodput_mbps": 20.000832,
+    "rtt_ms": 149.83510971069336,
+    "rtt_p90_ms": 150.72894096374512,
+    "jitter_ms": 0.7283801281587682,
+    "loss": 0.0,
+    "data_segments": 8562,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 3608,
+    "transfers": 1,
+    "diagnosis": "High delay",
+    "reason": "Delay is long but steady and speed is fine (goodput 20.00 Mbit/s, RTT 149.8 ms, jitter 0.7 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_high_delay_1",
+    "truth": "High delay",
+    "start": 1769413212,
+    "end": 1769413217,
+    "goodput_mbps": 20.00784,
+    "rtt_ms": 149.8429775238037,
+    "rtt_p90_ms": 150.7101058959961,
+    "jitter_ms": 0.7266802994873315,
+    "loss": 0.0,
+    "data_segments": 8565,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 3639,
+    "transfers": 1,
+    "diagnosis": "High delay",
+    "reason": "Delay is long but steady and speed is fine (goodput 20.01 Mbit/s, RTT 149.8 ms, jitter 0.7 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_high_delay_1",
+    "truth": "High delay",
+    "start": 1769413217,
+    "end": 1769413222,
+    "goodput_mbps": 19.986816,
+    "rtt_ms": 149.8565673828125,
+    "rtt_p90_ms": 150.74610710144043,
+    "jitter_ms": 0.7434714274153514,
+    "loss": 0.0,
+    "data_segments": 8556,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 3602,
+    "transfers": 1,
+    "diagnosis": "High delay",
+    "reason": "Delay is long but steady and speed is fine (goodput 19.99 Mbit/s, RTT 149.9 ms, jitter 0.7 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_high_delay_2",
+    "truth": "High delay",
+    "start": 1769444202,
+    "end": 1769444207,
+    "goodput_mbps": 19.402816,
+    "rtt_ms": 149.87897872924805,
+    "rtt_p90_ms": 150.76208114624023,
+    "jitter_ms": 0.7393271886644016,
+    "loss": 0.0,
+    "data_segments": 8306,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 3405,
+    "transfers": 1,
+    "diagnosis": "High delay",
+    "reason": "Delay is long but steady and speed is fine (goodput 19.40 Mbit/s, RTT 149.9 ms, jitter 0.7 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_high_delay_2",
+    "truth": "High delay",
+    "start": 1769444207,
+    "end": 1769444212,
+    "goodput_mbps": 19.993824,
+    "rtt_ms": 149.84488487243652,
+    "rtt_p90_ms": 150.7248878479004,
+    "jitter_ms": 0.7350804894791599,
+    "loss": 0.0,
+    "data_segments": 8559,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 3616,
+    "transfers": 1,
+    "diagnosis": "High delay",
+    "reason": "Delay is long but steady and speed is fine (goodput 19.99 Mbit/s, RTT 149.8 ms, jitter 0.7 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_high_delay_2",
+    "truth": "High delay",
+    "start": 1769444212,
+    "end": 1769444217,
+    "goodput_mbps": 20.005504,
+    "rtt_ms": 149.85692501068115,
+    "rtt_p90_ms": 150.74491500854492,
+    "jitter_ms": 0.7289575539506765,
+    "loss": 0.0,
+    "data_segments": 8564,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 3634,
+    "transfers": 1,
+    "diagnosis": "High delay",
+    "reason": "Delay is long but steady and speed is fine (goodput 20.01 Mbit/s, RTT 149.9 ms, jitter 0.7 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_high_delay_2",
+    "truth": "High delay",
+    "start": 1769444217,
+    "end": 1769444222,
+    "goodput_mbps": 19.993824,
+    "rtt_ms": 149.83701705932617,
+    "rtt_p90_ms": 150.73084831237793,
+    "jitter_ms": 0.7517964062916536,
+    "loss": 0.0,
+    "data_segments": 8559,
+    "retransmissions": 0,
+    "dup_acks": 0,
+    "rtt_samples": 3591,
+    "transfers": 1,
+    "diagnosis": "High delay",
+    "reason": "Delay is long but steady and speed is fine (goodput 19.99 Mbit/s, RTT 149.8 ms, jitter 0.8 ms, loss 0.0 %)."
+   },
+   {
+    "run": "health_random_loss_1",
+    "truth": "Random loss",
+    "start": 1769414202,
+    "end": 1769414207,
+    "goodput_mbps": 24.97184,
+    "rtt_ms": 4.014015197753906,
+    "rtt_p90_ms": 4.439830780029297,
+    "jitter_ms": 0.35340165376708477,
+    "loss": 0.04288656101710091,
+    "data_segments": 11169,
+    "retransmissions": 479,
+    "dup_acks": 902,
+    "rtt_samples": 5268,
+    "transfers": 1,
+    "diagnosis": "Random loss",
+    "reason": "Retransmissions are high but delay is normal (goodput 24.97 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 4.3 %)."
+   },
+   {
+    "run": "health_random_loss_1",
+    "truth": "Random loss",
+    "start": 1769414207,
+    "end": 1769414212,
+    "goodput_mbps": 24.985856,
+    "rtt_ms": 4.005908966064453,
+    "rtt_p90_ms": 4.422187805175781,
+    "jitter_ms": 0.35388043738416414,
+    "loss": 0.03613589258358115,
+    "data_segments": 11097,
+    "retransmissions": 401,
+    "dup_acks": 752,
+    "rtt_samples": 5268,
+    "transfers": 1,
+    "diagnosis": "Random loss",
+    "reason": "Retransmissions are high but delay is normal (goodput 24.99 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 3.6 %)."
+   },
+   {
+    "run": "health_random_loss_1",
+    "truth": "Random loss",
+    "start": 1769414212,
+    "end": 1769414217,
+    "goodput_mbps": 24.988192,
+    "rtt_ms": 4.017114639282227,
+    "rtt_p90_ms": 4.425048828125,
+    "jitter_ms": 0.3584233226148682,
+    "loss": 0.035785109067964664,
+    "data_segments": 11094,
+    "retransmissions": 397,
+    "dup_acks": 748,
+    "rtt_samples": 5260,
+    "transfers": 1,
+    "diagnosis": "Random loss",
+    "reason": "Retransmissions are high but delay is normal (goodput 24.99 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 3.6 %)."
+   },
+   {
+    "run": "health_random_loss_1",
+    "truth": "Random loss",
+    "start": 1769414217,
+    "end": 1769414222,
+    "goodput_mbps": 24.999872,
+    "rtt_ms": 4.014015197753906,
+    "rtt_p90_ms": 4.429101943969727,
+    "jitter_ms": 0.3590846852668654,
+    "loss": 0.03845462713387242,
+    "data_segments": 11130,
+    "retransmissions": 428,
+    "dup_acks": 842,
+    "rtt_samples": 5276,
+    "transfers": 1,
+    "diagnosis": "Random loss",
+    "reason": "Retransmissions are high but delay is normal (goodput 25.00 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 3.8 %)."
+   },
+   {
+    "run": "health_random_loss_2",
+    "truth": "Random loss",
+    "start": 1769445202,
+    "end": 1769445207,
+    "goodput_mbps": 24.981184,
+    "rtt_ms": 4.0149688720703125,
+    "rtt_p90_ms": 4.453897476196289,
+    "jitter_ms": 0.35996197977490096,
+    "loss": 0.04218540080609046,
+    "data_segments": 11165,
+    "retransmissions": 471,
+    "dup_acks": 888,
+    "rtt_samples": 5286,
+    "transfers": 1,
+    "diagnosis": "Random loss",
+    "reason": "Retransmissions are high but delay is normal (goodput 24.98 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 4.2 %)."
+   },
+   {
+    "run": "health_random_loss_2",
+    "truth": "Random loss",
+    "start": 1769445207,
+    "end": 1769445212,
+    "goodput_mbps": 24.992864,
+    "rtt_ms": 4.019021987915039,
+    "rtt_p90_ms": 4.430055618286133,
+    "jitter_ms": 0.3495252827822048,
+    "loss": 0.036039282818271914,
+    "data_segments": 11099,
+    "retransmissions": 400,
+    "dup_acks": 745,
+    "rtt_samples": 5298,
+    "transfers": 1,
+    "diagnosis": "Random loss",
+    "reason": "Retransmissions are high but delay is normal (goodput 24.99 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 3.6 %)."
+   },
+   {
+    "run": "health_random_loss_2",
+    "truth": "Random loss",
+    "start": 1769445212,
+    "end": 1769445217,
+    "goodput_mbps": 25.004544,
+    "rtt_ms": 4.00996208190918,
+    "rtt_p90_ms": 4.420995712280273,
+    "jitter_ms": 0.3498376644647525,
+    "loss": 0.03749662800107904,
+    "data_segments": 11121,
+    "retransmissions": 417,
+    "dup_acks": 785,
+    "rtt_samples": 5288,
+    "transfers": 1,
+    "diagnosis": "Random loss",
+    "reason": "Retransmissions are high but delay is normal (goodput 25.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 3.7 %)."
+   },
+   {
+    "run": "health_random_loss_2",
+    "truth": "Random loss",
+    "start": 1769445217,
+    "end": 1769445222,
+    "goodput_mbps": 25.00688,
+    "rtt_ms": 4.0160417556762695,
+    "rtt_p90_ms": 4.420042037963867,
+    "jitter_ms": 0.36544671637213594,
+    "loss": 0.037146968879294834,
+    "data_segments": 11118,
+    "retransmissions": 413,
+    "dup_acks": 770,
+    "rtt_samples": 5284,
+    "transfers": 1,
+    "diagnosis": "Random loss",
+    "reason": "Retransmissions are high but delay is normal (goodput 25.01 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 3.7 %)."
+   },
+   {
+    "run": "health_congestion_1",
+    "truth": "Congestion",
+    "start": 1769413202,
+    "end": 1769413207,
+    "goodput_mbps": 2.835904,
+    "rtt_ms": 128.55052947998047,
+    "rtt_p90_ms": 351.40085220336914,
+    "jitter_ms": 22.69775432776351,
+    "loss": 0.008169934640522876,
+    "data_segments": 1224,
+    "retransmissions": 10,
+    "dup_acks": 18,
+    "rtt_samples": 182,
+    "transfers": 1,
+    "diagnosis": "Congestion",
+    "reason": "Low speed with high and varying delay (goodput 2.84 Mbit/s, RTT 128.6 ms, jitter 22.7 ms, loss 0.8 %): queues are filling up."
+   },
+   {
+    "run": "health_congestion_1",
+    "truth": "Congestion",
+    "start": 1769413207,
+    "end": 1769413212,
+    "goodput_mbps": 3.00176,
+    "rtt_ms": 154.70147132873535,
+    "rtt_p90_ms": 310.4710578918457,
+    "jitter_ms": 30.23222938102762,
+    "loss": 0.006955177743431221,
+    "data_segments": 1294,
+    "retransmissions": 9,
+    "dup_acks": 10,
+    "rtt_samples": 194,
+    "transfers": 1,
+    "diagnosis": "Congestion",
+    "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 154.7 ms, jitter 30.2 ms, loss 0.7 %): queues are filling up."
+   },
+   {
+    "run": "health_congestion_1",
+    "truth": "Congestion",
+    "start": 1769413212,
+    "end": 1769413217,
+    "goodput_mbps": 2.997088,
+    "rtt_ms": 126.9218921661377,
+    "rtt_p90_ms": 359.5461845397949,
+    "jitter_ms": 26.48299379447072,
+    "loss": 0.007733952049497293,
+    "data_segments": 1293,
+    "retransmissions": 10,
+    "dup_acks": 15,
+    "rtt_samples": 195,
+    "transfers": 1,
+    "diagnosis": "Congestion",
+    "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 126.9 ms, jitter 26.5 ms, loss 0.8 %): queues are filling up."
+   },
+   {
+    "run": "health_congestion_1",
+    "truth": "Congestion",
+    "start": 1769413217,
+    "end": 1769413222,
+    "goodput_mbps": 2.994752,
+    "rtt_ms": 100.93200206756592,
+    "rtt_p90_ms": 286.40198707580566,
+    "jitter_ms": 25.53228439368638,
+    "loss": 0.010038610038610039,
+    "data_segments": 1295,
+    "retransmissions": 13,
+    "dup_acks": 20,
+    "rtt_samples": 204,
+    "transfers": 1,
+    "diagnosis": "Congestion",
+    "reason": "Low speed with high and varying delay (goodput 2.99 Mbit/s, RTT 100.9 ms, jitter 25.5 ms, loss 1.0 %): queues are filling up."
+   },
+   {
+    "run": "health_congestion_2",
+    "truth": "Congestion",
+    "start": 1769444202,
+    "end": 1769444207,
+    "goodput_mbps": 2.903648,
+    "rtt_ms": 164.05296325683594,
+    "rtt_p90_ms": 375.385046005249,
+    "jitter_ms": 26.27200581306635,
+    "loss": 0.01192368839427663,
+    "data_segments": 1258,
+    "retransmissions": 15,
+    "dup_acks": 24,
+    "rtt_samples": 173,
+    "transfers": 1,
+    "diagnosis": "Congestion",
+    "reason": "Low speed with high and varying delay (goodput 2.90 Mbit/s, RTT 164.1 ms, jitter 26.3 ms, loss 1.2 %): queues are filling up."
+   },
+   {
+    "run": "health_congestion_2",
+    "truth": "Congestion",
+    "start": 1769444207,
+    "end": 1769444212,
+    "goodput_mbps": 3.004096,
+    "rtt_ms": 146.19362354278564,
+    "rtt_p90_ms": 310.46390533447266,
+    "jitter_ms": 28.74930784664052,
+    "loss": 0.0061823802163833074,
+    "data_segments": 1294,
+    "retransmissions": 8,
+    "dup_acks": 10,
+    "rtt_samples": 188,
+    "transfers": 1,
+    "diagnosis": "Congestion",
+    "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 146.2 ms, jitter 28.7 ms, loss 0.6 %): queues are filling up."
+   },
+   {
+    "run": "health_congestion_2",
+    "truth": "Congestion",
+    "start": 1769444212,
+    "end": 1769444217,
+    "goodput_mbps": 2.997088,
+    "rtt_ms": 214.851975440979,
+    "rtt_p90_ms": 342.40102767944336,
+    "jitter_ms": 31.683329336657497,
+    "loss": 0.005426356589147287,
+    "data_segments": 1290,
+    "retransmissions": 7,
+    "dup_acks": 13,
+    "rtt_samples": 168,
+    "transfers": 1,
+    "diagnosis": "Congestion",
+    "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 214.9 ms, jitter 31.7 ms, loss 0.5 %): queues are filling up."
+   },
+   {
+    "run": "health_congestion_2",
+    "truth": "Congestion",
+    "start": 1769444217,
+    "end": 1769444222,
+    "goodput_mbps": 2.997088,
+    "rtt_ms": 232.47003555297852,
+    "rtt_p90_ms": 388.32592964172363,
+    "jitter_ms": 30.080199241638184,
+    "loss": 0.003108003108003108,
+    "data_segments": 1287,
+    "retransmissions": 4,
+    "dup_acks": 8,
+    "rtt_samples": 187,
+    "transfers": 1,
+    "diagnosis": "Congestion",
+    "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 232.5 ms, jitter 30.1 ms, loss 0.3 %): queues are filling up."
+   }
+  ]
+ },
+ "runs": [
+  {
+   "name": "normal_1",
+   "kind": "normal",
+   "attack": null,
+   "level": null,
+   "incidents": [],
+   "start": 1766403200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "normal_2",
+   "kind": "normal",
+   "attack": null,
+   "level": null,
+   "incidents": [],
+   "start": 1766404200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "normal_3",
+   "kind": "normal",
+   "attack": null,
+   "level": null,
+   "incidents": [],
+   "start": 1766405200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "normal_4",
+   "kind": "normal",
+   "attack": null,
+   "level": null,
+   "incidents": [],
+   "start": 1766406200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "normal_5",
+   "kind": "normal",
+   "attack": null,
+   "level": null,
+   "incidents": [],
+   "start": 1766407200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "high_volume",
+     "src": "192.168.10.6",
+     "detected_ts": 1766407226.0,
+     "explanation": "192.168.10.6 sent more than 1.00 MB/s for 13 seconds in a row (limit 5 s). Average 1.55 MB/s, peak 1.56 MB/s. Main destination 192.168.10.12:56121 (100% of this second's bytes).",
+     "detector": "rule",
+     "cleared_ts": 1766407235.0,
+     "first_ts": 1766407221.0
+    }
+   ]
+  },
+  {
+   "name": "normal_6",
+   "kind": "normal",
+   "attack": null,
+   "level": null,
+   "incidents": [],
+   "start": 1766408200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "normal_7",
+   "kind": "normal",
+   "attack": null,
+   "level": null,
+   "incidents": [],
+   "start": 1766409200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "normal_8",
+   "kind": "normal",
+   "attack": null,
+   "level": null,
+   "incidents": [],
+   "start": 1766410200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "scan_strong_1",
+   "kind": "attack",
+   "attack": "scan",
+   "level": "strong",
+   "incidents": [
+    {
+     "type": "scan",
+     "level": "strong",
+     "src": "192.168.10.66",
+     "target": "192.168.10.5",
+     "start": 1775034234.726268,
+     "end": 1775034237.220757
+    }
+   ],
+   "start": 1775034200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "failed_connections",
+     "src": "192.168.10.66",
+     "detected_ts": 1775034234.776926,
+     "explanation": "192.168.10.66 had 500 failed connections in 60 s (limit 10). Why they failed: 500 refused (RST to SYN). Spread over many ports: consistent with a port scan hitting closed ports.",
+     "detector": "rule",
+     "cleared_ts": 1775034298,
+     "first_ts": 1775034234.726868
+    },
+    {
+     "type": "connection_burst",
+     "src": "192.168.10.66",
+     "detected_ts": 1775034234.97646,
+     "explanation": "192.168.10.66 made 500 connection attempts in 10 s (limit 50). Peak so far: 500. Targets: 500 distinct ports on 1 host(s). Many different ports on few hosts: this looks like a port scan.",
+     "detector": "rule",
+     "cleared_ts": 1775034247,
+     "first_ts": 1775034234.726268
+    },
+    {
+     "type": "stat_attempts",
+     "src": "192.168.10.66",
+     "detected_ts": 1775034235.0,
+     "explanation": "192.168.10.66: 45.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.9 attempts, and the normal range ends at 26.6 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.6 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1775034243.0,
+     "first_ts": 1775034234.0
+    },
+    {
+     "type": "stat_failures",
+     "src": "192.168.10.66",
+     "detected_ts": 1775034235.0,
+     "explanation": "192.168.10.66: 45.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 7.6 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1775034243.0,
+     "first_ts": 1775034234.0
+    }
+   ]
+  },
+  {
+   "name": "scan_strong_2",
+   "kind": "attack",
+   "attack": "scan",
+   "level": "strong",
+   "incidents": [
+    {
+     "type": "scan",
+     "level": "strong",
+     "src": "192.168.10.66",
+     "target": "192.168.10.5",
+     "start": 1775035228.794198,
+     "end": 1775035231.2892847
+    }
+   ],
+   "start": 1775035200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "failed_connections",
+     "src": "192.168.10.66",
+     "detected_ts": 1775035228.844835,
+     "explanation": "192.168.10.66 had 500 failed connections in 60 s (limit 10). Why they failed: 500 refused (RST to SYN). Spread over many ports: consistent with a port scan hitting closed ports.",
+     "detector": "rule",
+     "cleared_ts": 1775035292,
+     "first_ts": 1775035228.794798
+    },
+    {
+     "type": "stat_attempts",
+     "src": "192.168.10.66",
+     "detected_ts": 1775035229.0,
+     "explanation": "192.168.10.66: 58.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.9 attempts, and the normal range ends at 26.6 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.9 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1775035237.0,
+     "first_ts": 1775035228.0
+    },
+    {
+     "type": "stat_failures",
+     "src": "192.168.10.66",
+     "detected_ts": 1775035229.0,
+     "explanation": "192.168.10.66: 59.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 8.2 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1775035237.0,
+     "first_ts": 1775035228.0
+    },
+    {
+     "type": "connection_burst",
+     "src": "192.168.10.66",
+     "detected_ts": 1775035229.043793,
+     "explanation": "192.168.10.66 made 500 connection attempts in 10 s (limit 50). Peak so far: 500. Targets: 500 distinct ports on 1 host(s). Many different ports on few hosts: this looks like a port scan.",
+     "detector": "rule",
+     "cleared_ts": 1775035242,
+     "first_ts": 1775035228.794198
+    }
+   ]
+  },
+  {
+   "name": "scan_medium_1",
+   "kind": "attack",
+   "attack": "scan",
+   "level": "medium",
+   "incidents": [
+    {
+     "type": "scan",
+     "level": "medium",
+     "src": "192.168.10.66",
+     "target": "192.168.10.5",
+     "start": 1774838230.4848516,
+     "end": 1774838242.2864203
+    }
+   ],
+   "start": 1774838200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "stat_failures",
+     "src": "192.168.10.66",
+     "detected_ts": 1774838232.0,
+     "explanation": "192.168.10.66: 7.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 4.2 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1774838247.0,
+     "first_ts": 1774838230.0
+    },
+    {
+     "type": "failed_connections",
+     "src": "192.168.10.66",
+     "detected_ts": 1774838232.469318,
+     "explanation": "192.168.10.66 had 60 failed connections in 60 s (limit 10). Why they failed: 60 refused (RST to SYN). Spread over many ports: consistent with a port scan hitting closed ports.",
+     "detector": "rule",
+     "cleared_ts": 1774838301,
+     "first_ts": 1774838230.485452
+    },
+    {
+     "type": "connection_burst",
+     "src": "192.168.10.66",
+     "detected_ts": 1774838240.873647,
+     "explanation": "192.168.10.66 made 51 connection attempts in 10 s (limit 50). Peak so far: 51. Targets: 51 distinct ports on 1 host(s). Many different ports on few hosts: this looks like a port scan.",
+     "detector": "rule",
+     "cleared_ts": 1774838243,
+     "first_ts": 1774838230.891418
+    }
+   ]
+  },
+  {
+   "name": "scan_medium_2",
+   "kind": "attack",
+   "attack": "scan",
+   "level": "medium",
+   "incidents": [
+    {
+     "type": "scan",
+     "level": "medium",
+     "src": "192.168.10.66",
+     "target": "192.168.10.5",
+     "start": 1774839228.6323195,
+     "end": 1774839240.4567356
+    }
+   ],
+   "start": 1774839200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "stat_failures",
+     "src": "192.168.10.66",
+     "detected_ts": 1774839230.0,
+     "explanation": "192.168.10.66: 8.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 4.4 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1774839245.0,
+     "first_ts": 1774839228.0
+    },
+    {
+     "type": "failed_connections",
+     "src": "192.168.10.66",
+     "detected_ts": 1774839230.669119,
+     "explanation": "192.168.10.66 had 60 failed connections in 60 s (limit 10). Why they failed: 60 refused (RST to SYN). Spread over many ports: consistent with a port scan hitting closed ports.",
+     "detector": "rule",
+     "cleared_ts": 1774839299,
+     "first_ts": 1774839228.63292
+    },
+    {
+     "type": "connection_burst",
+     "src": "192.168.10.66",
+     "detected_ts": 1774839238.845276,
+     "explanation": "192.168.10.66 made 51 connection attempts in 10 s (limit 50). Peak so far: 51. Targets: 51 distinct ports on 1 host(s). Many different ports on few hosts: this looks like a port scan.",
+     "detector": "rule",
+     "cleared_ts": 1774839241,
+     "first_ts": 1774839228.850807
+    }
+   ]
+  },
+  {
+   "name": "scan_low_1",
+   "kind": "attack",
+   "attack": "scan",
+   "level": "low",
+   "incidents": [
+    {
+     "type": "scan",
+     "level": "low",
+     "src": "192.168.10.66",
+     "target": "192.168.10.5",
+     "start": 1772717232.824867,
+     "end": 1772717323.301452
+    }
+   ],
+   "start": 1772717200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "failed_connections",
+     "src": "192.168.10.66",
+     "detected_ts": 1772717299.179086,
+     "explanation": "192.168.10.66 had 11 failed connections in 60 s (limit 10). Why they failed: 11 refused (RST to SYN). Spread over many ports: consistent with a port scan hitting closed ports.",
+     "detector": "rule",
+     "cleared_ts": 1772717312,
+     "first_ts": 1772717239.337822
+    }
+   ]
+  },
+  {
+   "name": "scan_low_2",
+   "kind": "attack",
+   "attack": "scan",
+   "level": "low",
+   "incidents": [
+    {
+     "type": "scan",
+     "level": "low",
+     "src": "192.168.10.66",
+     "target": "192.168.10.5",
+     "start": 1772718232.809177,
+     "end": 1772718323.2680345
+    }
+   ],
+   "start": 1772718200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "failed_connections",
+     "src": "192.168.10.66",
+     "detected_ts": 1772718298.842324,
+     "explanation": "192.168.10.66 had 11 failed connections in 60 s (limit 10). Why they failed: 11 refused (RST to SYN). Spread over many ports: consistent with a port scan hitting closed ports.",
+     "detector": "rule",
+     "cleared_ts": 1772718299,
+     "first_ts": 1772718238.940667
+    },
+    {
+     "type": "failed_connections",
+     "src": "192.168.10.66",
+     "detected_ts": 1772718316.76743,
+     "explanation": "192.168.10.66 had 11 failed connections in 60 s (limit 10). Why they failed: 11 refused (RST to SYN). Spread over many ports: consistent with a port scan hitting closed ports.",
+     "detector": "rule",
+     "cleared_ts": 1772718324,
+     "first_ts": 1772718256.845277
+    }
+   ]
+  },
+  {
+   "name": "burst_strong_1",
+   "kind": "attack",
+   "attack": "burst",
+   "level": "strong",
+   "incidents": [
+    {
+     "type": "burst",
+     "level": "strong",
+     "src": "192.168.10.66",
+     "target": "192.168.10.5",
+     "start": 1776007242.5214593,
+     "end": 1776007250.4941788
+    }
+   ],
+   "start": 1776007200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "connection_burst",
+     "src": "192.168.10.66",
+     "detected_ts": 1776007243.519322,
+     "explanation": "192.168.10.66 made 400 connection attempts in 10 s (limit 50). Peak so far: 400. Targets: 1 distinct ports on 1 host(s). Almost all to the same service: this looks like a connection flood or brute-force tool.",
+     "detector": "rule",
+     "cleared_ts": 1776007260,
+     "first_ts": 1776007242.521459
+    },
+    {
+     "type": "stat_attempts",
+     "src": "192.168.10.66",
+     "detected_ts": 1776007244.0,
+     "explanation": "192.168.10.66: 75.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.9 attempts, and the normal range ends at 26.6 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 4.1 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1776007255.0,
+     "first_ts": 1776007242.0
+    }
+   ]
+  },
+  {
+   "name": "burst_strong_2",
+   "kind": "attack",
+   "attack": "burst",
+   "level": "strong",
+   "incidents": [
+    {
+     "type": "burst",
+     "level": "strong",
+     "src": "192.168.10.66",
+     "target": "192.168.10.5",
+     "start": 1776008231.2112465,
+     "end": 1776008239.1969223
+    }
+   ],
+   "start": 1776008200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "stat_attempts",
+     "src": "192.168.10.66",
+     "detected_ts": 1776008232.0,
+     "explanation": "192.168.10.66: 60.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.9 attempts, and the normal range ends at 26.6 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.9 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1776008244.0,
+     "first_ts": 1776008231.0
+    },
+    {
+     "type": "connection_burst",
+     "src": "192.168.10.66",
+     "detected_ts": 1776008232.217436,
+     "explanation": "192.168.10.66 made 400 connection attempts in 10 s (limit 50). Peak so far: 400. Targets: 1 distinct ports on 1 host(s). Almost all to the same service: this looks like a connection flood or brute-force tool.",
+     "detector": "rule",
+     "cleared_ts": 1776008249,
+     "first_ts": 1776008231.211246
+    }
+   ]
+  },
+  {
+   "name": "burst_medium_1",
+   "kind": "attack",
+   "attack": "burst",
+   "level": "medium",
+   "incidents": [
+    {
+     "type": "burst",
+     "level": "medium",
+     "src": "192.168.10.66",
+     "target": "192.168.10.5",
+     "start": 1775811235.873246,
+     "end": 1775811245.6610794
+    }
+   ],
+   "start": 1775811200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "burst_medium_2",
+   "kind": "attack",
+   "attack": "burst",
+   "level": "medium",
+   "incidents": [
+    {
+     "type": "burst",
+     "level": "medium",
+     "src": "192.168.10.66",
+     "target": "192.168.10.5",
+     "start": 1775812241.8723156,
+     "end": 1775812251.6373112
+    }
+   ],
+   "start": 1775812200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "burst_low_1",
+   "kind": "attack",
+   "attack": "burst",
+   "level": "low",
+   "incidents": [
+    {
+     "type": "burst",
+     "level": "low",
+     "src": "192.168.10.66",
+     "target": "192.168.10.5",
+     "start": 1773690228.1922216,
+     "end": 1773690237.7420454
+    }
+   ],
+   "start": 1773690200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "burst_low_2",
+   "kind": "attack",
+   "attack": "burst",
+   "level": "low",
+   "incidents": [
+    {
+     "type": "burst",
+     "level": "low",
+     "src": "192.168.10.66",
+     "target": "192.168.10.5",
+     "start": 1773691234.2293622,
+     "end": 1773691243.7852578
+    }
+   ],
+   "start": 1773691200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "brute_strong_1",
+   "kind": "attack",
+   "attack": "brute",
+   "level": "strong",
+   "incidents": [
+    {
+     "type": "brute",
+     "level": "strong",
+     "src": "192.168.10.66",
+     "target": "192.168.10.20",
+     "start": 1775909237.9801323,
+     "end": 1775909277.5878859
+    }
+   ],
+   "start": 1775909200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "stat_failures",
+     "src": "192.168.10.66",
+     "detected_ts": 1775909240.0,
+     "explanation": "192.168.10.66: 4.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 3.2 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1775909282.0,
+     "first_ts": 1775909237.0
+    },
+    {
+     "type": "failed_connections",
+     "src": "192.168.10.66",
+     "detected_ts": 1775909242.961037,
+     "explanation": "192.168.10.66 had 80 failed connections in 60 s (limit 10). Why they failed: 80 refused (RST to SYN). Nearly all go to 192.168.10.20:3389: like repeatedly trying a locked door (brute force or a dead service).",
+     "detector": "rule",
+     "cleared_ts": 1775909333,
+     "first_ts": 1775909237.980732
+    }
+   ]
+  },
+  {
+   "name": "brute_strong_2",
+   "kind": "attack",
+   "attack": "brute",
+   "level": "strong",
+   "incidents": [
+    {
+     "type": "brute",
+     "level": "strong",
+     "src": "192.168.10.66",
+     "target": "192.168.10.20",
+     "start": 1775910239.5205286,
+     "end": 1775910279.1326482
+    }
+   ],
+   "start": 1775910200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "stat_failures",
+     "src": "192.168.10.66",
+     "detected_ts": 1775910246.0,
+     "explanation": "192.168.10.66: 5.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 3.6 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1775910287.0,
+     "first_ts": 1775910243.0
+    },
+    {
+     "type": "failed_connections",
+     "src": "192.168.10.66",
+     "detected_ts": 1775910248.0,
+     "explanation": "192.168.10.66 had 80 failed connections in 60 s (limit 10). Why they failed: 80 no reply to SYN. Nearly all go to 192.168.10.20:22: like repeatedly trying a locked door (brute force or a dead service).",
+     "detector": "rule",
+     "cleared_ts": 1775910339,
+     "first_ts": 1775910243.0
+    }
+   ]
+  },
+  {
+   "name": "brute_medium_1",
+   "kind": "attack",
+   "attack": "brute",
+   "level": "medium",
+   "incidents": [
+    {
+     "type": "brute",
+     "level": "medium",
+     "src": "192.168.10.66",
+     "target": "192.168.10.20",
+     "start": 1775713237.3980713,
+     "end": 1775713312.9523447
+    }
+   ],
+   "start": 1775713200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "failed_connections",
+     "src": "192.168.10.66",
+     "detected_ts": 1775713277.936823,
+     "explanation": "192.168.10.66 had 16 failed connections in 60 s (limit 10). Why they failed: 16 refused (RST to SYN). Nearly all go to 192.168.10.20:3389: like repeatedly trying a locked door (brute force or a dead service).",
+     "detector": "rule",
+     "cleared_ts": 1775713334,
+     "first_ts": 1775713237.398671
+    }
+   ]
+  },
+  {
+   "name": "brute_medium_2",
+   "kind": "attack",
+   "attack": "brute",
+   "level": "medium",
+   "incidents": [
+    {
+     "type": "brute",
+     "level": "medium",
+     "src": "192.168.10.66",
+     "target": "192.168.10.20",
+     "start": 1775714241.1343076,
+     "end": 1775714316.6476243
+    }
+   ],
+   "start": 1775714200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "failed_connections",
+     "src": "192.168.10.66",
+     "detected_ts": 1775714285.0,
+     "explanation": "192.168.10.66 had 16 failed connections in 60 s (limit 10). Why they failed: 16 no reply to SYN. Nearly all go to 192.168.10.20:22: like repeatedly trying a locked door (brute force or a dead service).",
+     "detector": "rule",
+     "cleared_ts": 1775714341,
+     "first_ts": 1775714245.0
+    }
+   ]
+  },
+  {
+   "name": "brute_low_1",
+   "kind": "attack",
+   "attack": "brute",
+   "level": "low",
+   "incidents": [
+    {
+     "type": "brute",
+     "level": "low",
+     "src": "192.168.10.66",
+     "target": "192.168.10.20",
+     "start": 1773592233.0533662,
+     "end": 1773592323.1436586
+    }
+   ],
+   "start": 1773592200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "brute_low_2",
+   "kind": "attack",
+   "attack": "brute",
+   "level": "low",
+   "incidents": [
+    {
+     "type": "brute",
+     "level": "low",
+     "src": "192.168.10.66",
+     "target": "192.168.10.20",
+     "start": 1773593235.4583735,
+     "end": 1773593326.8638415
+    }
+   ],
+   "start": 1773593200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "flood_strong_1",
+   "kind": "attack",
+   "attack": "flood",
+   "level": "strong",
+   "incidents": [
+    {
+     "type": "flood",
+     "level": "strong",
+     "src": "192.168.10.66",
+     "target": "192.168.10.20",
+     "start": 1775811235.8610952,
+     "end": 1775811250.8607793
+    }
+   ],
+   "start": 1775811200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "stat_bytes",
+     "src": "192.168.10.66",
+     "detected_ts": 1775811240.0,
+     "explanation": "192.168.10.66: 19.44 MB in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.00 MB, and the normal range ends at 16.52 MB (mean + 3 standard deviations on a log(1+x) scale). z = 3.1 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1775811252.0,
+     "first_ts": 1775811235.0
+    },
+    {
+     "type": "high_volume",
+     "src": "192.168.10.66",
+     "detected_ts": 1775811241.0,
+     "explanation": "192.168.10.66 sent more than 1.00 MB/s for 15 seconds in a row (limit 5 s). Average 3.96 MB/s, peak 4.00 MB/s. Main destination 192.168.10.20:9999 (100% of this second's bytes).",
+     "detector": "rule",
+     "cleared_ts": null,
+     "first_ts": 1775811236.0
+    }
+   ]
+  },
+  {
+   "name": "flood_strong_2",
+   "kind": "attack",
+   "attack": "flood",
+   "level": "strong",
+   "incidents": [
+    {
+     "type": "flood",
+     "level": "strong",
+     "src": "192.168.10.66",
+     "target": "192.168.10.20",
+     "start": 1775812241.8072455,
+     "end": 1775812256.8069296
+    }
+   ],
+   "start": 1775812200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "stat_bytes",
+     "src": "192.168.10.66",
+     "detected_ts": 1775812246.0,
+     "explanation": "192.168.10.66: 19.23 MB in the last 5 s. Compared with the whole network's normal (host not seen in training; 7805 host-seconds of clean traffic): typically about 0.00 MB, and the normal range ends at 16.52 MB (mean + 3 standard deviations on a log(1+x) scale). z = 3.1 > 3.",
+     "detector": "statistical",
+     "cleared_ts": 1775812258.0,
+     "first_ts": 1775812241.0
+    },
+    {
+     "type": "high_volume",
+     "src": "192.168.10.66",
+     "detected_ts": 1775812247.0,
+     "explanation": "192.168.10.66 sent more than 1.00 MB/s for 15 seconds in a row (limit 5 s). Average 3.95 MB/s, peak 4.00 MB/s. Main destination 192.168.10.20:9999 (100% of this second's bytes).",
+     "detector": "rule",
+     "cleared_ts": null,
+     "first_ts": 1775812242.0
+    }
+   ]
+  },
+  {
+   "name": "flood_medium_1",
+   "kind": "attack",
+   "attack": "flood",
+   "level": "medium",
+   "incidents": [
+    {
+     "type": "flood",
+     "level": "medium",
+     "src": "192.168.10.66",
+     "target": "192.168.10.20",
+     "start": 1775615239.575535,
+     "end": 1775615247.5747898
+    }
+   ],
+   "start": 1775615200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "high_volume",
+     "src": "192.168.10.66",
+     "detected_ts": 1775615245.0,
+     "explanation": "192.168.10.66 sent more than 1.00 MB/s for 7 seconds in a row (limit 5 s). Average 1.50 MB/s, peak 1.50 MB/s. Main destination 192.168.10.20:9999 (100% of this second's bytes).",
+     "detector": "rule",
+     "cleared_ts": 1775615248.0,
+     "first_ts": 1775615240.0
+    }
+   ]
+  },
+  {
+   "name": "flood_medium_2",
+   "kind": "attack",
+   "attack": "flood",
+   "level": "medium",
+   "incidents": [
+    {
+     "type": "flood",
+     "level": "medium",
+     "src": "192.168.10.66",
+     "target": "192.168.10.20",
+     "start": 1775616235.658099,
+     "end": 1775616243.6573536
+    }
+   ],
+   "start": 1775616200.0,
+   "duration": 120,
+   "alerts": [
+    {
+     "type": "high_volume",
+     "src": "192.168.10.66",
+     "detected_ts": 1775616241.0,
+     "explanation": "192.168.10.66 sent more than 1.00 MB/s for 7 seconds in a row (limit 5 s). Average 1.50 MB/s, peak 1.50 MB/s. Main destination 192.168.10.20:9999 (100% of this second's bytes).",
+     "detector": "rule",
+     "cleared_ts": 1775616244.0,
+     "first_ts": 1775616236.0
+    }
+   ]
+  },
+  {
+   "name": "flood_low_1",
+   "kind": "attack",
+   "attack": "flood",
+   "level": "low",
+   "incidents": [
+    {
+     "type": "flood",
+     "level": "low",
+     "src": "192.168.10.66",
+     "target": "192.168.10.20",
+     "start": 1773494240.0928702,
+     "end": 1773494255.09173
+    }
+   ],
+   "start": 1773494200.0,
+   "duration": 120,
+   "alerts": []
+  },
+  {
+   "name": "flood_low_2",
+   "kind": "attack",
+   "attack": "flood",
+   "level": "low",
+   "incidents": [
+    {
+     "type": "flood",
+     "level": "low",
+     "src": "192.168.10.66",
+     "target": "192.168.10.20",
+     "start": 1773495232.578816,
+     "end": 1773495247.5776758
+    }
+   ],
+   "start": 1773495200.0,
+   "duration": 120,
+   "alerts": []
+  }
+ ]
+}

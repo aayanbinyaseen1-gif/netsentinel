@@ -20,7 +20,7 @@ class Engine:
     RING = 40000
 
     def __init__(self, cfg=None, run_id=None, sensor_id="sensor-1", baseline=None, learn_seconds=0,
-                 detectors=("rule", "statistical"), keep_packets=True):
+                 detectors=("rule", "statistical"), keep_packets=True, track_hosts=False):
         self.cfg = cfg or SensorConfig()
         self.sensor_id = sensor_id
         self.run_id = run_id or f"{sensor_id}-{time.strftime('%Y%m%d-%H%M%S')}"
@@ -40,12 +40,16 @@ class Engine:
         self.total_bytes = 0
         self.first_ts = None
         self.last_ts = None
+        # (host, 10-second window) pairs in which a host sent traffic; used to measure false positives
+        self.host_windows = set() if track_hosts else None
 
     # ---------------- input ----------------
     def process(self, rec):
         if self.first_ts is None:
             self.first_ts = rec.ts
         self.last_ts = rec.ts
+        if self.host_windows is not None:
+            self.host_windows.add((rec.src, int(rec.ts) // 10))
         self.total_packets += 1
         self.total_bytes += rec.length
         for s in self.rates.add_packet(rec):
