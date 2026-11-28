@@ -38,7 +38,7 @@ export async function mount(el) {
     </div>
 
     <div class="grid g-2">
-      <section class="panel"><div class="panel-head"><h2>Who talks to whom</h2><span class="note">drag to rearrange, scroll to zoom</span></div><div class="map" id="map"></div></section>
+      <section class="panel"><div class="panel-head"><h2>Who talks to whom</h2><span class="note">click a host to see its flows; Ctrl + scroll to zoom</span></div><div class="map" id="map"></div></section>
       <section class="panel"><div class="panel-head"><h2>Live packets</h2><span class="note">most recent first</span></div>
         <div class="ticker"><table><tbody id="ticker"></tbody></table></div></section>
     </div>
@@ -178,15 +178,23 @@ function readouts(stats, d) {
   const box = $("#readouts");
   if (!box) return;
   const sorted = [...secs.values()].sort((a, b) => a.sec - b.sec);
-  const last = sorted.length > 1 ? sorted[sorted.length - 2] : sorted[0];  // last COMPLETE second
+  let last = sorted.length > 1 ? sorted[sorted.length - 2] : sorted[0];  // last COMPLETE second
+  const finished = d ? !d.online : readouts.finished;
+  if (d) readouts.finished = finished;
+  if (finished && sorted.length) {
+    // session over: show the average over the recording instead of the final quiet second
+    const busy = sorted.filter((x) => x.pkts > 0);
+    const n = busy.length || 1;
+    last = { pkts: busy.reduce((a, x) => a + x.pkts, 0) / n, bytes: busy.reduce((a, x) => a + x.bytes, 0) / n };
+  }
   const run = currentRun() || {};
   if (d) readouts.ctx = d;
   const ctx = readouts.ctx || { flows: {}, alert_counts: {} };
   const activeFlows = stats ? stats.active_flows : run.active_flows;
   const open = ctx.alert_counts.open || 0;
   box.innerHTML = `
-    <div class="readout"><div class="v num">${last ? fmtNum(last.pkts) : "–"}<small>pkt/s</small></div><div class="k">Packets</div></div>
-    <div class="readout"><div class="v num">${last ? fmtBits(last.bytes * 8).replace(/ (\S+)$/, "<small>$1</small>") : "–"}</div><div class="k">Throughput</div></div>
+    <div class="readout"><div class="v num">${last ? fmtNum(last.pkts) : "–"}<small>pkt/s</small></div><div class="k">${finished ? "Average packets" : "Packets"}</div></div>
+    <div class="readout"><div class="v num">${last ? fmtBits(last.bytes * 8).replace(/ (\S+)$/, "<small>$1</small>") : "–"}</div><div class="k">${finished ? "Average throughput" : "Throughput"}</div></div>
     <div class="readout"><div class="v num">${fmtNum(activeFlows ?? 0)}</div><div class="k">Active flows</div></div>
     <div class="readout"><div class="v num">${fmtNum(ctx.flows.failed || 0)}</div><div class="k">Failed connections</div></div>
     <div class="readout ${open ? "is-alarm" : ""}"><div class="v num">${fmtNum(open)}<small>of ${fmtNum(ctx.alert_counts.total || 0)}</small></div><div class="k">Open alerts</div></div>`;

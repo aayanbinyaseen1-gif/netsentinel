@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 01:02:34",
+ "generated": "2026-11-29 01:10:06",
  "config": {
   "syn_timeout": 3.0,
   "tcp_idle": 120.0,
@@ -42,7 +42,7 @@
  "baseline": {
   "stats": {
    "attempts": {
-    "mean": 0.6423212290624888,
+    "mean": 0.642321229062489,
     "std": 0.8903275213095556
    },
    "failures": {
@@ -50,44 +50,14 @@
     "std": 0.0633070824726422
    },
    "bytes": {
-    "mean": 8.502049377227916,
-    "std": 2.7578740829378887
+    "mean": 8.50204937722791,
+    "std": 2.757874082937889
    }
   },
   "samples": 7822,
   "source": "6 clean synthetic training runs",
   "transform": "log",
   "hosts": {
-   "192.168.10.15": {
-    "n": 404,
-    "attempts": {
-     "mean": 1.5247008098571573,
-     "std": 0.6338007773507832
-    },
-    "failures": {
-     "mean": 0.09510972286293841,
-     "std": 0.26301895839297135
-    },
-    "bytes": {
-     "mean": 7.563653253268669,
-     "std": 1.6657557262349423
-    }
-   },
-   "192.168.10.1": {
-    "n": 734,
-    "attempts": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 6.007728687472425,
-     "std": 0.57963540674447
-    }
-   },
    "104.16.132.229": {
     "n": 637,
     "attempts": {
@@ -101,6 +71,21 @@
     "bytes": {
      "mean": 12.320428836177376,
      "std": 1.229825748614877
+    }
+   },
+   "192.168.10.15": {
+    "n": 404,
+    "attempts": {
+     "mean": 1.5247008098571573,
+     "std": 0.6338007773507832
+    },
+    "failures": {
+     "mean": 0.09510972286293841,
+     "std": 0.26301895839297135
+    },
+    "bytes": {
+     "mean": 7.563653253268669,
+     "std": 1.6657557262349423
     }
    },
    "192.168.10.16": {
@@ -118,19 +103,19 @@
      "std": 1.4171098054460747
     }
    },
-   "192.168.10.13": {
+   "192.168.10.1": {
     "n": 734,
     "attempts": {
-     "mean": 0.8589197204993367,
-     "std": 0.958495244479362
+     "mean": 0.0,
+     "std": 0.0
     },
     "failures": {
      "mean": 0.0,
      "std": 0.0
     },
     "bytes": {
-     "mean": 7.001828085858117,
-     "std": 1.4788099458164181
+     "mean": 6.007728687472425,
+     "std": 0.57963540674447
     }
    },
    "151.101.1.69": {
@@ -163,6 +148,21 @@
      "std": 1.5855125379180546
     }
    },
+   "192.168.10.13": {
+    "n": 734,
+    "attempts": {
+     "mean": 0.8589197204993367,
+     "std": 0.958495244479362
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 7.001828085858117,
+     "std": 1.4788099458164181
+    }
+   },
    "192.168.10.18": {
     "n": 376,
     "attempts": {
@@ -193,6 +193,21 @@
      "std": 0.859452474070117
     }
    },
+   "192.168.10.7": {
+    "n": 729,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 5.747448951906045,
+     "std": 0.3539607944674692
+    }
+   },
    "162.159.200.1": {
     "n": 375,
     "attempts": {
@@ -221,21 +236,6 @@
     "bytes": {
      "mean": 7.966265738352592,
      "std": 1.4762457247696217
-    }
-   },
-   "192.168.10.7": {
-    "n": 729,
-    "attempts": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 5.747448951906045,
-     "std": 0.3539607944674692
     }
    },
    "192.168.10.14": {
@@ -674,6 +674,43 @@
    ],
    "false_alerts": 2,
    "false_alerts_per_hour": 1.875
+  }
+ },
+ "paired_delay": {
+  "scan": {
+   "n": 4,
+   "rule_median": 1.0175621509552002,
+   "statistical_median": 0.8207062482833862,
+   "rule_mean": 1.030640184879303,
+   "statistical_mean": 0.8405907154083252
+  },
+  "all": {
+   "n": 10,
+   "rule_median": 2.010632872581482,
+   "statistical_median": 1.4968445301055908,
+   "rule_mean": 2.991864824295044,
+   "statistical_mean": 2.4460655450820923
+  },
+  "burst": {
+   "n": 2,
+   "rule_median": 1.002026081085205,
+   "statistical_median": 1.133647084236145,
+   "rule_mean": 1.002026081085205,
+   "statistical_mean": 1.133647084236145
+  },
+  "brute": {
+   "n": 2,
+   "rule_median": 6.730188012123108,
+   "statistical_median": 4.249669551849365,
+   "rule_mean": 6.730188012123108,
+   "statistical_mean": 4.249669551849365
+  },
+  "flood": {
+   "n": 2,
+   "rule_median": 5.165829658508301,
+   "statistical_median": 5.165829658508301,
+   "rule_mean": 5.165829658508301,
+   "statistical_mean": 5.165829658508301
   }
  },
  "per_run": {
@@ -3254,7 +3291,7 @@
      "type": "connection_burst",
      "src": "192.168.10.66",
      "detected_ts": 1775034234.97646,
-     "explanation": "192.168.10.66 made 500 connection attempts in 10 s (limit 50). Peak so far: 500. Targets: 500 distinct ports on 1 host(s). Many different ports on few hosts: this looks like a port scan.",
+     "explanation": "192.168.10.66 made 500 connection attempts in 10 s (limit 50). Peak: 500. Targets: 500 ports on 1 host. Many different ports on few hosts: this looks like a port scan.",
      "detector": "rule",
      "cleared_ts": 1775034247,
      "first_ts": 1775034234.726268
@@ -3329,7 +3366,7 @@
      "type": "connection_burst",
      "src": "192.168.10.66",
      "detected_ts": 1775035229.043793,
-     "explanation": "192.168.10.66 made 500 connection attempts in 10 s (limit 50). Peak so far: 500. Targets: 500 distinct ports on 1 host(s). Many different ports on few hosts: this looks like a port scan.",
+     "explanation": "192.168.10.66 made 500 connection attempts in 10 s (limit 50). Peak: 500. Targets: 500 ports on 1 host. Many different ports on few hosts: this looks like a port scan.",
      "detector": "rule",
      "cleared_ts": 1775035242,
      "first_ts": 1775035228.794198
@@ -3377,7 +3414,7 @@
      "type": "connection_burst",
      "src": "192.168.10.66",
      "detected_ts": 1774838240.873647,
-     "explanation": "192.168.10.66 made 51 connection attempts in 10 s (limit 50). Peak so far: 51. Targets: 51 distinct ports on 1 host(s). Many different ports on few hosts: this looks like a port scan.",
+     "explanation": "192.168.10.66 made 51 connection attempts in 10 s (limit 50). Peak: 51. Targets: 51 ports on 1 host. Many different ports on few hosts: this looks like a port scan.",
      "detector": "rule",
      "cleared_ts": 1774838243,
      "first_ts": 1774838230.891418
@@ -3425,7 +3462,7 @@
      "type": "connection_burst",
      "src": "192.168.10.66",
      "detected_ts": 1774839238.845276,
-     "explanation": "192.168.10.66 made 51 connection attempts in 10 s (limit 50). Peak so far: 51. Targets: 51 distinct ports on 1 host(s). Many different ports on few hosts: this looks like a port scan.",
+     "explanation": "192.168.10.66 made 51 connection attempts in 10 s (limit 50). Peak: 51. Targets: 51 ports on 1 host. Many different ports on few hosts: this looks like a port scan.",
      "detector": "rule",
      "cleared_ts": 1774839241,
      "first_ts": 1774839228.850807
@@ -3524,7 +3561,7 @@
      "type": "connection_burst",
      "src": "192.168.10.66",
      "detected_ts": 1776007243.519322,
-     "explanation": "192.168.10.66 made 400 connection attempts in 10 s (limit 50). Peak so far: 400. Targets: 1 distinct ports on 1 host(s). Almost all to the same service: this looks like a connection flood or brute-force tool.",
+     "explanation": "192.168.10.66 made 400 connection attempts in 10 s (limit 50). Peak: 400. Targets: 1 port on 1 host. Almost all to the same service: this looks like a connection flood or brute-force tool.",
      "detector": "rule",
      "cleared_ts": 1776007260,
      "first_ts": 1776007242.521459
@@ -3572,7 +3609,7 @@
      "type": "connection_burst",
      "src": "192.168.10.66",
      "detected_ts": 1776008232.217436,
-     "explanation": "192.168.10.66 made 400 connection attempts in 10 s (limit 50). Peak so far: 400. Targets: 1 distinct ports on 1 host(s). Almost all to the same service: this looks like a connection flood or brute-force tool.",
+     "explanation": "192.168.10.66 made 400 connection attempts in 10 s (limit 50). Peak: 400. Targets: 1 port on 1 host. Almost all to the same service: this looks like a connection flood or brute-force tool.",
      "detector": "rule",
      "cleared_ts": 1776008249,
      "first_ts": 1776008231.211246

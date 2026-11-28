@@ -144,6 +144,7 @@ def main():
     print("Running both detectors ...")
     per, alerts_by_run = run_detection(test, records, cfg, baseline)
     agg = {det: M.aggregate(per[det], det, durations) for det in per}
+    paired = M.paired_delays(per["rule"], per["statistical"])
 
     pts = None if a.quick else (print("Sweeping limits ...") or sweep(test, records, cfg, baseline, durations))
 
@@ -152,7 +153,7 @@ def main():
 
     out = {
         "generated": time.strftime("%Y-%m-%d %H:%M:%S"), "config": cfg.to_dict(), "baseline": baseline.to_dict(),
-        "summary": agg, "per_run": per, "sweep": pts, "health": {"confusion": conf, "windows": hwin},
+        "summary": agg, "paired_delay": paired, "per_run": per, "sweep": pts, "health": {"confusion": conf, "windows": hwin},
         "runs": [{"name": r["name"], "kind": r["kind"], "attack": r.get("attack"), "level": r.get("level"),
                   "incidents": labels_of(r["name"])["incidents"], "start": labels_of(r["name"])["start"],
                   "duration": durations[r["name"]],

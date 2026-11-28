@@ -35,7 +35,7 @@ async function load(el, id, implicit, live = false) {
   const next = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null;
   const isStat = a.detector === "statistical";
   const delay = a.detected_ts - a.first_ts;
-  const target = a.details?.targets?.[0] || a.details?.top_destination || a.details?.top_targets?.[0]?.[0] || null;
+  const target = targetOf(a);
 
   el.innerHTML = `
   <div class="page">
@@ -96,6 +96,17 @@ async function load(el, id, implicit, live = false) {
   }));
 }
 
+// where the behaviour was aimed: one host:port if it dominates, otherwise just the host
+function targetOf(a) {
+  const d = a.details || {};
+  if (d.top_targets?.length) {
+    const [t, n] = d.top_targets[0];
+    return n >= 0.5 * (a.peak || a.observed || 1) ? t : t.split(":")[0];
+  }
+  if (d.targets?.length === 1) return d.targets[0];
+  return d.top_destination || null;
+}
+
 function metricName(a) {
   return {
     connection_burst: `Connection attempts in the last ${a.details?.window_s ?? 10} s`,
@@ -131,7 +142,7 @@ function corroboration(a) {
   const other = a.detector === "rule" ? "statistical" : "rule-based";
   if (!a.corroborated_by.length) return `<p class="muted" style="margin:0;font-size:13.5px">The ${other} detector did not flag ${esc(a.src)} during this alert.</p>`;
   return `<p style="margin:0 0 8px;font-size:13.5px">The ${other} detector also flagged ${esc(a.src)}:</p>
-    <ul class="alist">${a.corroborated_by.map((o) => `<li><a href="#/why/${esc(o.id)}"><span></span><span class="t">${esc(TYPE_NAMES[o.type] || o.type)}</span><span class="when">${fmtTime(o.detected_ts)}</span></a></li>`).join("")}</ul>`;
+    <ul class="alist">${a.corroborated_by.map((o) => `<li><a href="#/why/${esc(o.id)}" style="grid-template-columns:1fr auto"><span class="t">${esc(TYPE_NAMES[o.type] || o.type)}</span><span class="when">${fmtTime(o.detected_ts)}</span></a></li>`).join("")}</ul>`;
 }
 
 function healthCard(a) {
@@ -162,8 +173,8 @@ function buildTrace(a) {
       datasets: [
         { type: "line", label: metricName(a), data: pts, borderColor: C.cyan, borderWidth: 2, pointRadius: 0, stepped: a.type === "high_volume" ? false : "before",
           glow: true, fill: { target: { value: limit }, above: "rgba(255,77,94,0.22)", below: "rgba(63,224,240,0.05)" } },
-        { type: "scatter", label: "evidence", data: ev, pointStyle: "line", rotation: 90, radius: 7, hoverRadius: 10,
-          borderColor: "rgba(255,181,71,0.85)", borderWidth: 1.5 },
+        { type: "scatter", label: "evidence", data: ev, pointStyle: "line", rotation: 90, radius: 6, hoverRadius: 10,
+          borderColor: ev.length > 60 ? "rgba(255,181,71,0.35)" : "rgba(255,181,71,0.85)", borderWidth: 1, hoverBorderColor: C.amber, hoverBorderWidth: 2 },
       ],
     },
     options: {

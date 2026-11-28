@@ -22,20 +22,22 @@ export async function mount(el) {
   const runs = d.runs;
   const nAttack = runs.filter((r) => r.kind === "attack").length;
   const nNormal = runs.filter((r) => r.kind === "normal").length;
-  const speed = (s.rule.delay_mean.scan && s.statistical.delay_mean.scan) ? s.rule.delay_mean.scan / s.statistical.delay_mean.scan : null;
+  const pd = d.paired_delay || {};
+  const ps = pd.scan;
+  const speed = ps && ps.statistical_median > 0 ? ps.rule_median / ps.statistical_median : null;
 
   el.innerHTML = `
   <div class="page">
     <div><h1 class="title">Results</h1>
       <p class="lede">${nAttack + nNormal} labelled lab runs (${nAttack} with an attack, ${nNormal} with only normal office traffic), analysed by both detectors.
       Rules caught ${pct(s.rule.detection_rate.all)} of the attacks; the statistical detector caught ${pct(s.statistical.detection_rate.all)}
-      ${speed ? `but noticed port scans about ${Math.round(speed)} times sooner` : ""}. The statistical baseline was learned from separate clean runs, never from the test runs.</p></div>
+      ${speed ? `but, on the port scans both caught, raised its alert ${speed >= 1.5 ? `about ${speed.toFixed(speed < 10 ? 1 : 0)} times sooner` : "about as fast"} (median ${fmtDur(ps.statistical_median)} against ${fmtDur(ps.rule_median)})` : ""}. The statistical baseline was learned from separate clean runs, never from the test runs.</p></div>
 
     <div class="stat-tiles">
       ${tile("Detection rate", (det) => pct(s[det].detection_rate.all), "of attacks caught")}
       ${tile("False positive rate", (det) => pct(s[det].fpr, 2), "of normal host-windows")}
       ${tile("False alerts per hour", (det) => s[det].false_alerts_per_hour.toFixed(1), "on all test traffic")}
-      ${tile("Alert delay, port scans", (det) => fmtDur(s[det].delay_median.scan), "median, first packet to alert")}
+      ${tile("Alert delay, all attacks", (det) => fmtDur(pd.all ? pd.all[det + "_median"] : null), `median over the ${pd.all ? pd.all.n : 0} attacks both caught`)}
     </div>
 
     <div class="grid g-2">
@@ -48,11 +50,12 @@ export async function mount(el) {
         <div class="panel-head"><h2>Catching more costs false alarms</h2><span class="note">each point is one setting; the ringed point is the default</span></div>
         <div class="chart-box" style="height:300px"><canvas id="sweep"></canvas></div>
         <div class="legend-row" style="margin-top:8px"><span class="l-rule">Rule limits scaled ×0.25 to ×5</span><span class="l-stat">Statistical k = 1 to 20</span></div>
+        <p class="muted" style="font-size:13px;margin:10px 0 0">Up and to the left is better. Lowering the rule limits, or k, moves a detector to the right: it catches more attacks but raises more false alarms.</p>
       </section>
     </div>
 
     <div class="grid g-2">
-      <section class="panel"><div class="panel-head"><h2>How fast the alert fired</h2><span class="note">mean seconds from the attack's first packet</span></div>
+      <section class="panel"><div class="panel-head"><h2>How fast the alert fired</h2><span class="note">median time from the attack's first packet, attacks both detectors caught</span></div>
         <div class="chart-box"><canvas id="delay"></canvas></div></section>
       <section class="panel"><div class="panel-head"><h2>Network health diagnosis</h2><span class="note">${pct(d.health.confusion.accuracy)} correct over ${d.health.confusion.n} five-second windows</span></div>
         ${confusion(d.health.confusion)}
@@ -90,7 +93,7 @@ export async function mount(el) {
   </div>`;
 
   drawSweep(d);
-  drawDelay(s);
+  drawDelay(pd);
   $("#swim").innerHTML = swimlanes(runs);
   setupPlayground(d);
 }
@@ -131,35 +134,34 @@ function drawSweep(d) {
     pointRadius: d.sweep[det].map((p) => (p.param === def ? 7 : 3.5)),
     pointBorderWidth: d.sweep[det].map((p) => (p.param === def ? 3 : 1)),
     pointBackgroundColor: d.sweep[det].map((p) => (p.param === def ? "#07131c" : col)),
-    data: d.sweep[det].map((p) => ({ x: p.fpr * 100, y: p.detection * 100, label: p.label, fah: p.false_alerts_per_hour })),
+    data: d.sweep[det].map((p) => ({ x: Math.max(0.01, p.fpr * 100), y: p.detection * 100, label: p.label, fah: p.false_alerts_per_hour, fpr: p.fpr })),
   }));
   charts.push(new Chart($("#sweep").getContext("2d"), {
     type: "scatter", data: { datasets: ds },
     options: {
       parsing: false,
       scales: {
-        x: { type: "logarithmic", min: 0.01, title: { display: true, text: "False positive rate (%, log scale)" }, grid: { color: C.grid },
-          ticks: { callback: (v) => ([0.01, 0.1, 1, 10, 100].includes(+v) ? `${v}%` : "") } },
+        x: { type: "logarithmic", min: 0.01, max: 100, title: { display: true, text: "False positive rate (log scale; points at 0.01% had none)" }, grid: { color: C.grid },
+          ticks: { maxRotation: 0, autoSkip: false, callback: (v) => ([0.01, 0.1, 1, 10, 100].includes(+v) ? `${v}%` : "") } },
         y: valueAxis((v) => `${v}%`, { min: 0, max: 100, title: { display: true, text: "Attacks detected" } }),
       },
-      plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}, ${it.raw.label}: ${it.raw.y.toFixed(0)}% detected, ${it.raw.x.toFixed(2)}% FPR, ${it.raw.fah.toFixed(1)} false alerts/h` } } },
+      plugins: { tooltip: { callbacks: { label: (it) => `${it.dataset.label}, ${it.raw.label}: ${it.raw.y.toFixed(0)}% detected, ${(it.raw.fpr * 100).toFixed(2)}% FPR, ${it.raw.fah.toFixed(1)} false alerts/h` } } },
     },
   }));
-  // a zero FPR cannot sit on a log axis: such points are drawn at the left edge (0.01 %)
-  for (const set of ds) for (const p of set.data) if (p.x < 0.01) p.x = 0.01;
-  charts.at(-1).update();
 }
 
-function drawDelay(s) {
-  const labels = TYPES.map((t) => ATTACK_NAMES[t]);
+function drawDelay(pd) {
+  const types = TYPES.filter((t) => pd[t]);
+  const labels = types.map((t) => `${ATTACK_NAMES[t]} (${pd[t].n})`);
   charts.push(new Chart($("#delay").getContext("2d"), {
     type: "bar",
     data: { labels, datasets: [["rule", C.amber], ["statistical", C.cyan]].map(([det, col]) => ({
       label: det === "rule" ? "Rule-based" : "Statistical", backgroundColor: col + "cc", borderRadius: 4, barPercentage: 0.7,
-      data: TYPES.map((t) => s[det].delay_mean[t] ?? null) })) },
+      data: types.map((t) => pd[t][det + "_median"]) })) },
     options: {
       indexAxis: "y",
-      scales: { x: { type: "logarithmic", grid: { color: C.grid }, ticks: { callback: (v) => ([0.1, 1, 10, 100].includes(+v) ? `${v} s` : "") } }, y: { grid: { display: false } } },
+      scales: { x: { type: "logarithmic", grid: { color: C.grid }, title: { display: true, text: "seconds (log scale)" },
+          ticks: { maxRotation: 0, autoSkip: false, callback: (v) => ([0.1, 1, 10, 100].includes(+v) ? `${v} s` : "") } }, y: { grid: { display: false } } },
       plugins: { legend: { display: true, labels: { boxWidth: 10, boxHeight: 10 } },
         tooltip: { callbacks: { label: (it) => `${it.dataset.label}: ${fmtDur(it.parsed.x)}` } } },
     },
@@ -182,7 +184,7 @@ function confusion(cm) {
 }
 
 function swimlanes(runs, opts = {}) {
-  const W = 1000, labelW = 150, laneH = 18, gap = 5, top = 22;
+  const W = 1000, labelW = 200, laneH = 18, gap = 5, top = 22;
   const order = { attack: 0, normal: 1 };
   const rs = runs.slice().sort((a, b) => (order[a.kind] - order[b.kind]) || a.name.localeCompare(b.name, undefined, { numeric: true }));
   const maxDur = Math.max(...rs.map((r) => r.duration || 120));

@@ -78,7 +78,9 @@ class Engine:
             self._close_second(s)
 
     def finish(self, drain=70.0):
-        """End of a recording: let time run on so windows empty and alerts clear."""
+        """End of a recording: let time run on so windows empty and alerts clear.
+        The empty cool-down seconds are not reported as traffic."""
+        self._draining = True
         if self.last_ts is not None and drain:
             self.advance(self.last_ts + drain)
         for s in self.rates.flush():
@@ -109,9 +111,10 @@ class Engine:
         if self.stat:
             self.stat.on_second(s)
         h = self.health.on_second(s.sec)
-        if h:
+        if h and not (getattr(self, "_draining", False) and h["start"] > (self.last_ts or 0)):
             self.out_health.append(h)
-        self.out_seconds.append(s.to_dict())
+        if not (getattr(self, "_draining", False) and s.sec > (self.last_ts or 0)):
+            self.out_seconds.append(s.to_dict())
 
     # ---------------- output ----------------
     @property

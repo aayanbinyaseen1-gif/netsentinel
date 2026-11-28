@@ -57,6 +57,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }   /* the hidden attribute always wins over display rules */
 html, body { margin: 0; height: 100%; }
 body {
   background:
@@ -255,11 +256,11 @@ h1.title { margin: 0; font-size: var(--t-2xl); font-weight: 600; font-stretch: 1
 
 /* bars (protocol mix, talkers, risk) */
 .bars { display: flex; flex-direction: column; gap: 9px; }
-.bar { display: grid; grid-template-columns: minmax(90px, 0.9fr) 2fr auto; gap: 10px; align-items: center; font-size: var(--t-sm); }
+.bar { display: grid; grid-template-columns: 118px minmax(40px, 1fr) auto; gap: 10px; align-items: center; font-size: var(--t-sm); }
 .bar .lab { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar .track { height: 7px; border-radius: 4px; background: rgba(124, 151, 166, 0.12); overflow: hidden; }
 .bar .fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, rgba(63, 224, 240, 0.55), var(--cyan)); transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.bar .val { color: var(--muted); font-stretch: 85%; min-width: 64px; text-align: right; }
+.bar .val { color: var(--muted); font-stretch: 85%; min-width: 58px; text-align: right; }
 .bar.is-attacker .lab { color: var(--red); }
 .bar.is-attacker .fill { background: linear-gradient(90deg, rgba(255, 77, 94, 0.5), var(--red)); }
 .bar.is-risk .fill { background: linear-gradient(90deg, rgba(255, 181, 71, 0.5), var(--amber)); }
@@ -547,10 +548,12 @@ tr.expand td { background: rgba(4, 12, 18, 0.5) !important; cursor: default; whi
   .rail a.is-active::before { display: none; }
   .main { padding-bottom: 70px; }
   .page { padding: 16px 16px 30px; }
-  .topbar { padding: 10px 16px; flex-wrap: wrap; }
+  .topbar { padding: 10px 16px; flex-wrap: wrap; position: static; }
   #run-select { max-width: none; flex: 1 1 100%; order: 5; }
   .wordmark span { display: none; }
-  .g-4, .stat-tiles, .measures { grid-template-columns: 1fr 1fr; }
+  .g-4 { grid-template-columns: 1fr; }
+  .stat-tiles, .measures { grid-template-columns: 1fr 1fr; }
+  .bar { grid-template-columns: 112px minmax(30px, 1fr) auto; }
   .readouts { grid-template-columns: 1fr 1fr; }
   .arow { grid-template-columns: 14px 1fr; }
   .arow .when, .arow .status { text-align: left; grid-column: 2; }

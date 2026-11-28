@@ -102,3 +102,20 @@ def confusion(pairs, labels):
         m[t][p] = m[t].get(p, 0) + 1
     correct = sum(1 for t, p in pairs if t == p)
     return {"matrix": m, "accuracy": correct / len(pairs) if pairs else 0.0, "n": len(pairs)}
+
+
+def paired_delays(rule_runs, stat_runs):
+    """Alert delay compared fairly: only incidents that BOTH detectors caught.
+    (Averaging each detector over its own catches would favour the one that skips hard cases.)"""
+    out = {}
+    for name, rr in rule_runs.items():
+        for ri, si in zip(rr["incidents"], stat_runs[name]["incidents"]):
+            if ri["detected"] and si["detected"]:
+                for key in (ri["type"], "all"):
+                    out.setdefault(key, {"rule": [], "statistical": []})
+                    out[key]["rule"].append(ri["delay"])
+                    out[key]["statistical"].append(si["delay"])
+    return {k: {"n": len(v["rule"]),
+                "rule_median": statistics.median(v["rule"]), "statistical_median": statistics.median(v["statistical"]),
+                "rule_mean": statistics.fmean(v["rule"]), "statistical_mean": statistics.fmean(v["statistical"])}
+            for k, v in out.items()}

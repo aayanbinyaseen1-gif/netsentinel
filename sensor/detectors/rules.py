@@ -12,6 +12,10 @@ from collections import defaultdict, deque, Counter
 from .alert import Alert
 
 
+def plural(n, word, many=None):
+    return f"{n} {word if n == 1 else (many or word + 's')}"
+
+
 def fmt_bytes(n):
     for unit in ("B", "KB", "MB", "GB"):
         if abs(n) < 1000 or unit == "GB":
@@ -74,7 +78,7 @@ class RuleDetector:
         elif len(ports) <= 2:
             hint = " Almost all to the same service: this looks like a connection flood or brute-force tool."
         a.explanation = (f"{src} made {n} connection attempts in {rc.burst_window:g} s (limit {rc.burst_limit}). "
-                         f"Peak so far: {a.peak}. Targets: {len(ports)} distinct ports on {len(hosts)} host(s).{hint}")
+                         f"Peak: {a.peak}. Targets: {plural(len(ports), 'port')} on {plural(len(hosts), 'host')}.{hint}")
         a.details = {"window_s": rc.burst_window, "distinct_ports": len(ports), "distinct_hosts": len(hosts),
                      "top_ports": top_ports, "targets": sorted(hosts)[:10]}
         for _, _, _, ids in dq:

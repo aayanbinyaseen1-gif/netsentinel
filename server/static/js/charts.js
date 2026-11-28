@@ -52,8 +52,8 @@ Chart.register({
     const { ctx, chartArea: a, scales: { x } } = chart;
     ctx.save();
     ctx.font = '600 11px "Saira", sans-serif';
-    let lastX = -1e9, row = 0;
-    for (const m of items) {
+    const rowEnds = [-1e9, -1e9, -1e9, -1e9];   // right edge of the last label in each row
+    for (const m of items.slice().sort((p, q) => p.x - q.x)) {
       const px = x.getPixelForValue(m.x);
       if (px < a.left || px > a.right) continue;
       ctx.strokeStyle = m.color;
@@ -66,11 +66,14 @@ Chart.register({
       ctx.fillStyle = m.color;
       ctx.beginPath(); ctx.arc(px, a.top + 8, 4, 0, Math.PI * 2); ctx.fill();
       if (m.label) {
-        row = px - lastX < 120 ? (row + 1) % 3 : 0;
-        lastX = px;
+        // put the label in the first row where it does not overlap; skip it if every row is taken
         const tw = ctx.measureText(m.label).width;
         const lx = Math.min(px + 7, a.right - tw - 2);
-        ctx.fillText(m.label, lx, a.top + 12 + row * 13);
+        const row = rowEnds.findIndex((end) => lx > end + 8);
+        if (row >= 0) {
+          rowEnds[row] = lx + tw;
+          ctx.fillText(m.label, lx, a.top + 12 + row * 13);
+        }
       }
     }
     ctx.restore();

@@ -7,7 +7,10 @@ export function createMap(el) {
   const root = svg.append("g");
   const gLinks = root.append("g");
   const gNodes = root.append("g");
-  svg.call(d3.zoom().scaleExtent([0.4, 4]).on("zoom", (e) => root.attr("transform", e.transform)));
+  // zoom only with Ctrl/Cmd + scroll, so normal scrolling still moves the page
+  svg.call(d3.zoom().scaleExtent([0.4, 4]).filter((e) => e.type !== "wheel" || e.ctrlKey || e.metaKey)
+    .on("zoom", (e) => root.attr("transform", e.transform)));
+  let bounds = { w: 600, h: 380 };
   const legend = document.createElement("div");
   legend.className = "legend";
   legend.innerHTML = `<span><i style="border-color:#3fe0f0"></i>Inside the network</span><span><i style="border-color:#7c97a6"></i>Outside</span>
@@ -25,12 +28,19 @@ export function createMap(el) {
     .force("x", d3.forceX().strength(0.05))
     .force("y", d3.forceY().strength(0.07))
     .on("tick", () => {
+      // keep every host inside the panel (labels sit to the right of the node)
+      for (const n of nodes) {
+        n.x = Math.max(-bounds.w / 2 + n.r + 6, Math.min(bounds.w / 2 - n.r - 104, n.x));
+        n.y = Math.max(-bounds.h / 2 + n.r + 8, Math.min(bounds.h / 2 - n.r - 34, n.y));
+      }
       gLinks.selectAll("line").attr("x1", (d) => d.source.x).attr("y1", (d) => d.source.y).attr("x2", (d) => d.target.x).attr("y2", (d) => d.target.y);
       gNodes.selectAll("g.node").attr("transform", (d) => `translate(${d.x},${d.y})`);
     });
 
   function resize() {
     const { width, height } = el.getBoundingClientRect();
+    if (!width || !height) return;
+    bounds = { w: width, h: height };
     svg.attr("viewBox", [-width / 2, -height / 2, width, height]);
   }
   resize();
