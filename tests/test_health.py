@@ -20,13 +20,15 @@ def transfer(rtt, seconds=5, seg_per_s=500, lose_every=0):
             hm.add(f.tcp(t + 0.0005, C, 40000, S, 5201, "A", seq, 1, b"x" * MSS))   # retransmission
         seq += MSS
         hm.add(f.tcp(t + rtt, S, 5201, C, 40000, "A", 1, seq))
-    return hm.on_second(int(seconds + rtt + 1))
+    return hm.on_second(max(int(seconds + rtt + 1), 4))   # a sample needs a full 5 s window
 
 
 def test_goodput_rtt_and_loss_measurement():
     m = transfer(0.010)
     assert abs(m["rtt_ms"] - 10.0) < 0.5
-    assert abs(m["goodput_mbps"] - 500 * MSS * 8 * 5 / 6 / 1e6) < 0.5    # 5 s of data in a 6 s window
+    # goodput = new bytes / time the transfer was active (about 5 s), not the whole window
+    assert abs(m["goodput_mbps"] - 500 * MSS * 8 / 1e6) < 0.1
+    assert m["measured"] == f"{C}:40000 -> {S}:5201"
     assert m["loss"] == 0 and m["jitter_ms"] < 0.5
 
 
@@ -51,3 +53,29 @@ def test_diagnosis_rule_table():
     assert diagnose(_m(loss=0.05), hc)[0] == "Random loss"
     assert diagnose(_m(goodput_mbps=2, rtt_ms=200, jitter_ms=40), hc)[0] == "Congestion"
     assert diagnose(_m(data_segments=3), hc)[0] == "Unclear"
+
+
+def test_light_traffic_is_unclear_not_bandwidth_limit():
+    """A few small requests: low speed because of low demand, so no diagnosis."""
+    m = transfer(0.010, seconds=1, seg_per_s=10)
+    assert m["diagnosis"] == "Unclear" and "No large, sustained transfer" in m["reason"]
+
+
+def test_biggest_transfer_is_measured_not_a_mix():
+    hm = HealthMonitor(SensorConfig())
+    f = Feed()
+    # bulk upload with 10 ms RTT ...
+    seq = 1
+    for i in range(400):
+        t = 0.01 + i / 100
+        hm.add(f.tcp(t, C, 40000, S, 5201, "A", seq, 1, b"x" * MSS))
+        seq += MSS
+        hm.add(f.tcp(t + 0.010, S, 5201, C, 40000, "A", 1, seq))
+    # ... while a tiny chatty connection has 200 ms RTT
+    seq2 = 1
+    for i in range(10):
+        hm.add(f.tcp(0.5 + i * 0.3, C, 41000, S, 80, "PA", seq2, 1, b"q"))
+        seq2 += 1
+        hm.add(f.tcp(0.7 + i * 0.3, S, 80, C, 41000, "A", 1, seq2))
+    m = hm.on_second(4)
+    assert abs(m["rtt_ms"] - 10) < 0.5 and m["jitter_ms"] < 0.5

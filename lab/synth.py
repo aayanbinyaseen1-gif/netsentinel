@@ -253,7 +253,7 @@ LEVELS = {
 }
 
 
-def attack(sim, kind, level, t):
+def attack(sim, kind, level, t, src=ATTACKER):
     r = sim.r
     times = []
     if kind == "scan":
@@ -262,16 +262,16 @@ def attack(sim, kind, level, t):
         for i, p in enumerate(ports):
             ts = t + i / rate + r.uniform(0, 0.2 / rate)
             if p in OPEN_PORTS_WEB:
-                sim.half_open_probe(ATTACKER, WEB, p, ts, 0.0006)
+                sim.half_open_probe(src, WEB, p, ts, 0.0006)
             else:
-                sim.refused(ATTACKER, WEB, p, ts, 0.0006)
+                sim.refused(src, WEB, p, ts, 0.0006)
             times.append(ts)
         target = WEB
     elif kind == "burst":
         n, rate = LEVELS[kind][level]
         for i in range(n):
             ts = t + i / rate + r.uniform(0, 0.5 / rate)
-            sim.http_conn(ATTACKER, WEB, ts, 0.0006)
+            sim.http_conn(src, WEB, ts, 0.0006)
             times.append(ts)
         target = WEB
     elif kind == "brute":
@@ -280,27 +280,27 @@ def attack(sim, kind, level, t):
         for i in range(n):
             ts = t + i / rate + r.uniform(0, 0.3 / rate)
             if filtered:
-                sim.timeout(ATTACKER, SRV20, 22, ts)
+                sim.timeout(src, SRV20, 22, ts)
             else:
-                sim.refused(ATTACKER, SRV20, 3389, ts, 0.0006)
+                sim.refused(src, SRV20, 3389, ts, 0.0006)
             times.append(ts)
         target = SRV20
     elif kind == "flood":
         bps, secs = LEVELS[kind][level]
         size = 1400
         pps = bps / (size + 42)
-        cp = sim.eport(ATTACKER)
+        cp = sim.eport(src)
         k = 0
         ts = t
         while ts < t + secs:
-            sim.add(ts, G.udp(ATTACKER, cp, SRV20, 9999, PAY[:size]))
+            sim.add(ts, G.udp(src, cp, SRV20, 9999, PAY[:size]))
             times.append(ts)
             k += 1
             ts = t + k / pps
         target = SRV20
     else:
         raise ValueError(kind)
-    return {"type": kind, "level": level, "src": ATTACKER, "target": target, "start": min(times), "end": max(times)}
+    return {"type": kind, "level": level, "src": src, "target": target, "start": min(times), "end": max(times)}
 
 
 # ---------------- health transfers ----------------
@@ -314,7 +314,7 @@ HEALTH = {
 }
 
 
-def health_run(sim, cond, duration=24):
+def health_run(sim, cond, duration=24, t=None, client=None):
     rate, base, step, loss = HEALTH[cond]
     r = sim.r
     state = {"x": 0.0}
@@ -325,10 +325,12 @@ def health_run(sim, cond, duration=24):
         else:
             state["x"] = r.gauss(0, step)
         return max(0.0005, base + state["x"])
-    t = sim.start + 2
-    sim.upload(CLIENTS[0], "10.10.2.2", 5201, t, duration, rate, rtt_fn, loss)
-    for k in range(3):
-        sim.dns(CLIENTS[3], sim.start + 1 + k * 8, r.choice(DOMAINS))
+    alone = t is None
+    t = sim.start + 2 if alone else t
+    sim.upload(client or CLIENTS[0], "10.10.2.2", 5201, t, duration, rate, rtt_fn, loss)
+    if alone:
+        for k in range(3):
+            sim.dns(CLIENTS[3], sim.start + 1 + k * 8, r.choice(DOMAINS))
     return {"condition": cond, "start": t, "end": t + duration}
 
 
@@ -353,6 +355,7 @@ def plan(train_runs=6, normal_runs=8, attack_seeds=2):
             runs.append({"name": "health_" + cond.lower().replace(" ", "_") + f"_{s+1}", "set": "health",
                          "kind": "health", "condition": cond, "seed": 5000 + 31 * s + len(cond)})
     runs.append({"name": "demo_mixed", "set": "demo", "kind": "demo", "seed": 42})
+    runs.append({"name": "demo_health", "set": "demo", "kind": "demo_health", "seed": 43})
     return runs
 
 
@@ -373,9 +376,18 @@ def build(run, outdir, duration=120):
     elif run["kind"] == "demo":
         duration = 180
         background(sim, duration, heavy=None)
-        for kind, level, at in (("scan", "strong", 25), ("brute", "medium", 50), ("flood", "strong", 110),
-                                ("burst", "strong", 140)):
-            labels["incidents"].append(attack(sim, kind, level, sim.start + at))
+        # four different attackers, so each incident gets its own alerts on the dashboard
+        for kind, level, at, src in (("scan", "strong", 25, "192.168.10.66"), ("brute", "medium", 50, "192.168.10.77"),
+                                     ("flood", "strong", 110, "192.168.10.88"), ("burst", "strong", 140, "192.168.10.99")):
+            labels["incidents"].append(attack(sim, kind, level, sim.start + at, src))
+        labels["duration"] = duration
+    elif run["kind"] == "demo_health":
+        # a speed test that walks through every network condition, 22 s each
+        duration = 140
+        background(sim, duration, heavy=None)
+        labels["health_phases"] = []
+        for i, cond in enumerate(HEALTH):
+            labels["health_phases"].append(health_run(sim, cond, 22, sim.start + 10 + i * 26, CLIENTS[0]))
         labels["duration"] = duration
     else:
         heavy = (run.get("heavy_rate", 6e6), sim.r.randint(12, 22) * 1_000_000) if run.get("heavy") else None

@@ -40,6 +40,7 @@ class StatConfig:
 class HealthConfig:
     window: float = 5.0            # seconds per health sample
     min_segments: int = 30         # data segments needed before we diagnose
+    min_active: float = 0.5        # ...and the transfer must be sending for at least half the window
     min_rtt_samples: int = 5
     loss_high: float = 0.02        # > 2 % retransmitted segments
     rtt_high_ms: float = 60.0      # median RTT above this = high delay

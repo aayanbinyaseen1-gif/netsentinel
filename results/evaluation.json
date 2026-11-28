@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 00:32:00",
+ "generated": "2026-11-29 00:39:21",
  "config": {
   "syn_timeout": 3.0,
   "tcp_idle": 120.0,
@@ -31,6 +31,7 @@
   "health": {
    "window": 5.0,
    "min_segments": 30,
+   "min_active": 0.5,
    "min_rtt_samples": 5,
    "loss_high": 0.02,
    "rtt_high_ms": 60.0,
@@ -41,24 +42,24 @@
  "baseline": {
   "stats": {
    "attempts": {
-    "mean": 0.6483649300773744,
-    "std": 0.8900104928025687
+    "mean": 0.6483649300773753,
+    "std": 0.8900104928025693
    },
    "failures": {
-    "mean": 0.0037014947527973497,
-    "std": 0.05485383435360044
+    "mean": 0.0037014947527973475,
+    "std": 0.05485383435360043
    },
    "bytes": {
-    "mean": 8.5102577042678,
-    "std": 2.7032206415675337
+    "mean": 8.510257704267813,
+    "std": 2.7032206415675333
    }
   },
   "samples": 7805,
   "source": "6 clean synthetic training runs",
   "transform": "log",
   "hosts": {
-   "104.16.132.229": {
-    "n": 614,
+   "192.168.10.1": {
+    "n": 732,
     "attempts": {
      "mean": 0.0,
      "std": 0.0
@@ -68,8 +69,8 @@
      "std": 0.0
     },
     "bytes": {
-     "mean": 12.232985678556897,
-     "std": 1.3077039048835497
+     "mean": 6.020334961738736,
+     "std": 0.5719935179954204
     }
    },
    "192.168.10.15": {
@@ -87,36 +88,6 @@
      "std": 1.601752908977545
     }
    },
-   "192.168.10.16": {
-    "n": 402,
-    "attempts": {
-     "mean": 1.593656616907108,
-     "std": 0.622046911546954
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 7.960139587754223,
-     "std": 1.3663989548763886
-    }
-   },
-   "192.168.10.1": {
-    "n": 732,
-    "attempts": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 6.020334961738736,
-     "std": 0.5719935179954204
-    }
-   },
    "13.107.42.14": {
     "n": 565,
     "attempts": {
@@ -132,19 +103,34 @@
      "std": 1.277999586531371
     }
    },
-   "192.168.10.13": {
-    "n": 731,
+   "104.16.132.229": {
+    "n": 614,
     "attempts": {
-     "mean": 0.8956788188942899,
-     "std": 0.9449732981942399
+     "mean": 0.0,
+     "std": 0.0
     },
     "failures": {
      "mean": 0.0,
      "std": 0.0
     },
     "bytes": {
-     "mean": 7.074881078324267,
-     "std": 1.4760628995248617
+     "mean": 12.232985678556897,
+     "std": 1.3077039048835497
+    }
+   },
+   "192.168.10.16": {
+    "n": 402,
+    "attempts": {
+     "mean": 1.593656616907108,
+     "std": 0.622046911546954
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 7.960139587754223,
+     "std": 1.3663989548763886
     }
    },
    "192.168.10.12": {
@@ -160,6 +146,21 @@
     "bytes": {
      "mean": 8.245771813537553,
      "std": 1.6030751513213501
+    }
+   },
+   "192.168.10.13": {
+    "n": 731,
+    "attempts": {
+     "mean": 0.8956788188942899,
+     "std": 0.9449732981942399
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 7.074881078324267,
+     "std": 1.4760628995248617
     }
    },
    "192.168.10.18": {
@@ -192,34 +193,19 @@
      "std": 0.8633938911120392
     }
    },
-   "162.159.200.1": {
-    "n": 355,
+   "192.168.10.14": {
+    "n": 362,
     "attempts": {
-     "mean": 0.0,
-     "std": 0.0
+     "mean": 1.528546868837124,
+     "std": 0.686038901121933
     },
     "failures": {
      "mean": 0.0,
      "std": 0.0
     },
     "bytes": {
-     "mean": 4.690874960532278,
-     "std": 0.31282436458948987
-    }
-   },
-   "192.168.10.7": {
-    "n": 725,
-    "attempts": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "failures": {
-     "mean": 0.0,
-     "std": 0.0
-    },
-    "bytes": {
-     "mean": 5.743799311930559,
-     "std": 0.34795879665707924
+     "mean": 7.796074685764522,
+     "std": 1.5133448006656813
     }
    },
    "192.168.10.11": {
@@ -237,19 +223,34 @@
      "std": 1.3748161901185827
     }
    },
-   "192.168.10.14": {
-    "n": 362,
+   "192.168.10.7": {
+    "n": 725,
     "attempts": {
-     "mean": 1.528546868837124,
-     "std": 0.686038901121933
+     "mean": 0.0,
+     "std": 0.0
     },
     "failures": {
      "mean": 0.0,
      "std": 0.0
     },
     "bytes": {
-     "mean": 7.796074685764522,
-     "std": 1.5133448006656813
+     "mean": 5.743799311930559,
+     "std": 0.34795879665707924
+    }
+   },
+   "162.159.200.1": {
+    "n": 355,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 4.690874960532278,
+     "std": 0.31282436458948987
     }
    },
    "192.168.10.17": {
@@ -2063,7 +2064,138 @@
    }
   }
  },
- "sweep": null,
+ "sweep": {
+  "rule": [
+   {
+    "param": 0.25,
+    "label": "limits \u00d70.25",
+    "detection": 1.0,
+    "fpr": 0.08564045773348099,
+    "false_alerts_per_hour": 437.8125
+   },
+   {
+    "param": 0.4,
+    "label": "limits \u00d70.4",
+    "detection": 0.9166666666666666,
+    "fpr": 0.024916943521594685,
+    "false_alerts_per_hour": 126.5625
+   },
+   {
+    "param": 0.6,
+    "label": "limits \u00d70.6",
+    "detection": 0.9166666666666666,
+    "fpr": 0.002030269472129937,
+    "false_alerts_per_hour": 10.3125
+   },
+   {
+    "param": 0.8,
+    "label": "limits \u00d70.8",
+    "detection": 0.75,
+    "fpr": 0.00036913990402362494,
+    "false_alerts_per_hour": 1.875
+   },
+   {
+    "param": 1.0,
+    "label": "limits \u00d71",
+    "detection": 0.6666666666666666,
+    "fpr": 0.00018456995201181247,
+    "false_alerts_per_hour": 0.9375
+   },
+   {
+    "param": 1.5,
+    "label": "limits \u00d71.5",
+    "detection": 0.5,
+    "fpr": 0.00018456995201181247,
+    "false_alerts_per_hour": 0.9375
+   },
+   {
+    "param": 2.0,
+    "label": "limits \u00d72",
+    "detection": 0.4166666666666667,
+    "fpr": 0.0,
+    "false_alerts_per_hour": 0.0
+   },
+   {
+    "param": 3.0,
+    "label": "limits \u00d73",
+    "detection": 0.4166666666666667,
+    "fpr": 0.0,
+    "false_alerts_per_hour": 0.0
+   },
+   {
+    "param": 5.0,
+    "label": "limits \u00d75",
+    "detection": 0.3333333333333333,
+    "fpr": 0.0,
+    "false_alerts_per_hour": 0.0
+   }
+  ],
+  "statistical": [
+   {
+    "param": 1.0,
+    "label": "k = 1",
+    "detection": 1.0,
+    "fpr": 0.24529346622369877,
+    "false_alerts_per_hour": 1581.5625
+   },
+   {
+    "param": 1.5,
+    "label": "k = 1.5",
+    "detection": 0.8333333333333334,
+    "fpr": 0.09302325581395349,
+    "false_alerts_per_hour": 555.9375
+   },
+   {
+    "param": 2.0,
+    "label": "k = 2",
+    "detection": 0.75,
+    "fpr": 0.02011812476928756,
+    "false_alerts_per_hour": 109.6875
+   },
+   {
+    "param": 3.0,
+    "label": "k = 3",
+    "detection": 0.4166666666666667,
+    "fpr": 0.0,
+    "false_alerts_per_hour": 0.0
+   },
+   {
+    "param": 4.0,
+    "label": "k = 4",
+    "detection": 0.3333333333333333,
+    "fpr": 0.0,
+    "false_alerts_per_hour": 0.0
+   },
+   {
+    "param": 6.0,
+    "label": "k = 6",
+    "detection": 0.16666666666666666,
+    "fpr": 0.0,
+    "false_alerts_per_hour": 0.0
+   },
+   {
+    "param": 8.0,
+    "label": "k = 8",
+    "detection": 0.08333333333333333,
+    "fpr": 0.0,
+    "false_alerts_per_hour": 0.0
+   },
+   {
+    "param": 12.0,
+    "label": "k = 12",
+    "detection": 0.08333333333333333,
+    "fpr": 0.0,
+    "false_alerts_per_hour": 0.0
+   },
+   {
+    "param": 20.0,
+    "label": "k = 20",
+    "detection": 0.0,
+    "fpr": 0.0,
+    "false_alerts_per_hour": 0.0
+   }
+  ]
+ },
  "health": {
   "confusion": {
    "matrix": {
@@ -2125,106 +2257,124 @@
     "truth": "Healthy",
     "start": 1769410202,
     "end": 1769410207,
-    "goodput_mbps": 39.973632,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:51205 -> 10.10.2.2:5201",
+    "goodput_mbps": 40.003994299788936,
     "rtt_ms": 3.996133804321289,
     "rtt_p90_ms": 4.241943359375,
-    "jitter_ms": 0.21495192004229768,
+    "handshake_rtt_ms": 3.679037094116211,
+    "jitter_ms": 0.2149498857145682,
     "loss": 0.0,
     "data_segments": 17112,
     "retransmissions": 0,
     "dup_acks": 0,
-    "rtt_samples": 8373,
-    "transfers": 1,
+    "rtt_samples": 8372,
     "diagnosis": "Healthy",
-    "reason": "Everything is near normal (goodput 39.97 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+    "reason": "Everything is near normal (goodput 40.00 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
    },
    {
     "run": "health_healthy_1",
     "truth": "Healthy",
     "start": 1769410207,
     "end": 1769410212,
-    "goodput_mbps": 39.99232,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:51205 -> 10.10.2.2:5201",
+    "goodput_mbps": 39.9962144373074,
     "rtt_ms": 3.9958953857421875,
     "rtt_p90_ms": 4.244089126586914,
+    "handshake_rtt_ms": 3.679037094116211,
     "jitter_ms": 0.21749266541102255,
     "loss": 0.0,
     "data_segments": 17120,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 8388,
-    "transfers": 1,
     "diagnosis": "Healthy",
-    "reason": "Everything is near normal (goodput 39.99 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+    "reason": "Everything is near normal (goodput 40.00 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
    },
    {
     "run": "health_healthy_1",
     "truth": "Healthy",
     "start": 1769410212,
     "end": 1769410217,
-    "goodput_mbps": 39.994656,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:51205 -> 10.10.2.2:5201",
+    "goodput_mbps": 39.99549513888269,
     "rtt_ms": 3.993988037109375,
     "rtt_p90_ms": 4.241943359375,
+    "handshake_rtt_ms": 3.679037094116211,
     "jitter_ms": 0.2172987210825858,
     "loss": 0.0,
     "data_segments": 17121,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 8394,
-    "transfers": 1,
     "diagnosis": "Healthy",
-    "reason": "Everything is near normal (goodput 39.99 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+    "reason": "Everything is near normal (goodput 40.00 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
    },
    {
     "run": "health_healthy_1",
     "truth": "Healthy",
     "start": 1769410217,
     "end": 1769410222,
-    "goodput_mbps": 39.994656,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:51205 -> 10.10.2.2:5201",
+    "goodput_mbps": 39.99761602865202,
     "rtt_ms": 3.9991140365600586,
     "rtt_p90_ms": 4.246950149536133,
+    "handshake_rtt_ms": 3.679037094116211,
     "jitter_ms": 0.21880887086144887,
     "loss": 0.0,
     "data_segments": 17121,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 8404,
-    "transfers": 1,
     "diagnosis": "Healthy",
-    "reason": "Everything is near normal (goodput 39.99 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+    "reason": "Everything is near normal (goodput 40.00 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
    },
    {
     "run": "health_healthy_2",
     "truth": "Healthy",
     "start": 1769441202,
     "end": 1769441207,
-    "goodput_mbps": 39.982976,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:58909 -> 10.10.2.2:5201",
+    "goodput_mbps": 40.01831245200664,
     "rtt_ms": 3.993988037109375,
     "rtt_p90_ms": 4.238128662109375,
-    "jitter_ms": 0.2166962973000281,
+    "handshake_rtt_ms": 4.160881042480469,
+    "jitter_ms": 0.21671876666429954,
     "loss": 0.0,
     "data_segments": 17116,
     "retransmissions": 0,
     "dup_acks": 0,
-    "rtt_samples": 8394,
-    "transfers": 1,
+    "rtt_samples": 8393,
     "diagnosis": "Healthy",
-    "reason": "Everything is near normal (goodput 39.98 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+    "reason": "Everything is near normal (goodput 40.02 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
    },
    {
     "run": "health_healthy_2",
     "truth": "Healthy",
     "start": 1769441207,
     "end": 1769441212,
-    "goodput_mbps": 39.985312,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:58909 -> 10.10.2.2:5201",
+    "goodput_mbps": 39.98702424345067,
     "rtt_ms": 3.9899349212646484,
     "rtt_p90_ms": 4.237890243530273,
+    "handshake_rtt_ms": 4.160881042480469,
     "jitter_ms": 0.21157868163763452,
     "loss": 0.0,
     "data_segments": 17117,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 8369,
-    "transfers": 1,
     "diagnosis": "Healthy",
     "reason": "Everything is near normal (goodput 39.99 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
    },
@@ -2233,16 +2383,19 @@
     "truth": "Healthy",
     "start": 1769441212,
     "end": 1769441217,
-    "goodput_mbps": 40.001664,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:58909 -> 10.10.2.2:5201",
+    "goodput_mbps": 40.00428688544023,
     "rtt_ms": 4.000186920166016,
     "rtt_p90_ms": 4.251003265380859,
+    "handshake_rtt_ms": 4.160881042480469,
     "jitter_ms": 0.21812109720139278,
     "loss": 0.0,
     "data_segments": 17124,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 8401,
-    "transfers": 1,
     "diagnosis": "Healthy",
     "reason": "Everything is near normal (goodput 40.00 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
    },
@@ -2251,34 +2404,40 @@
     "truth": "Healthy",
     "start": 1769441217,
     "end": 1769441222,
-    "goodput_mbps": 40.004,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:58909 -> 10.10.2.2:5201",
+    "goodput_mbps": 40.007311762486445,
     "rtt_ms": 3.9949417114257812,
     "rtt_p90_ms": 4.237890243530273,
+    "handshake_rtt_ms": 4.160881042480469,
     "jitter_ms": 0.21759307013516546,
     "loss": 0.0,
     "data_segments": 17125,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 8388,
-    "transfers": 1,
     "diagnosis": "Healthy",
-    "reason": "Everything is near normal (goodput 40.00 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
+    "reason": "Everything is near normal (goodput 40.01 Mbit/s, RTT 4.0 ms, jitter 0.2 ms, loss 0.0 %)."
    },
    {
     "run": "health_bandwidth_limit_1",
     "truth": "Bandwidth limit",
     "start": 1769418202,
     "end": 1769418207,
-    "goodput_mbps": 2.997088,
-    "rtt_ms": 4.012465476989746,
-    "rtt_p90_ms": 4.39000129699707,
-    "jitter_ms": 0.32217007903338596,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:55239 -> 10.10.2.2:5201",
+    "goodput_mbps": 2.999920051142336,
+    "rtt_ms": 4.0130615234375,
+    "rtt_p90_ms": 4.39906120300293,
+    "handshake_rtt_ms": 3.9739608764648438,
+    "jitter_ms": 0.3226030617952347,
     "loss": 0.0,
     "data_segments": 1283,
     "retransmissions": 0,
     "dup_acks": 0,
-    "rtt_samples": 642,
-    "transfers": 1,
+    "rtt_samples": 641,
     "diagnosis": "Bandwidth limit",
     "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
    },
@@ -2287,16 +2446,19 @@
     "truth": "Bandwidth limit",
     "start": 1769418207,
     "end": 1769418212,
-    "goodput_mbps": 2.997088,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:55239 -> 10.10.2.2:5201",
+    "goodput_mbps": 3.0005464621946416,
     "rtt_ms": 4.008054733276367,
     "rtt_p90_ms": 4.378080368041992,
+    "handshake_rtt_ms": 3.9739608764648438,
     "jitter_ms": 0.3274630755186081,
     "loss": 0.0,
     "data_segments": 1283,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 641,
-    "transfers": 1,
     "diagnosis": "Bandwidth limit",
     "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
    },
@@ -2305,16 +2467,19 @@
     "truth": "Bandwidth limit",
     "start": 1769418212,
     "end": 1769418217,
-    "goodput_mbps": 3.00176,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:55239 -> 10.10.2.2:5201",
+    "goodput_mbps": 3.0033181179200636,
     "rtt_ms": 4.00996208190918,
     "rtt_p90_ms": 4.391908645629883,
+    "handshake_rtt_ms": 3.9739608764648438,
     "jitter_ms": 0.33474265600661995,
     "loss": 0.0,
     "data_segments": 1285,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 643,
-    "transfers": 1,
     "diagnosis": "Bandwidth limit",
     "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
    },
@@ -2323,16 +2488,19 @@
     "truth": "Bandwidth limit",
     "start": 1769418217,
     "end": 1769418222,
-    "goodput_mbps": 2.999424,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:55239 -> 10.10.2.2:5201",
+    "goodput_mbps": 3.0013879991527737,
     "rtt_ms": 3.9849281311035156,
     "rtt_p90_ms": 4.374980926513672,
+    "handshake_rtt_ms": 3.9739608764648438,
     "jitter_ms": 0.33996220497928803,
     "loss": 0.0,
     "data_segments": 1284,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 642,
-    "transfers": 1,
     "diagnosis": "Bandwidth limit",
     "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
    },
@@ -2341,16 +2509,19 @@
     "truth": "Bandwidth limit",
     "start": 1769449202,
     "end": 1769449207,
-    "goodput_mbps": 2.997088,
-    "rtt_ms": 3.978610038757324,
-    "rtt_p90_ms": 4.353046417236328,
-    "jitter_ms": 0.3381281300751542,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:49771 -> 10.10.2.2:5201",
+    "goodput_mbps": 3.001031988926258,
+    "rtt_ms": 3.9780139923095703,
+    "rtt_p90_ms": 4.359006881713867,
+    "handshake_rtt_ms": 4.021883010864258,
+    "jitter_ms": 0.3384094685316086,
     "loss": 0.0,
     "data_segments": 1283,
     "retransmissions": 0,
     "dup_acks": 0,
-    "rtt_samples": 642,
-    "transfers": 1,
+    "rtt_samples": 641,
     "diagnosis": "Bandwidth limit",
     "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
    },
@@ -2359,16 +2530,19 @@
     "truth": "Bandwidth limit",
     "start": 1769449207,
     "end": 1769449212,
-    "goodput_mbps": 2.999424,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:49771 -> 10.10.2.2:5201",
+    "goodput_mbps": 3.0020513560805084,
     "rtt_ms": 4.016518592834473,
     "rtt_p90_ms": 4.361152648925781,
+    "handshake_rtt_ms": 4.021883010864258,
     "jitter_ms": 0.3347616299824112,
     "loss": 0.0,
     "data_segments": 1284,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 642,
-    "transfers": 1,
     "diagnosis": "Bandwidth limit",
     "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
    },
@@ -2377,16 +2551,19 @@
     "truth": "Bandwidth limit",
     "start": 1769449212,
     "end": 1769449217,
-    "goodput_mbps": 3.00176,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:49771 -> 10.10.2.2:5201",
+    "goodput_mbps": 3.003530909294769,
     "rtt_ms": 4.011392593383789,
     "rtt_p90_ms": 4.395008087158203,
+    "handshake_rtt_ms": 4.021883010864258,
     "jitter_ms": 0.34388290738538724,
     "loss": 0.0,
     "data_segments": 1285,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 642,
-    "transfers": 1,
     "diagnosis": "Bandwidth limit",
     "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 0.0 %)."
    },
@@ -2395,52 +2572,61 @@
     "truth": "Bandwidth limit",
     "start": 1769449217,
     "end": 1769449222,
-    "goodput_mbps": 3.004096,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:49771 -> 10.10.2.2:5201",
+    "goodput_mbps": 3.0052295070324244,
     "rtt_ms": 4.0130615234375,
     "rtt_p90_ms": 4.372119903564453,
+    "handshake_rtt_ms": 4.021883010864258,
     "jitter_ms": 0.3572100790861611,
     "loss": 0.0,
     "data_segments": 1286,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 643,
-    "transfers": 1,
     "diagnosis": "Bandwidth limit",
-    "reason": "Speed is low while delay and loss stay normal (goodput 3.00 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 0.0 %)."
+    "reason": "Speed is low while delay and loss stay normal (goodput 3.01 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 0.0 %)."
    },
    {
     "run": "health_high_delay_1",
     "truth": "High delay",
     "start": 1769413202,
     "end": 1769413207,
-    "goodput_mbps": 19.379456,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:54202 -> 10.10.2.2:5201",
+    "goodput_mbps": 19.991441470129267,
     "rtt_ms": 149.81698989868164,
-    "rtt_p90_ms": 150.70486068725586,
-    "jitter_ms": 0.7332389889988536,
+    "rtt_p90_ms": 150.70295333862305,
+    "handshake_rtt_ms": 152.41003036499023,
+    "jitter_ms": 0.7325275577418122,
     "loss": 0.0,
     "data_segments": 8296,
     "retransmissions": 0,
     "dup_acks": 0,
-    "rtt_samples": 3395,
-    "transfers": 1,
+    "rtt_samples": 3394,
     "diagnosis": "High delay",
-    "reason": "Delay is long but steady and speed is fine (goodput 19.38 Mbit/s, RTT 149.8 ms, jitter 0.7 ms, loss 0.0 %)."
+    "reason": "Delay is long but steady and speed is fine (goodput 19.99 Mbit/s, RTT 149.8 ms, jitter 0.7 ms, loss 0.0 %)."
    },
    {
     "run": "health_high_delay_1",
     "truth": "High delay",
     "start": 1769413207,
     "end": 1769413212,
-    "goodput_mbps": 20.000832,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:54202 -> 10.10.2.2:5201",
+    "goodput_mbps": 20.002903681346694,
     "rtt_ms": 149.83510971069336,
     "rtt_p90_ms": 150.72894096374512,
+    "handshake_rtt_ms": 152.41003036499023,
     "jitter_ms": 0.7283801281587682,
     "loss": 0.0,
     "data_segments": 8562,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 3608,
-    "transfers": 1,
     "diagnosis": "High delay",
     "reason": "Delay is long but steady and speed is fine (goodput 20.00 Mbit/s, RTT 149.8 ms, jitter 0.7 ms, loss 0.0 %)."
    },
@@ -2449,16 +2635,19 @@
     "truth": "High delay",
     "start": 1769413212,
     "end": 1769413217,
-    "goodput_mbps": 20.00784,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:54202 -> 10.10.2.2:5201",
+    "goodput_mbps": 20.00842771092748,
     "rtt_ms": 149.8429775238037,
     "rtt_p90_ms": 150.7101058959961,
+    "handshake_rtt_ms": 152.41003036499023,
     "jitter_ms": 0.7266802994873315,
     "loss": 0.0,
     "data_segments": 8565,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 3639,
-    "transfers": 1,
     "diagnosis": "High delay",
     "reason": "Delay is long but steady and speed is fine (goodput 20.01 Mbit/s, RTT 149.8 ms, jitter 0.7 ms, loss 0.0 %)."
    },
@@ -2467,16 +2656,19 @@
     "truth": "High delay",
     "start": 1769413217,
     "end": 1769413222,
-    "goodput_mbps": 19.986816,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:54202 -> 10.10.2.2:5201",
+    "goodput_mbps": 19.989730838643293,
     "rtt_ms": 149.8565673828125,
     "rtt_p90_ms": 150.74610710144043,
+    "handshake_rtt_ms": 152.41003036499023,
     "jitter_ms": 0.7434714274153514,
     "loss": 0.0,
     "data_segments": 8556,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 3602,
-    "transfers": 1,
     "diagnosis": "High delay",
     "reason": "Delay is long but steady and speed is fine (goodput 19.99 Mbit/s, RTT 149.9 ms, jitter 0.7 ms, loss 0.0 %)."
    },
@@ -2485,52 +2677,61 @@
     "truth": "High delay",
     "start": 1769444202,
     "end": 1769444207,
-    "goodput_mbps": 19.402816,
-    "rtt_ms": 149.87897872924805,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:57913 -> 10.10.2.2:5201",
+    "goodput_mbps": 20.00157511961649,
+    "rtt_ms": 149.87945556640625,
     "rtt_p90_ms": 150.76208114624023,
-    "jitter_ms": 0.7393271886644016,
+    "handshake_rtt_ms": 149.50108528137207,
+    "jitter_ms": 0.7393587136527843,
     "loss": 0.0,
     "data_segments": 8306,
     "retransmissions": 0,
     "dup_acks": 0,
-    "rtt_samples": 3405,
-    "transfers": 1,
+    "rtt_samples": 3404,
     "diagnosis": "High delay",
-    "reason": "Delay is long but steady and speed is fine (goodput 19.40 Mbit/s, RTT 149.9 ms, jitter 0.7 ms, loss 0.0 %)."
+    "reason": "Delay is long but steady and speed is fine (goodput 20.00 Mbit/s, RTT 149.9 ms, jitter 0.7 ms, loss 0.0 %)."
    },
    {
     "run": "health_high_delay_2",
     "truth": "High delay",
     "start": 1769444207,
     "end": 1769444212,
-    "goodput_mbps": 19.993824,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:57913 -> 10.10.2.2:5201",
+    "goodput_mbps": 19.995915934183103,
     "rtt_ms": 149.84488487243652,
     "rtt_p90_ms": 150.7248878479004,
+    "handshake_rtt_ms": 149.50108528137207,
     "jitter_ms": 0.7350804894791599,
     "loss": 0.0,
     "data_segments": 8559,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 3616,
-    "transfers": 1,
     "diagnosis": "High delay",
-    "reason": "Delay is long but steady and speed is fine (goodput 19.99 Mbit/s, RTT 149.8 ms, jitter 0.7 ms, loss 0.0 %)."
+    "reason": "Delay is long but steady and speed is fine (goodput 20.00 Mbit/s, RTT 149.8 ms, jitter 0.7 ms, loss 0.0 %)."
    },
    {
     "run": "health_high_delay_2",
     "truth": "High delay",
     "start": 1769444212,
     "end": 1769444217,
-    "goodput_mbps": 20.005504,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:57913 -> 10.10.2.2:5201",
+    "goodput_mbps": 20.0081811047678,
     "rtt_ms": 149.85692501068115,
     "rtt_p90_ms": 150.74491500854492,
+    "handshake_rtt_ms": 149.50108528137207,
     "jitter_ms": 0.7289575539506765,
     "loss": 0.0,
     "data_segments": 8564,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 3634,
-    "transfers": 1,
     "diagnosis": "High delay",
     "reason": "Delay is long but steady and speed is fine (goodput 20.01 Mbit/s, RTT 149.9 ms, jitter 0.7 ms, loss 0.0 %)."
    },
@@ -2539,52 +2740,61 @@
     "truth": "High delay",
     "start": 1769444217,
     "end": 1769444222,
-    "goodput_mbps": 19.993824,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:57913 -> 10.10.2.2:5201",
+    "goodput_mbps": 19.99717950664348,
     "rtt_ms": 149.83701705932617,
     "rtt_p90_ms": 150.73084831237793,
+    "handshake_rtt_ms": 149.50108528137207,
     "jitter_ms": 0.7517964062916536,
     "loss": 0.0,
     "data_segments": 8559,
     "retransmissions": 0,
     "dup_acks": 0,
     "rtt_samples": 3591,
-    "transfers": 1,
     "diagnosis": "High delay",
-    "reason": "Delay is long but steady and speed is fine (goodput 19.99 Mbit/s, RTT 149.8 ms, jitter 0.8 ms, loss 0.0 %)."
+    "reason": "Delay is long but steady and speed is fine (goodput 20.00 Mbit/s, RTT 149.8 ms, jitter 0.8 ms, loss 0.0 %)."
    },
    {
     "run": "health_random_loss_1",
     "truth": "Random loss",
     "start": 1769414202,
     "end": 1769414207,
-    "goodput_mbps": 24.97184,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:52467 -> 10.10.2.2:5201",
+    "goodput_mbps": 24.993634251898023,
     "rtt_ms": 4.014015197753906,
     "rtt_p90_ms": 4.439830780029297,
-    "jitter_ms": 0.35340165376708477,
+    "handshake_rtt_ms": 3.899097442626953,
+    "jitter_ms": 0.35337056219011853,
     "loss": 0.04288656101710091,
     "data_segments": 11169,
     "retransmissions": 479,
     "dup_acks": 902,
-    "rtt_samples": 5268,
-    "transfers": 1,
+    "rtt_samples": 5267,
     "diagnosis": "Random loss",
-    "reason": "Retransmissions are high but delay is normal (goodput 24.97 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 4.3 %)."
+    "reason": "Retransmissions are high but delay is normal (goodput 24.99 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 4.3 %)."
    },
    {
     "run": "health_random_loss_1",
     "truth": "Random loss",
     "start": 1769414207,
     "end": 1769414212,
-    "goodput_mbps": 24.985856,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:52467 -> 10.10.2.2:5201",
+    "goodput_mbps": 24.987669470503526,
     "rtt_ms": 4.005908966064453,
     "rtt_p90_ms": 4.422187805175781,
+    "handshake_rtt_ms": 3.899097442626953,
     "jitter_ms": 0.35388043738416414,
     "loss": 0.03613589258358115,
     "data_segments": 11097,
     "retransmissions": 401,
     "dup_acks": 752,
     "rtt_samples": 5268,
-    "transfers": 1,
     "diagnosis": "Random loss",
     "reason": "Retransmissions are high but delay is normal (goodput 24.99 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 3.6 %)."
    },
@@ -2593,16 +2803,19 @@
     "truth": "Random loss",
     "start": 1769414212,
     "end": 1769414217,
-    "goodput_mbps": 24.988192,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:52467 -> 10.10.2.2:5201",
+    "goodput_mbps": 24.990390565988264,
     "rtt_ms": 4.017114639282227,
     "rtt_p90_ms": 4.425048828125,
+    "handshake_rtt_ms": 3.899097442626953,
     "jitter_ms": 0.3584233226148682,
     "loss": 0.035785109067964664,
     "data_segments": 11094,
     "retransmissions": 397,
     "dup_acks": 748,
     "rtt_samples": 5260,
-    "transfers": 1,
     "diagnosis": "Random loss",
     "reason": "Retransmissions are high but delay is normal (goodput 24.99 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 3.6 %)."
    },
@@ -2611,16 +2824,19 @@
     "truth": "Random loss",
     "start": 1769414217,
     "end": 1769414222,
-    "goodput_mbps": 24.999872,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:52467 -> 10.10.2.2:5201",
+    "goodput_mbps": 25.001226283955507,
     "rtt_ms": 4.014015197753906,
     "rtt_p90_ms": 4.429101943969727,
+    "handshake_rtt_ms": 3.899097442626953,
     "jitter_ms": 0.3590846852668654,
     "loss": 0.03845462713387242,
     "data_segments": 11130,
     "retransmissions": 428,
     "dup_acks": 842,
     "rtt_samples": 5276,
-    "transfers": 1,
     "diagnosis": "Random loss",
     "reason": "Retransmissions are high but delay is normal (goodput 25.00 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 3.8 %)."
    },
@@ -2629,70 +2845,82 @@
     "truth": "Random loss",
     "start": 1769445202,
     "end": 1769445207,
-    "goodput_mbps": 24.981184,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:52668 -> 10.10.2.2:5201",
+    "goodput_mbps": 25.002361146007374,
     "rtt_ms": 4.0149688720703125,
     "rtt_p90_ms": 4.453897476196289,
-    "jitter_ms": 0.35996197977490096,
+    "handshake_rtt_ms": 4.020929336547852,
+    "jitter_ms": 0.36002992230053654,
     "loss": 0.04218540080609046,
     "data_segments": 11165,
     "retransmissions": 471,
     "dup_acks": 888,
-    "rtt_samples": 5286,
-    "transfers": 1,
+    "rtt_samples": 5285,
     "diagnosis": "Random loss",
-    "reason": "Retransmissions are high but delay is normal (goodput 24.98 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 4.2 %)."
+    "reason": "Retransmissions are high but delay is normal (goodput 25.00 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 4.2 %)."
    },
    {
     "run": "health_random_loss_2",
     "truth": "Random loss",
     "start": 1769445207,
     "end": 1769445212,
-    "goodput_mbps": 24.992864,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:52668 -> 10.10.2.2:5201",
+    "goodput_mbps": 24.995558843222835,
     "rtt_ms": 4.019021987915039,
     "rtt_p90_ms": 4.430055618286133,
+    "handshake_rtt_ms": 4.020929336547852,
     "jitter_ms": 0.3495252827822048,
     "loss": 0.036039282818271914,
     "data_segments": 11099,
     "retransmissions": 400,
     "dup_acks": 745,
     "rtt_samples": 5298,
-    "transfers": 1,
     "diagnosis": "Random loss",
-    "reason": "Retransmissions are high but delay is normal (goodput 24.99 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 3.6 %)."
+    "reason": "Retransmissions are high but delay is normal (goodput 25.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 3.6 %)."
    },
    {
     "run": "health_random_loss_2",
     "truth": "Random loss",
     "start": 1769445212,
     "end": 1769445217,
-    "goodput_mbps": 25.004544,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:52668 -> 10.10.2.2:5201",
+    "goodput_mbps": 25.00825501806718,
     "rtt_ms": 4.00996208190918,
     "rtt_p90_ms": 4.420995712280273,
+    "handshake_rtt_ms": 4.020929336547852,
     "jitter_ms": 0.3498376644647525,
     "loss": 0.03749662800107904,
     "data_segments": 11121,
     "retransmissions": 417,
     "dup_acks": 785,
     "rtt_samples": 5288,
-    "transfers": 1,
     "diagnosis": "Random loss",
-    "reason": "Retransmissions are high but delay is normal (goodput 25.00 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 3.7 %)."
+    "reason": "Retransmissions are high but delay is normal (goodput 25.01 Mbit/s, RTT 4.0 ms, jitter 0.3 ms, loss 3.7 %)."
    },
    {
     "run": "health_random_loss_2",
     "truth": "Random loss",
     "start": 1769445217,
     "end": 1769445222,
-    "goodput_mbps": 25.00688,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:52668 -> 10.10.2.2:5201",
+    "goodput_mbps": 25.008239433791854,
     "rtt_ms": 4.0160417556762695,
     "rtt_p90_ms": 4.420042037963867,
+    "handshake_rtt_ms": 4.020929336547852,
     "jitter_ms": 0.36544671637213594,
     "loss": 0.037146968879294834,
     "data_segments": 11118,
     "retransmissions": 413,
     "dup_acks": 770,
     "rtt_samples": 5284,
-    "transfers": 1,
     "diagnosis": "Random loss",
     "reason": "Retransmissions are high but delay is normal (goodput 25.01 Mbit/s, RTT 4.0 ms, jitter 0.4 ms, loss 3.7 %)."
    },
@@ -2701,34 +2929,40 @@
     "truth": "Congestion",
     "start": 1769413202,
     "end": 1769413207,
-    "goodput_mbps": 2.835904,
-    "rtt_ms": 128.55052947998047,
-    "rtt_p90_ms": 351.40085220336914,
-    "jitter_ms": 22.69775432776351,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:54202 -> 10.10.2.2:5201",
+    "goodput_mbps": 2.9992173537360527,
+    "rtt_ms": 128.49903106689453,
+    "rtt_p90_ms": 353.7430763244629,
+    "handshake_rtt_ms": 270.3828811645508,
+    "jitter_ms": 22.69737058215671,
     "loss": 0.008169934640522876,
     "data_segments": 1224,
     "retransmissions": 10,
     "dup_acks": 18,
-    "rtt_samples": 182,
-    "transfers": 1,
+    "rtt_samples": 181,
     "diagnosis": "Congestion",
-    "reason": "Low speed with high and varying delay (goodput 2.84 Mbit/s, RTT 128.6 ms, jitter 22.7 ms, loss 0.8 %): queues are filling up."
+    "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 128.5 ms, jitter 22.7 ms, loss 0.8 %): queues are filling up."
    },
    {
     "run": "health_congestion_1",
     "truth": "Congestion",
     "start": 1769413207,
     "end": 1769413212,
-    "goodput_mbps": 3.00176,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:54202 -> 10.10.2.2:5201",
+    "goodput_mbps": 3.0033570915930485,
     "rtt_ms": 154.70147132873535,
     "rtt_p90_ms": 310.4710578918457,
+    "handshake_rtt_ms": 270.3828811645508,
     "jitter_ms": 30.23222938102762,
     "loss": 0.006955177743431221,
     "data_segments": 1294,
     "retransmissions": 9,
     "dup_acks": 10,
     "rtt_samples": 194,
-    "transfers": 1,
     "diagnosis": "Congestion",
     "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 154.7 ms, jitter 30.2 ms, loss 0.7 %): queues are filling up."
    },
@@ -2737,16 +2971,19 @@
     "truth": "Congestion",
     "start": 1769413212,
     "end": 1769413217,
-    "goodput_mbps": 2.997088,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:54202 -> 10.10.2.2:5201",
+    "goodput_mbps": 3.0002028632498523,
     "rtt_ms": 126.9218921661377,
     "rtt_p90_ms": 359.5461845397949,
+    "handshake_rtt_ms": 270.3828811645508,
     "jitter_ms": 26.48299379447072,
     "loss": 0.007733952049497293,
     "data_segments": 1293,
     "retransmissions": 10,
     "dup_acks": 15,
     "rtt_samples": 195,
-    "transfers": 1,
     "diagnosis": "Congestion",
     "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 126.9 ms, jitter 26.5 ms, loss 0.8 %): queues are filling up."
    },
@@ -2755,70 +2992,82 @@
     "truth": "Congestion",
     "start": 1769413217,
     "end": 1769413222,
-    "goodput_mbps": 2.994752,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:54202 -> 10.10.2.2:5201",
+    "goodput_mbps": 2.9983541964062908,
     "rtt_ms": 100.93200206756592,
     "rtt_p90_ms": 286.40198707580566,
+    "handshake_rtt_ms": 270.3828811645508,
     "jitter_ms": 25.53228439368638,
     "loss": 0.010038610038610039,
     "data_segments": 1295,
     "retransmissions": 13,
     "dup_acks": 20,
     "rtt_samples": 204,
-    "transfers": 1,
     "diagnosis": "Congestion",
-    "reason": "Low speed with high and varying delay (goodput 2.99 Mbit/s, RTT 100.9 ms, jitter 25.5 ms, loss 1.0 %): queues are filling up."
+    "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 100.9 ms, jitter 25.5 ms, loss 1.0 %): queues are filling up."
    },
    {
     "run": "health_congestion_2",
     "truth": "Congestion",
     "start": 1769444202,
     "end": 1769444207,
-    "goodput_mbps": 2.903648,
-    "rtt_ms": 164.05296325683594,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:57913 -> 10.10.2.2:5201",
+    "goodput_mbps": 3.0009427600887344,
+    "rtt_ms": 165.20845890045166,
     "rtt_p90_ms": 375.385046005249,
-    "jitter_ms": 26.27200581306635,
+    "handshake_rtt_ms": 161.268949508667,
+    "jitter_ms": 25.903602789717112,
     "loss": 0.01192368839427663,
     "data_segments": 1258,
     "retransmissions": 15,
     "dup_acks": 24,
-    "rtt_samples": 173,
-    "transfers": 1,
+    "rtt_samples": 172,
     "diagnosis": "Congestion",
-    "reason": "Low speed with high and varying delay (goodput 2.90 Mbit/s, RTT 164.1 ms, jitter 26.3 ms, loss 1.2 %): queues are filling up."
+    "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 165.2 ms, jitter 25.9 ms, loss 1.2 %): queues are filling up."
    },
    {
     "run": "health_congestion_2",
     "truth": "Congestion",
     "start": 1769444207,
     "end": 1769444212,
-    "goodput_mbps": 3.004096,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:57913 -> 10.10.2.2:5201",
+    "goodput_mbps": 3.0074275924562426,
     "rtt_ms": 146.19362354278564,
     "rtt_p90_ms": 310.46390533447266,
+    "handshake_rtt_ms": 161.268949508667,
     "jitter_ms": 28.74930784664052,
     "loss": 0.0061823802163833074,
     "data_segments": 1294,
     "retransmissions": 8,
     "dup_acks": 10,
     "rtt_samples": 188,
-    "transfers": 1,
     "diagnosis": "Congestion",
-    "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 146.2 ms, jitter 28.7 ms, loss 0.6 %): queues are filling up."
+    "reason": "Low speed with high and varying delay (goodput 3.01 Mbit/s, RTT 146.2 ms, jitter 28.7 ms, loss 0.6 %): queues are filling up."
    },
    {
     "run": "health_congestion_2",
     "truth": "Congestion",
     "start": 1769444212,
     "end": 1769444217,
-    "goodput_mbps": 2.997088,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:57913 -> 10.10.2.2:5201",
+    "goodput_mbps": 3.000066390801262,
     "rtt_ms": 214.851975440979,
     "rtt_p90_ms": 342.40102767944336,
+    "handshake_rtt_ms": 161.268949508667,
     "jitter_ms": 31.683329336657497,
     "loss": 0.005426356589147287,
     "data_segments": 1290,
     "retransmissions": 7,
     "dup_acks": 13,
     "rtt_samples": 168,
-    "transfers": 1,
     "diagnosis": "Congestion",
     "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 214.9 ms, jitter 31.7 ms, loss 0.5 %): queues are filling up."
    },
@@ -2827,16 +3076,19 @@
     "truth": "Congestion",
     "start": 1769444217,
     "end": 1769444222,
-    "goodput_mbps": 2.997088,
+    "transfers": 1,
+    "bulk_transfers": 1,
+    "measured": "192.168.10.11:57913 -> 10.10.2.2:5201",
+    "goodput_mbps": 2.999104562148612,
     "rtt_ms": 232.47003555297852,
     "rtt_p90_ms": 388.32592964172363,
+    "handshake_rtt_ms": 161.268949508667,
     "jitter_ms": 30.080199241638184,
     "loss": 0.003108003108003108,
     "data_segments": 1287,
     "retransmissions": 4,
     "dup_acks": 8,
     "rtt_samples": 187,
-    "transfers": 1,
     "diagnosis": "Congestion",
     "reason": "Low speed with high and varying delay (goodput 3.00 Mbit/s, RTT 232.5 ms, jitter 30.1 ms, loss 0.3 %): queues are filling up."
    }
