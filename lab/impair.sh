@@ -28,7 +28,7 @@ pipes() {   # $1 = settings for the data direction, $2 = for the ACK direction
 
 off() {
   sudo pfctl -a "$ANCHOR" -F all 2>/dev/null || true
-  sudo dnctl -q flush 2>/dev/null || true
+  sudo dnctl pipe delete 1 2 2>/dev/null || true   # only our own pipes
   if [ -f "$TOKEN_FILE" ]; then
     sudo pfctl -X "$(cat "$TOKEN_FILE")" 2>/dev/null || true
     rm -f "$TOKEN_FILE"
@@ -45,7 +45,7 @@ on() {
 }
 
 case "$mode" in
-  healthy)    on; pipes "bw 0"                                 "bw 0";            echo "Healthy: no limits" ;;
+  healthy)    on; pipes "bw 50Mbit/s queue 50"                 "bw 0";            echo "Healthy: a clean 50 Mbit/s link" ;;
   bandwidth)  on; pipes "bw 3Mbit/s queue 10"                  "bw 0";            echo "Bandwidth limit: 3 Mbit/s" ;;
   delay)      on; pipes "delay 75"                             "delay 75";        echo "High delay: +150 ms round trip" ;;
   loss)       on; pipes "plr 0.03"                             "bw 0";            echo "Random loss: 3 % of data packets dropped" ;;

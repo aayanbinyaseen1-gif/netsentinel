@@ -97,8 +97,39 @@ At equal false-alarm rates the rules catch more in this lab: for example ×0.6 g
 
 40 five-second windows of the health recordings: **100 % diagnosed correctly** (8 windows each
 of Healthy, Bandwidth limit, High delay, Random loss, Congestion). These synthetic conditions
-are clean by construction, so this checks the measurement and the rule table. The live
-dummynet test (`python -m lab.live health`) checks them against a real TCP stack.
+are clean by construction, so this checks the measurement and the rule table.
+
+### Live health test (real TCP through dummynet on lo0)
+
+`python -m lab.live health` runs a 20-second upload under each condition, created with
+`lab/impair.sh`. Only 5-second windows entirely inside a condition are scored. Per-window data
+is in `results/live_health.json`.
+
+| Condition (what dummynet did) | Diagnoses, run 1 | Measured |
+|---|---|---|
+| Healthy (50 Mbit/s link) | Healthy ×3 | 49.8 Mbit/s, loss 0.1 % |
+| High delay (+75 ms each way) | High delay ×3 | RTT 75 ms, jitter 0.2 ms |
+| Random loss (3 % of data packets dropped) | Random loss ×3 | 6 % retransmitted |
+| Bandwidth limit (3 Mbit/s, 10-packet queue) | Random loss, Bandwidth limit, Random loss | 2.9 Mbit/s, loss 1.7–7.6 % |
+| Congestion (3 Mbit/s, long queue, two flows) | Bandwidth limit ×2, Congestion | RTT 40 ms, then over 4 s |
+| **Total** | **11 of 15 correct (73 %)** | |
+
+What the live test taught us:
+
+- **Measurement works on a real TCP stack.** Speed, delay and loss came out where dummynet set them.
+- **A real bottleneck also drops packets.** A full queue at the speed limit drops the
+  overflow, so a bandwidth limit shows 2–8 % loss. Our rule table calls any loss above 2 %
+  without high delay "Random loss", so it cannot always tell the two apart. The synthetic test
+  missed this because its bandwidth limit had no loss.
+- **Congestion depends on the queue filling up.** On loopback each segment is 16 KB, so the
+  queue first stays short (looks like a bandwidth limit), then becomes huge (RTT over 4 s).
+- **The RTT is one-way delay plus a little.** dummynet adds 75 ms to each direction, but the
+  sensor sees the data after its delay and the ACK before its delay, so it measures 75 ms, not
+  150 ms. This is the "it depends where the sensor sits" effect described in DETECTION_LOGIC.md.
+
+A second run clamped segments to Ethernet size (1448 bytes). On loopback that capped the sender
+near 8 Mbit/s, right at the "low speed" limit, and only 8 of 15 windows were correct, so the
+change was reverted. The diagnosis rules were not changed to fit these results.
 
 ## Live loopback lab
 
@@ -153,3 +184,5 @@ failed connections. No limit was changed. The first run is kept in
   real TCP/IP stacks but on one machine.
 - Two seeds per attack level gives small samples; percentages move in steps of 50 % per level.
 - The IPv4 path is tested; IPv6 is parsed and counted but not exercised in the experiments.
+- Live health diagnosis is 73 % (11 of 15 windows): bandwidth limits with packet drops and
+  congestion are the weak cases (see "Live health test").

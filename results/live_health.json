@@ -1,0 +1,279 @@
+{
+ "note": "Live dummynet health test on lo0. Run 1: loopback's native 16 KB segments. Run 2: segments clamped to 1448 bytes (reverted: it capped the sender near 8 Mbit/s). Only 5-second windows that lie entirely inside a condition's 20-second transfer are scored.",
+ "runs": {
+  "run1_16KB_segments": [
+   {
+    "condition": "Healthy",
+    "t": 4.7,
+    "diagnosis": "Healthy",
+    "goodput_mbps": 49.56,
+    "rtt_ms": 0.0,
+    "jitter_ms": 0.0,
+    "loss_pct": 0.2
+   },
+   {
+    "condition": "Healthy",
+    "t": 9.7,
+    "diagnosis": "Healthy",
+    "goodput_mbps": 49.81,
+    "rtt_ms": 0.0,
+    "jitter_ms": 0.0,
+    "loss_pct": 0.1
+   },
+   {
+    "condition": "Healthy",
+    "t": 14.7,
+    "diagnosis": "Healthy",
+    "goodput_mbps": 49.81,
+    "rtt_ms": 0.0,
+    "jitter_ms": 0.0,
+    "loss_pct": 0.1
+   },
+   {
+    "condition": "Bandwidth limit",
+    "t": 1.6,
+    "diagnosis": "Random loss",
+    "goodput_mbps": 2.8,
+    "rtt_ms": 0.1,
+    "jitter_ms": 16.9,
+    "loss_pct": 7.6
+   },
+   {
+    "condition": "Bandwidth limit",
+    "t": 6.6,
+    "diagnosis": "Bandwidth limit",
+    "goodput_mbps": 2.96,
+    "rtt_ms": 0.1,
+    "jitter_ms": 2.9,
+    "loss_pct": 1.7
+   },
+   {
+    "condition": "Bandwidth limit",
+    "t": 11.6,
+    "diagnosis": "Random loss",
+    "goodput_mbps": 2.94,
+    "rtt_ms": 0.1,
+    "jitter_ms": 3.3,
+    "loss_pct": 2.6
+   },
+   {
+    "condition": "High delay",
+    "t": 3.0,
+    "diagnosis": "High delay",
+    "goodput_mbps": 23.95,
+    "rtt_ms": 75.5,
+    "jitter_ms": 0.1,
+    "loss_pct": 0.0
+   },
+   {
+    "condition": "High delay",
+    "t": 8.0,
+    "diagnosis": "High delay",
+    "goodput_mbps": 34.12,
+    "rtt_ms": 75.4,
+    "jitter_ms": 0.2,
+    "loss_pct": 0.0
+   },
+   {
+    "condition": "High delay",
+    "t": 13.0,
+    "diagnosis": "High delay",
+    "goodput_mbps": 38.21,
+    "rtt_ms": 75.0,
+    "jitter_ms": 0.2,
+    "loss_pct": 0.0
+   },
+   {
+    "condition": "Random loss",
+    "t": 4.8,
+    "diagnosis": "Random loss",
+    "goodput_mbps": 222.19,
+    "rtt_ms": 0.1,
+    "jitter_ms": 0.8,
+    "loss_pct": 6.0
+   },
+   {
+    "condition": "Random loss",
+    "t": 9.8,
+    "diagnosis": "Random loss",
+    "goodput_mbps": 228.87,
+    "rtt_ms": 0.1,
+    "jitter_ms": 0.7,
+    "loss_pct": 6.0
+   },
+   {
+    "condition": "Random loss",
+    "t": 14.8,
+    "diagnosis": "Random loss",
+    "goodput_mbps": 217.86,
+    "rtt_ms": 0.1,
+    "jitter_ms": 0.8,
+    "loss_pct": 5.9
+   },
+   {
+    "condition": "Congestion",
+    "t": 1.7,
+    "diagnosis": "Bandwidth limit",
+    "goodput_mbps": 1.66,
+    "rtt_ms": 40.5,
+    "jitter_ms": 12.4,
+    "loss_pct": 0.0
+   },
+   {
+    "condition": "Congestion",
+    "t": 6.7,
+    "diagnosis": "Bandwidth limit",
+    "goodput_mbps": 1.56,
+    "rtt_ms": 40.7,
+    "jitter_ms": 5.1,
+    "loss_pct": 0.0
+   },
+   {
+    "condition": "Congestion",
+    "t": 11.7,
+    "diagnosis": "Congestion",
+    "goodput_mbps": 0.4,
+    "rtt_ms": 4452.4,
+    "jitter_ms": 135.5,
+    "loss_pct": 72.2
+   }
+  ],
+  "run2_1448B_segments": [
+   {
+    "condition": "Healthy",
+    "t": 0.1,
+    "diagnosis": "Random loss",
+    "goodput_mbps": 7.91,
+    "rtt_ms": 0.0,
+    "jitter_ms": 10.1,
+    "loss_pct": 3.9
+   },
+   {
+    "condition": "Healthy",
+    "t": 5.1,
+    "diagnosis": "Bandwidth limit",
+    "goodput_mbps": 7.98,
+    "rtt_ms": 0.0,
+    "jitter_ms": 9.8,
+    "loss_pct": 0.1
+   },
+   {
+    "condition": "Healthy",
+    "t": 10.1,
+    "diagnosis": "Healthy",
+    "goodput_mbps": 8.43,
+    "rtt_ms": 0.0,
+    "jitter_ms": 9.6,
+    "loss_pct": 0.1
+   },
+   {
+    "condition": "Bandwidth limit",
+    "t": 1.9,
+    "diagnosis": "Random loss",
+    "goodput_mbps": 1.51,
+    "rtt_ms": 0.0,
+    "jitter_ms": 11.3,
+    "loss_pct": 16.5
+   },
+   {
+    "condition": "Bandwidth limit",
+    "t": 6.9,
+    "diagnosis": "Bandwidth limit",
+    "goodput_mbps": 2.02,
+    "rtt_ms": 0.0,
+    "jitter_ms": 3.4,
+    "loss_pct": 1.9
+   },
+   {
+    "condition": "Bandwidth limit",
+    "t": 11.9,
+    "diagnosis": "Random loss",
+    "goodput_mbps": 2.04,
+    "rtt_ms": 0.0,
+    "jitter_ms": 3.0,
+    "loss_pct": 2.1
+   },
+   {
+    "condition": "High delay",
+    "t": 3.8,
+    "diagnosis": "High delay",
+    "goodput_mbps": 45.09,
+    "rtt_ms": 75.1,
+    "jitter_ms": 0.3,
+    "loss_pct": 0.0
+   },
+   {
+    "condition": "High delay",
+    "t": 8.8,
+    "diagnosis": "High delay",
+    "goodput_mbps": 58.26,
+    "rtt_ms": 75.1,
+    "jitter_ms": 0.3,
+    "loss_pct": 0.0
+   },
+   {
+    "condition": "High delay",
+    "t": 13.8,
+    "diagnosis": "High delay",
+    "goodput_mbps": 74.86,
+    "rtt_ms": 75.0,
+    "jitter_ms": 0.2,
+    "loss_pct": 0.0
+   },
+   {
+    "condition": "Random loss",
+    "t": 0.6,
+    "diagnosis": "Random loss",
+    "goodput_mbps": 5.87,
+    "rtt_ms": 0.1,
+    "jitter_ms": 6.5,
+    "loss_pct": 3.5
+   },
+   {
+    "condition": "Random loss",
+    "t": 5.6,
+    "diagnosis": "Random loss",
+    "goodput_mbps": 5.78,
+    "rtt_ms": 0.1,
+    "jitter_ms": 6.6,
+    "loss_pct": 3.2
+   },
+   {
+    "condition": "Random loss",
+    "t": 10.6,
+    "diagnosis": "Random loss",
+    "goodput_mbps": 6.17,
+    "rtt_ms": 0.1,
+    "jitter_ms": 6.8,
+    "loss_pct": 2.9
+   },
+   {
+    "condition": "Congestion",
+    "t": 2.5,
+    "diagnosis": "Random loss",
+    "goodput_mbps": 2.34,
+    "rtt_ms": 40.7,
+    "jitter_ms": 19.9,
+    "loss_pct": 5.5
+   },
+   {
+    "condition": "Congestion",
+    "t": 7.5,
+    "diagnosis": "Bandwidth limit",
+    "goodput_mbps": 2.07,
+    "rtt_ms": 40.6,
+    "jitter_ms": 2.9,
+    "loss_pct": 0.0
+   },
+   {
+    "condition": "Congestion",
+    "t": 12.5,
+    "diagnosis": "Bandwidth limit",
+    "goodput_mbps": 1.85,
+    "rtt_ms": 40.6,
+    "jitter_ms": 6.3,
+    "loss_pct": 1.1
+   }
+  ]
+ }
+}

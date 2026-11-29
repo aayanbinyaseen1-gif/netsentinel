@@ -187,11 +187,18 @@ def goodput(seconds=20):
     s = socket.socket()
     s.bind((CLIENT, 0))
     s.connect((in_lab(SERVER), SINK_PORT))
+    # Loopback's MTU is 16 KB, so TCP sends 16 KB segments. We tried clamping them to Ethernet
+    # size (TCP_MAXSEG 1448, accepted by macOS only after connect()), but on loopback that capped
+    # the sender near 8 Mbit/s and made results worse (results/live_health.json, run 2).
+    s.settimeout(1.0)               # never block past the end of the test
     buf = os.urandom(64 * 1024)
     end = time.time() + seconds
     sent = 0
     while time.time() < end:
-        sent += s.send(buf)
+        try:
+            sent += s.send(buf)
+        except TimeoutError:
+            pass
     s.close()
     return sent
 
