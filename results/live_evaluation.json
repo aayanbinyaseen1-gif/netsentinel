@@ -1,0 +1,451 @@
+{
+ "generated": "2026-11-29 14:26:49",
+ "recording": "recordings/live/live_test_20261129-1417.pcap",
+ "baseline": {
+  "stats": {
+   "attempts": {
+    "mean": 0.9271729759487708,
+    "std": 0.9658235944245509
+   },
+   "failures": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "bytes": {
+    "mean": 10.189000551392876,
+    "std": 2.145218628460107
+   }
+  },
+  "samples": 188,
+  "source": "live loopback training capture",
+  "transform": "log",
+  "hosts": {
+   "10.10.1.2": {
+    "n": 94,
+    "attempts": {
+     "mean": 1.8543459518975407,
+     "std": 0.3713140943453663
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 8.100228996761464,
+     "std": 0.4781733331783919
+    }
+   },
+   "10.10.2.2": {
+    "n": 94,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 12.277772106024294,
+     "std": 0.452768384725929
+    }
+   }
+  }
+ },
+ "results": {
+  "rule": {
+   "incidents": [
+    {
+     "type": "scan",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "connection_burst",
+      "failed_connections"
+     ],
+     "delay": 0.06419110298156738,
+     "decay": 60.17976498603821
+    },
+    {
+     "type": "brute",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "failed_connections"
+     ],
+     "delay": 5.050397872924805,
+     "decay": 54.552927017211914
+    },
+    {
+     "type": "flood",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "high_volume"
+     ],
+     "delay": 4.549654006958008,
+     "decay": 15.548856019973755
+    },
+    {
+     "type": "burst",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "connection_burst"
+     ],
+     "delay": 1.888145923614502,
+     "decay": 9.012741804122925
+    },
+    {
+     "type": "scan",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "failed_connections"
+     ],
+     "delay": 3.380629062652588,
+     "decay": 56.49801015853882
+    },
+    {
+     "type": "brute",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "failed_connections"
+     ],
+     "delay": 40.04332709312439,
+     "decay": 16.433253049850464
+    },
+    {
+     "type": "flood",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "burst",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    }
+   ],
+   "false_alerts": [],
+   "benign_units": 98,
+   "fp_units": 0,
+   "alerts": 7
+  },
+  "statistical": {
+   "incidents": [
+    {
+     "type": "scan",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "stat_attempts",
+      "stat_failures"
+     ],
+     "delay": 0.7454111576080322,
+     "decay": 5.179764986038208
+    },
+    {
+     "type": "brute",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "stat_failures"
+     ],
+     "delay": 2.1746859550476074,
+     "decay": 3.552927017211914
+    },
+    {
+     "type": "flood",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "burst",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "stat_attempts"
+     ],
+     "delay": 2.5437920093536377,
+     "decay": 4.012741804122925
+    },
+    {
+     "type": "scan",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "stat_failures"
+     ],
+     "delay": 2.0076611042022705,
+     "decay": 4.498010158538818
+    },
+    {
+     "type": "brute",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "flood",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "burst",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    }
+   ],
+   "false_alerts": [],
+   "benign_units": 98,
+   "fp_units": 0,
+   "alerts": 5
+  },
+  "combined": {
+   "incidents": [
+    {
+     "type": "scan",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "connection_burst",
+      "failed_connections",
+      "stat_attempts",
+      "stat_failures"
+     ],
+     "delay": 0.06419110298156738,
+     "decay": 60.17976498603821
+    },
+    {
+     "type": "brute",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "failed_connections",
+      "stat_failures"
+     ],
+     "delay": 2.1746859550476074,
+     "decay": 54.552927017211914
+    },
+    {
+     "type": "flood",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "high_volume"
+     ],
+     "delay": 4.549654006958008,
+     "decay": 15.548856019973755
+    },
+    {
+     "type": "burst",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "connection_burst",
+      "stat_attempts"
+     ],
+     "delay": 1.888145923614502,
+     "decay": 9.012741804122925
+    },
+    {
+     "type": "scan",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "failed_connections",
+      "stat_failures"
+     ],
+     "delay": 2.0076611042022705,
+     "decay": 56.49801015853882
+    },
+    {
+     "type": "brute",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "failed_connections"
+     ],
+     "delay": 40.04332709312439,
+     "decay": 16.433253049850464
+    },
+    {
+     "type": "flood",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "burst",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    }
+   ],
+   "false_alerts": [],
+   "benign_units": 98,
+   "fp_units": 0,
+   "alerts": 12
+  }
+ },
+ "alerts": [
+  {
+   "type": "failed_connections",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943942.31878,
+   "explanation": "10.10.1.66 had 400 failed connections in 60 s (limit 10). Why they failed: 400 refused (RST to SYN). Spread over many ports: consistent with a port scan hitting closed ports.",
+   "detector": "rule"
+  },
+  {
+   "type": "connection_burst",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943942.575712,
+   "explanation": "10.10.1.66 made 400 connection attempts in 10 s (limit 50). Peak: 400. Targets: 400 ports on 1 host. Many different ports on few hosts: this looks like a port scan.",
+   "detector": "rule"
+  },
+  {
+   "type": "stat_attempts",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943943.0,
+   "explanation": "10.10.1.66: 127.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 188 host-seconds of clean traffic): typically about 1.5 attempts, and the normal range ends at 44.8 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 4.1 > 3.",
+   "detector": "statistical"
+  },
+  {
+   "type": "stat_failures",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943943.0,
+   "explanation": "10.10.1.66: 128.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 188 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 9.7 > 3.",
+   "detector": "statistical"
+  },
+  {
+   "type": "stat_failures",
+   "src": "10.10.1.66",
+   "detected_ts": 1795944017.0,
+   "explanation": "10.10.1.66: 4.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 188 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 3.2 > 3.",
+   "detector": "statistical"
+  },
+  {
+   "type": "failed_connections",
+   "src": "10.10.1.66",
+   "detected_ts": 1795944019.875712,
+   "explanation": "10.10.1.66 had 25 failed connections in 60 s (limit 10). Why they failed: 25 refused (RST to SYN). Nearly all go to 10.10.2.2:2222: like repeatedly trying a locked door (brute force or a dead service).",
+   "detector": "rule"
+  },
+  {
+   "type": "high_volume",
+   "src": "10.10.1.66",
+   "detected_ts": 1795944102.0,
+   "explanation": "10.10.1.66 sent more than 1.00 MB/s for 11 seconds in a row (limit 5 s). Average 2.73 MB/s, peak 3.00 MB/s. Main destination 10.10.2.2:9999 (100% of this second's bytes).",
+   "detector": "rule"
+  },
+  {
+   "type": "connection_burst",
+   "src": "10.10.1.66",
+   "detected_ts": 1795944124.344354,
+   "explanation": "10.10.1.66 made 120 connection attempts in 10 s (limit 50). Peak: 120. Targets: 1 port on 1 host. Almost all to the same service: this looks like a connection flood or brute-force tool.",
+   "detector": "rule"
+  },
+  {
+   "type": "stat_attempts",
+   "src": "10.10.1.66",
+   "detected_ts": 1795944125.0,
+   "explanation": "10.10.1.66: 52.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 188 host-seconds of clean traffic): typically about 1.5 attempts, and the normal range ends at 44.8 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.2 > 3.",
+   "detector": "statistical"
+  },
+  {
+   "type": "stat_failures",
+   "src": "10.10.1.66",
+   "detected_ts": 1795944144.0,
+   "explanation": "10.10.1.66: 4.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 188 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 3.2 > 3.",
+   "detector": "statistical"
+  },
+  {
+   "type": "failed_connections",
+   "src": "10.10.1.66",
+   "detected_ts": 1795944145.372968,
+   "explanation": "10.10.1.66 had 40 failed connections in 60 s (limit 10). Why they failed: 40 refused (RST to SYN). Spread over many ports: consistent with a port scan hitting closed ports.",
+   "detector": "rule"
+  },
+  {
+   "type": "failed_connections",
+   "src": "10.10.1.66",
+   "detected_ts": 1795944265.549499,
+   "explanation": "10.10.1.66 had 14 failed connections in 60 s (limit 10). Why they failed: 14 refused (RST to SYN). Nearly all go to 10.10.2.2:2222: like repeatedly trying a locked door (brute force or a dead service).",
+   "detector": "rule"
+  }
+ ],
+ "incidents": [
+  {
+   "type": "scan",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795943942.2545888,
+   "end": 1795943944.820235,
+   "level": "live"
+  },
+  {
+   "type": "brute",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795944014.825314,
+   "end": 1795944027.447073,
+   "level": "live"
+  },
+  {
+   "type": "flood",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795944097.450346,
+   "end": 1795944107.451144,
+   "level": "live"
+  },
+  {
+   "type": "burst",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795944122.456208,
+   "end": 1795944126.9872582,
+   "level": "live"
+  },
+  {
+   "type": "scan",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795944141.992339,
+   "end": 1795944155.5019898,
+   "level": "live"
+  },
+  {
+   "type": "brute",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795944225.506172,
+   "end": 1795944281.566747,
+   "level": "live"
+  },
+  {
+   "type": "flood",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795944351.569568,
+   "end": 1795944363.5717068,
+   "level": "live"
+  },
+  {
+   "type": "burst",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795944378.576808,
+   "end": 1795944388.753443,
+   "level": "live"
+  }
+ ],
+ "start": 1795943927.252804,
+ "duration": 479.9122939109802
+}

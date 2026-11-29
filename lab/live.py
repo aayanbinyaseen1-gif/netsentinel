@@ -308,13 +308,20 @@ def cmd_experiment(a):
         bg = threading.Thread(target=normal, args=(600, stop), daemon=True)
         bg.start()
         incs = []
-        plan = [("scan", lambda: scan(range(1, 401), 200)), ("brute", lambda: brute(25, 2)),
-                ("flood", lambda: flood(3_000_000, 10)), ("burst", lambda: burst(120, 30)),
-                ("scan", lambda: scan(range(2000, 2040), 3)),          # slower scan
-                ("brute", lambda: brute(14, 0.25)),                     # slow failed logins
-                ("flood", lambda: flood(700_000, 12)), ("burst", lambda: burst(40, 4))]
-        for kind, fn in plan:
-            time.sleep(15)
+        # (kind, attack, quiet time before it). All attacks come from the same attacker address,
+        # so an attack that causes failed connections is followed by 70 s of quiet: the failure
+        # rule counts over 60 s, and without the gap the next attack would only extend the
+        # still-open alert instead of being a separate incident.
+        plan = [("scan", lambda: scan(range(1, 401), 200), 15),
+                ("brute", lambda: brute(25, 2), 70),
+                ("flood", lambda: flood(3_000_000, 10), 70),
+                ("burst", lambda: burst(120, 30), 15),
+                ("scan", lambda: scan(range(2000, 2040), 3), 15),     # slower scan
+                ("brute", lambda: brute(14, 0.25), 70),                # slow failed logins
+                ("flood", lambda: flood(700_000, 12), 70),
+                ("burst", lambda: burst(40, 4), 15)]
+        for kind, fn, quiet in plan:
+            time.sleep(quiet)
             print(f"     {kind} ...", flush=True)
             t0 = time.time()
             fn()
@@ -323,7 +330,7 @@ def cmd_experiment(a):
         stop.set()
         return incs
 
-    print("2/3  Recording normal traffic with eight labelled attacks (about 4 minutes) ...", flush=True)
+    print("2/3  Recording normal traffic with eight labelled attacks (about 8 minutes) ...", flush=True)
     test_path, labels = capture(f"live_test_{stamp}", test_body)
 
     print("3/3  Evaluating both detectors ...", flush=True)

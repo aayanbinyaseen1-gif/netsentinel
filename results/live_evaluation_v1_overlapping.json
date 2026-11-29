@@ -1,0 +1,412 @@
+{
+ "generated": "2026-11-29 14:16:17",
+ "recording": "recordings/live/live_test_20261129-1410.pcap",
+ "baseline": {
+  "stats": {
+   "attempts": {
+    "mean": 0.900548697939703,
+    "std": 0.9563760700550408
+   },
+   "failures": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "bytes": {
+    "mean": 10.128878963883329,
+    "std": 2.1813190350601976
+   }
+  },
+  "samples": 190,
+  "source": "live loopback training capture",
+  "transform": "log",
+  "hosts": {
+   "10.10.2.2": {
+    "n": 95,
+    "attempts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 12.208346487573621,
+     "std": 0.6961354332780462
+    }
+   },
+   "10.10.1.2": {
+    "n": 95,
+    "attempts": {
+     "mean": 1.8010973958794068,
+     "std": 0.44700086290436986
+    },
+    "failures": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "bytes": {
+     "mean": 8.04941144019305,
+     "std": 0.5847608621050899
+    }
+   }
+  }
+ },
+ "results": {
+  "rule": {
+   "incidents": [
+    {
+     "type": "scan",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "connection_burst",
+      "failed_connections"
+     ],
+     "delay": 0.06519126892089844,
+     "decay": 188.107684135437
+    },
+    {
+     "type": "brute",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "flood",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "high_volume"
+     ],
+     "delay": 4.493382930755615,
+     "decay": 1.4926278591156006
+    },
+    {
+     "type": "burst",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "connection_burst"
+     ],
+     "delay": 1.895449161529541,
+     "decay": 8.93993091583252
+    },
+    {
+     "type": "scan",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "brute",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "flood",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "burst",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    }
+   ],
+   "false_alerts": [],
+   "benign_units": 52,
+   "fp_units": 0,
+   "alerts": 4
+  },
+  "statistical": {
+   "incidents": [
+    {
+     "type": "scan",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "stat_attempts",
+      "stat_failures"
+     ],
+     "delay": 0.6859571933746338,
+     "decay": 5.107684135437012
+    },
+    {
+     "type": "brute",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "stat_failures"
+     ],
+     "delay": 2.1036741733551025,
+     "decay": 3.498490810394287
+    },
+    {
+     "type": "flood",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "burst",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "stat_attempts"
+     ],
+     "delay": 2.4875640869140625,
+     "decay": 3.9399309158325195
+    },
+    {
+     "type": "scan",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "stat_failures"
+     ],
+     "delay": 1.934885025024414,
+     "decay": 4.4153430461883545
+    },
+    {
+     "type": "brute",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "flood",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "burst",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    }
+   ],
+   "false_alerts": [],
+   "benign_units": 52,
+   "fp_units": 0,
+   "alerts": 5
+  },
+  "combined": {
+   "incidents": [
+    {
+     "type": "scan",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "connection_burst",
+      "failed_connections",
+      "stat_attempts",
+      "stat_failures"
+     ],
+     "delay": 0.06519126892089844,
+     "decay": 188.107684135437
+    },
+    {
+     "type": "brute",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "stat_failures"
+     ],
+     "delay": 2.1036741733551025,
+     "decay": 3.498490810394287
+    },
+    {
+     "type": "flood",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "high_volume"
+     ],
+     "delay": 4.493382930755615,
+     "decay": 1.4926278591156006
+    },
+    {
+     "type": "burst",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "connection_burst",
+      "stat_attempts"
+     ],
+     "delay": 1.895449161529541,
+     "decay": 8.93993091583252
+    },
+    {
+     "type": "scan",
+     "level": "live",
+     "detected": true,
+     "alert_types": [
+      "stat_failures"
+     ],
+     "delay": 1.934885025024414,
+     "decay": 4.4153430461883545
+    },
+    {
+     "type": "brute",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "flood",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    },
+    {
+     "type": "burst",
+     "level": "live",
+     "detected": false,
+     "alert_types": []
+    }
+   ],
+   "false_alerts": [],
+   "benign_units": 52,
+   "fp_units": 0,
+   "alerts": 9
+  }
+ },
+ "alerts": [
+  {
+   "type": "failed_connections",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943530.379234,
+   "explanation": "10.10.1.66 had 14 failed connections in 60 s (limit 10). Why they failed: 14 refused (RST to SYN). Nearly all go to 10.10.2.2:2222: like repeatedly trying a locked door (brute force or a dead service).",
+   "detector": "rule"
+  },
+  {
+   "type": "connection_burst",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943530.634544,
+   "explanation": "10.10.1.66 made 400 connection attempts in 10 s (limit 50). Peak: 400. Targets: 400 ports on 1 host. Many different ports on few hosts: this looks like a port scan.",
+   "detector": "rule"
+  },
+  {
+   "type": "stat_attempts",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943531.0,
+   "explanation": "10.10.1.66: 137.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 190 host-seconds of clean traffic): typically about 1.5 attempts, and the normal range ends at 42.4 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 4.2 > 3.",
+   "detector": "statistical"
+  },
+  {
+   "type": "stat_failures",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943531.0,
+   "explanation": "10.10.1.66: 137.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 190 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 9.9 > 3.",
+   "detector": "statistical"
+  },
+  {
+   "type": "stat_failures",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943550.0,
+   "explanation": "10.10.1.66: 4.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 190 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 3.2 > 3.",
+   "detector": "statistical"
+  },
+  {
+   "type": "high_volume",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943580.0,
+   "explanation": "10.10.1.66 sent more than 1.00 MB/s for 11 seconds in a row (limit 5 s). Average 2.73 MB/s, peak 3.00 MB/s. Main destination 10.10.2.2:9999 (100% of this second's bytes).",
+   "detector": "rule"
+  },
+  {
+   "type": "connection_burst",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943602.407885,
+   "explanation": "10.10.1.66 made 120 connection attempts in 10 s (limit 50). Peak: 120. Targets: 1 port on 1 host. Almost all to the same service: this looks like a connection flood or brute-force tool.",
+   "detector": "rule"
+  },
+  {
+   "type": "stat_attempts",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943603.0,
+   "explanation": "10.10.1.66: 54.0 attempts in the last 5 s. Compared with the whole network's normal (host not seen in training; 190 host-seconds of clean traffic): typically about 1.5 attempts, and the normal range ends at 42.4 attempts (mean + 3 standard deviations on a log(1+x) scale). z = 3.2 > 3.",
+   "detector": "statistical"
+  },
+  {
+   "type": "stat_failures",
+   "src": "10.10.1.66",
+   "detected_ts": 1795943622.0,
+   "explanation": "10.10.1.66: 4.0 failures in the last 5 s. Compared with the whole network's normal (host not seen in training; 190 host-seconds of clean traffic): typically about 0.0 failures, and the normal range ends at 3.5 failures (mean + 3 standard deviations on a log(1+x) scale). z = 3.2 > 3.",
+   "detector": "statistical"
+  }
+ ],
+ "incidents": [
+  {
+   "type": "scan",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795943530.3140428,
+   "end": 1795943532.8923159,
+   "level": "live"
+  },
+  {
+   "type": "brute",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795943547.8963258,
+   "end": 1795943560.5015092,
+   "level": "live"
+  },
+  {
+   "type": "flood",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795943575.506617,
+   "end": 1795943585.5073721,
+   "level": "live"
+  },
+  {
+   "type": "burst",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795943600.512436,
+   "end": 1795943605.060069,
+   "level": "live"
+  },
+  {
+   "type": "scan",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795943620.065115,
+   "end": 1795943633.584657,
+   "level": "live"
+  },
+  {
+   "type": "brute",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795943648.591813,
+   "end": 1795943704.666369,
+   "level": "live"
+  },
+  {
+   "type": "flood",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795943719.6714509,
+   "end": 1795943731.673546,
+   "level": "live"
+  },
+  {
+   "type": "burst",
+   "src": "10.10.1.66",
+   "target": "10.10.2.2",
+   "start": 1795943746.67856,
+   "end": 1795943756.866056,
+   "level": "live"
+  }
+ ],
+ "start": 1795943515.3079832,
+ "duration": 259.9642357826233
+}
