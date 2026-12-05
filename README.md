@@ -20,6 +20,10 @@ The first run creates the Python virtual environment, generates the labelled lab
 and runs the evaluation (about 3 minutes). After that it starts the dashboard at
 http://127.0.0.1:5050 in a few seconds. Nothing in `run.sh` needs administrator rights.
 
+For a presentation, open http://127.0.0.1:5050/present (or **Present** in the sidebar): an
+animated slideshow that explains the project and runs the live demo. See
+`docs/PRESENTATION_GUIDE.md`.
+
 In the dashboard, choose **Start a session**, then **Replay a recording**, then
 **Office day with four attacks**, and watch the alerts arrive.
 

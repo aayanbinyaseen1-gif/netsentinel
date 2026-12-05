@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetSentinel presentation</title>
+  <meta name="description" content="Presentation mode: animated explanations and a live attack demo">
+  <link rel="preload" href="/static/vendor/fonts/saira-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/present.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2307131c' stroke='%233fe0f0' stroke-width='2'/%3E%3Cpath d='M5 18h6l3-8 4 13 3-7h6' fill='none' stroke='%233fe0f0' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="viewport">
+    <div class="stage" id="stage" aria-live="polite"></div>
+  </div>
+
+  <nav class="hud" aria-label="Slides">
+    <a class="hud-exit" href="/" title="Back to the dashboard (D)">Dashboard</a>
+    <div class="ticks" id="ticks"></div>
+    <span class="hud-title" id="hud-title"></span>
+    <span class="hud-keys"><kbd>←</kbd><kbd>→</kbd> move <kbd>N</kbd> notes <kbd>F</kbd> full screen</span>
+  </nav>
+
+  <aside class="notes" id="notes" hidden>
+    <h2>What to say</h2>
+    <div id="notes-body"></div>
+  </aside>
+
+  <script type="module" src="/static/js/present/main.js"></script>
+</body>
+</html>

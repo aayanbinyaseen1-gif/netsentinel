@@ -88,3 +88,12 @@ def test_uploader_buffers_while_server_is_down_then_delivers(tmp_path):
     finally:
         up.stop()
         srv.shutdown()
+
+
+def test_presentation_page_and_its_scripts_are_served(tmp_path):
+    c = app(tmp_path).test_client()
+    page = c.get("/present")
+    assert page.status_code == 200 and b"/static/js/present/main.js" in page.data
+    for f in ("main.js", "slides.js", "theater.js", "fx.js"):
+        assert c.get(f"/static/js/present/{f}").status_code == 200
+    assert c.get("/static/css/present.css").status_code == 200

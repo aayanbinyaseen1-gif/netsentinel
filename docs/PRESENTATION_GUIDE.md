@@ -11,7 +11,40 @@ likely to ask.
 4. If anything misbehaves, the replayed recordings need no network, no sudo and no setup.
    They are your safe fallback.
 
-## Demo script
+## Presentation mode (recommended)
+
+Open **http://127.0.0.1:5050/present**, or click **Present** at the bottom of the dashboard's
+sidebar. It is a full-screen slideshow built into the app: every slide has one animation that
+explains one idea, using the project's real data, and slide 8 runs the live demo inside the slides.
+
+| Key | Does |
+|---|---|
+| → or Space (or click) | next animation step, then the next slide |
+| ← | back |
+| F | full screen |
+| N | "what to say" notes for the current slide (they show on the same screen, so only open them when the projector isn't mirroring your laptop, or rehearse with them) |
+| D | back to the dashboard |
+
+| Slide | Shows | Steps |
+|---|---|---|
+| 1 NetSentinel | title; packets streaming past, an attacker caught | – |
+| 2 What a packet is | a real captured packet splitting into its header fields | 4 |
+| 3 The TCP handshake | open port (SYN, SYN-ACK, ACK, data) next to closed port (SYN, RST) | 1 |
+| 4 What an attack looks like | an office network, then a port scan, failed logins and a flood (illustration) | 3 |
+| 5 Detector 1: rules | a sliding 10-second window counting attempts until the alert fires | 2 |
+| 6 Detector 2: learning normal | normal traffic piling into a bell curve, the attacker far outside 3σ | 2 |
+| 7 Network health | a pipe under five conditions, with the real live measurements | 4 |
+| 8 Live demo | click **Start the live demo**: the real sensor replays the office recording at 2× speed | – |
+| 9 Results | detection rates counting up, the caught/missed grid, the live lab | 3 |
+| 10 The trade-off | the threshold curve drawing itself; drag the slider | 2 |
+| 11 What we learned | four conclusions, then questions | 4 |
+
+On the live demo slide the four attacks arrive about 12 s, 25 s, 55 s and 70 s after you click
+Start. Each alert appears as a red banner with the analyzer's own sentence, and as a card on the
+right; clicking a card opens its "Why this alert?" page in a new tab, which is a good moment to
+show the evidence packets. The demo needs the recordings that `./run.sh` generates on its first run.
+
+## Demo script (dashboard only)
 
 The recording's four attacks happen **25 s, 50 s, 110 s and 140 s** after you start the replay
 (port scan, failed logins, volume flood, connection flood), each from its own attacker address.

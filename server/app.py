@@ -399,6 +399,10 @@ def create_app(db_path=None, api_key=None, port=5050):
         if os.path.exists(live):
             with open(live) as f:
                 d["live"] = json.load(f)
+        live_health = os.path.join(RESULTS, "live_health.json")
+        if os.path.exists(live_health):
+            with open(live_health) as f:
+                d["live_health"] = json.load(f)
         return jsonify(d)
 
     @app.get("/api/results.csv")
@@ -494,6 +498,10 @@ def create_app(db_path=None, api_key=None, port=5050):
     @app.get("/")
     def index():
         return send_from_directory(app.template_folder, "index.html")
+
+    @app.get("/present")
+    def present():
+        return send_from_directory(app.template_folder, "present.html")
 
     return app
 
