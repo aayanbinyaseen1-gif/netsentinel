@@ -1,6 +1,6 @@
 """The sensor program.
 
-  Live capture (loopback lab):
+  Live capture (loopback lab; on Windows the interface is \\Device\\NPF_Loopback, see lab/net.py):
       python -m sensor --iface lo0 --learn 30
   Analyse / replay a recording (speed 1 = real time, 0 = as fast as possible):
       python -m sensor --pcap recordings/synthetic/demo_mixed.pcap --speed 1
@@ -11,6 +11,7 @@ If the server is unreachable they are kept in a local spool and sent later.
 import argparse
 import json
 import os
+import re
 import signal
 import sys
 import time
@@ -43,6 +44,18 @@ def parse_args(argv=None):
     return ap.parse_args(argv)
 
 
+def source_name(a):
+    """Short name of what is being analysed. It becomes part of run and alert ids, which are
+    used in web addresses, so device names such as Windows' \\Device\\NPF_Loopback are cleaned up."""
+    if a.pcap:
+        name = os.path.splitext(os.path.basename(a.pcap))[0]
+    elif a.iface.endswith("NPF_Loopback"):
+        name = "loopback"
+    else:
+        name = a.iface
+    return re.sub(r"[^A-Za-z0-9_.-]+", "-", name).strip("-")
+
+
 def load_baseline(a):
     if a.learn:
         return None
@@ -58,12 +71,12 @@ def main(argv=None):
     a = parse_args(argv)
     cfg = SensorConfig.from_dict(json.load(open(a.config))) if a.config else SensorConfig()
     baseline = load_baseline(a)
-    label = os.path.splitext(os.path.basename(a.pcap))[0] if a.pcap else a.iface
+    label = source_name(a)
     run_id = a.run_id or f"{a.sensor_id}-{label}-{time.strftime('%H%M%S')}"
     eng = Engine(cfg, run_id=run_id, sensor_id=a.sensor_id, baseline=baseline, learn_seconds=a.learn)
     spool = os.path.join(ROOT, "sensor", f"{a.sensor_id}.spool.sqlite")
     up = Uploader(a.server, a.key, spool).start()
-    meta = {"source": f"replay {os.path.basename(a.pcap)}" if a.pcap else f"live {a.iface}",
+    meta = {"source": f"replay {os.path.basename(a.pcap)}" if a.pcap else f"live {label}",
             "recording": os.path.relpath(a.pcap, ROOT) if a.pcap else None}
 
     stopping = {"flag": False}

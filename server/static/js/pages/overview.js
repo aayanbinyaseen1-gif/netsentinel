@@ -1,32 +1,36 @@
 // Overview: what is happening right now, in one sentence, then the live trace and context.
 /* global Chart */
 import { api, on, state, currentRun } from "../app.js";
-import { $, esc, fmtBits, fmtBytes, fmtNum, fmtTime, fmtValue, throttle, sevDot, detectorBadge, TYPE_NAMES } from "../util.js";
+import { $, esc, fmtBits, fmtBytes, fmtNum, fmtTime, fmtValue, throttle, detectorBadge, TYPE_NAMES } from "../util.js";
 import { C, timeAxis, valueAxis, traceGradient } from "../charts.js";
 import { createMap } from "../map.js";
 
-let chart, map, secs, metric = "bits", alertsCache = [], healthCache = [], ticker = [];
+let chart, map, secs, metric = "bytes", volumeLimit = 1e6, alertsCache = [], healthCache = [], ticker = [];
 
 export async function mount(el) {
   secs = new Map();
   ticker = [];
   el.innerHTML = `
   <div class="page">
-    <div class="headline is-idle" id="hl"><span class="signal"></span>
-      <div><h1 id="hl-text">Waiting for traffic</h1><div class="sub" id="hl-sub"></div></div></div>
+    <section class="headline is-idle" id="hl">
+      <div><span class="tag" id="hl-tag">Waiting</span><h1 id="hl-text">Waiting for traffic</h1>
+        <div class="detail" id="hl-detail"></div><div class="sub" id="hl-sub"></div></div>
+      <a class="btn alarm" id="hl-go" href="#/flows" hidden>Inspect flows</a>
+    </section>
+
+    <div class="readouts" id="readouts"></div>
 
     <div class="grid g-overview-top">
-      <section class="panel">
-        <div class="panel-head"><h2>Traffic</h2><span class="note">last 5 minutes, alerts marked where they fired</span>
-          <div class="end"><div class="seg" role="group" aria-label="Measure">
-            <button data-m="bits" class="is-on">Throughput</button><button data-m="pkts">Packets per second</button></div></div></div>
+      <section class="panel scope-panel">
+        <div class="panel-head"><h2>Traffic</h2><span class="note">last 5 minutes</span>
+          <div class="end"><span class="limit-key" id="limit-key"></span><div class="seg" role="group" aria-label="Measure">
+            <button data-m="bytes" class="is-on">MB per second</button><button data-m="pkts">Packets per second</button></div></div></div>
         <div class="scope"><canvas id="scope" aria-label="Traffic over time"></canvas></div>
-        <div class="readouts" id="readouts"></div>
       </section>
-      <section class="panel">
-        <div class="panel-head"><h2>Alerts</h2><span class="note" id="alert-note"></span>
-          <div class="end"><a href="#/alerts">See all</a></div></div>
+      <section class="panel latest">
+        <div class="panel-head"><h2>Latest alerts</h2><span class="note" id="alert-note"></span></div>
         <ul class="alist" id="alist"></ul>
+        <a class="btn" id="all-alerts" href="#/alerts">View all alerts</a>
       </section>
     </div>
 
@@ -76,7 +80,9 @@ async function refresh() {
   if (!state.runId) {
     $("#hl-text").textContent = "No sessions yet";
     $("#hl-sub").textContent = "Use Start a session to replay a recording or capture live traffic.";
+    $("#hl-tag").textContent = "No session";
     readouts(null);
+    drawChart();
     $("#alist").innerHTML = `<li class="empty"><b>Nothing to show yet</b>Alerts appear here the moment a detector fires.</li>`;
     return;
   }
@@ -85,6 +91,7 @@ async function refresh() {
   for (const s of d.seconds) secs.set(s.sec, s);
   trimSecs();
   alertsCache = d.recent_alerts;
+  volumeLimit = d.volume_limit || volumeLimit;
   healthCache = d.health;
   headline(d);
   drawChart();
@@ -104,37 +111,47 @@ function trimSecs() {
 }
 
 // ---------------- the live sentence ----------------
+// Every number here comes from the alert the detectors raised; this only puts it into words.
 function sentence(a) {
   const d = a.details || {};
   const src = `<b>${esc(a.src)}</b>`;
+  const peak = fmtValue(a.peak, a.unit), limit = fmtValue(a.limit, a.unit);
   switch (a.type) {
     case "connection_burst":
-      if (d.distinct_ports >= 20 && d.distinct_hosts <= 2) return `${src} is scanning ${esc((d.targets || [])[0] || "a host")}: ${fmtNum(a.observed)} ports probed in ${d.window_s} s`;
-      return `${src} is opening connections very fast: ${fmtNum(a.observed)} in ${d.window_s} s`;
+      if (d.distinct_ports >= 20 && d.distinct_hosts <= 2) return [`${src} is scanning ${esc((d.targets || [])[0] || "a host")}`,
+        `Peak of ${peak} in ${d.window_s} s, over the limit of ${limit}`];
+      return [`${src} is opening connections very fast`, `Peak of ${peak} in ${d.window_s} s, over the limit of ${limit}`];
     case "failed_connections":
-      return `${src} keeps failing to connect: ${fmtNum(a.observed)} refused or unanswered attempts in ${d.window_s} s`;
+      return [`${src} keeps failing to connect`, `Peak of ${peak} in ${d.window_s} s (refused or unanswered), over the limit of ${limit}`];
     case "high_volume":
-      return `${src} is sending ${fmtBytes(a.observed)}/s to ${esc(d.top_destination || "one host")}`;
+      return [`${src} is sending very heavy traffic`, `Peak of ${peak}${d.top_destination ? ` to ${esc(d.top_destination)}` : ""}, over the ${limit} limit`];
     default:
-      return `${src} is far outside its normal behaviour: ${esc(TYPE_NAMES[a.type] || a.title).toLowerCase()}, z = ${d.z ?? "?"}`;
+      return [`${src} is far outside its normal behaviour`, `${esc(TYPE_NAMES[a.type] || a.title)}: peak ${peak}, learned limit ${limit}, z = ${esc(d.z ?? "?")}`];
   }
 }
 
 function headline(d) {
   const hl = $("#hl");
   const open = d.recent_alerts.filter((a) => a.active);
+  const openCount = Math.max(d.alert_counts.open || 0, open.length);
   const run = d.run;
+  const go = $("#hl-go");
   hl.classList.toggle("is-alarm", open.length > 0);
   hl.classList.toggle("is-idle", !d.online && open.length === 0);
+  go.hidden = open.length === 0;
   if (open.length) {
     // rule alerts read most plainly, so they lead; then severity, then the newest
     const top = open.sort((a, b) => (b.detector === "rule") - (a.detector === "rule") || (b.severity === "high") - (a.severity === "high") || b.detected_ts - a.detected_ts)[0];
-    $("#hl-text").innerHTML = sentence(top) + (open.length > 1 ? `<span class="muted">, and ${open.length - 1} more open</span>` : "");
+    const [title, detail] = sentence(top);
+    $("#hl-tag").textContent = `${fmtNum(openCount)} alert${openCount > 1 ? "s" : ""} open`;
+    $("#hl-text").innerHTML = title;
+    $("#hl-detail").innerHTML = detail;
+    go.href = `#/flows?q=${encodeURIComponent(top.src)}`;
   } else {
     const hosts = d.talkers.length;
-    $("#hl-text").innerHTML = d.online
-      ? `All quiet. ${fmtNum(hosts)}${hosts >= 8 ? "+" : ""} hosts talking, no open alerts.`
-      : `Session finished. ${fmtNum(d.alert_counts.total || 0)} alerts raised, none open.`;
+    $("#hl-tag").textContent = d.online ? "No open alerts" : "Session finished";
+    $("#hl-text").textContent = d.online ? "All quiet on the network" : `${fmtNum(d.alert_counts.total || 0)} alerts raised, none open`;
+    $("#hl-detail").textContent = d.online ? `${fmtNum(hosts)}${hosts >= 8 ? "+" : ""} hosts talking.` : "";
   }
   const dur = run.last_ts && run.first_ts ? Math.round(run.last_ts - run.first_ts) : 0;
   $("#hl-sub").textContent = `${run.source || run.id}. ${fmtNum(run.packets)} packets and ${fmtBytes(run.bytes)} analysed over ${Math.floor(dur / 60)} min ${dur % 60} s` +
@@ -142,20 +159,32 @@ function headline(d) {
 }
 
 // ---------------- trace ----------------
+// a second is "over the limit" when any single computer sent more than the volume limit in it
+const isOver = (s) => (s.top || []).some((h) => h.bytes > volumeLimit);
+
 function buildChart() {
   const ctx = $("#scope").getContext("2d");
+  const hot = (c) => {
+    const data = c.chart.data.datasets[c.datasetIndex].data;
+    return metric === "bytes" && (data[c.p0DataIndex]?.over || data[c.p1DataIndex]?.over);
+  };
   chart = new Chart(ctx, {
     type: "line",
-    data: { datasets: [{ data: [], borderColor: C.cyan, borderWidth: 1.6, pointRadius: 0, tension: 0.25, fill: true, glow: true,
-      backgroundColor: (c) => (c.chart.chartArea ? traceGradient(c.chart.ctx, c.chart.chartArea) : "transparent") }] },
+    data: { datasets: [{ data: [], borderColor: C.navy, borderWidth: 2, pointRadius: 0, tension: 0, fill: true,
+      backgroundColor: (c) => (c.chart.chartArea ? traceGradient(c.chart.ctx, c.chart.chartArea) : "transparent"),
+      segment: {
+        borderColor: (c) => (hot(c) ? C.red : undefined),
+        backgroundColor: (c) => (hot(c) ? "rgba(179,22,63,0.28)" : undefined),
+      } }] },
     options: {
       parsing: false, normalized: true, interaction: { mode: "nearest", axis: "x", intersect: false },
       animation: { duration: 900, easing: "easeOutQuart" },
       animations: { colors: false, x: false },   // the trace rises into place; points never slide sideways
-      scales: { x: timeAxis(), y: valueAxis((v) => (metric === "bits" ? fmtBits(v) : fmtNum(v))) },
+      scales: { x: timeAxis(), y: valueAxis((v) => (metric === "bytes" ? `${+(v / 1e6).toFixed(2)} MB/s` : fmtNum(v))) },
       plugins: {
-        tooltip: { callbacks: { title: (it) => fmtTime(it[0].parsed.x), label: (it) => (metric === "bits" ? fmtBits(it.parsed.y) : `${fmtNum(it.parsed.y)} packets/s`) } },
+        tooltip: { callbacks: { title: (it) => fmtTime(it[0].parsed.x), label: (it) => (metric === "bytes" ? `${fmtBytes(it.parsed.y)}/s` : `${fmtNum(it.parsed.y)} packets/s`) } },
         markers: { items: [] },
+        limit: { y: null, label: "", color: C.amber },
       },
     },
   });
@@ -164,12 +193,18 @@ function buildChart() {
 let firstDraw = true;
 function drawChart() {
   if (!chart) return;
-  const pts = [...secs.values()].sort((a, b) => a.sec - b.sec).map((s) => ({ x: s.sec, y: metric === "bits" ? s.bytes * 8 : s.pkts }));
+  const bytes = metric === "bytes";
+  const pts = [...secs.values()].sort((a, b) => a.sec - b.sec).map((s) => ({ x: s.sec, y: bytes ? s.bytes : s.pkts, over: isOver(s) }));
   chart.data.datasets[0].data = pts;
   const lo = pts.length ? pts[0].x : 0;
   chart.options.plugins.markers.items = alertsCache.filter((a) => a.detected_ts >= lo).map((a) => ({
-    x: a.detected_ts, color: a.severity === "high" ? C.red : C.amber, label: `${TYPE_NAMES[a.type] || a.title}`,
+    x: a.detected_ts, color: a.severity === "high" ? C.red : C.amber, label: a.detector === "rule" ? TYPE_NAMES[a.type] || a.title : "",
   }));
+  const text = `${fmtBytes(volumeLimit, 0)}/s limit per computer`;
+  chart.options.plugins.limit.y = bytes ? volumeLimit : null;
+  chart.options.plugins.limit.label = text;
+  chart.options.scales.y.suggestedMax = bytes ? volumeLimit * 1.4 : undefined;
+  $("#limit-key").textContent = bytes ? `Dashed line: ${text}` : "";
   chart.update(firstDraw ? undefined : "none");   // the trace draws in once, then updates without motion
   if (pts.length) firstDraw = false;
 }
@@ -192,22 +227,30 @@ function readouts(stats, d) {
   const ctx = readouts.ctx || { flows: {}, alert_counts: {} };
   const activeFlows = stats ? stats.active_flows : run.active_flows;
   const open = ctx.alert_counts.open || 0;
+  const total = ctx.alert_counts.total || 0;
+  const mbit = last ? fmtBits(last.bytes * 8).split(" ") : ["–", ""];
   box.innerHTML = `
-    <div class="readout"><div class="v num">${last ? fmtNum(last.pkts) : "–"}<small>pkt/s</small></div><div class="k">${finished ? "Average packets" : "Packets"}</div></div>
-    <div class="readout"><div class="v num">${last ? fmtBits(last.bytes * 8).replace(/ (\S+)$/, "<small>$1</small>") : "–"}</div><div class="k">${finished ? "Average throughput" : "Throughput"}</div></div>
-    <div class="readout"><div class="v num">${fmtNum(activeFlows ?? 0)}</div><div class="k">Active flows</div></div>
-    <div class="readout"><div class="v num">${fmtNum(ctx.flows.failed || 0)}</div><div class="k">Failed connections</div></div>
-    <div class="readout ${open ? "is-alarm" : ""}"><div class="v num">${fmtNum(open)}<small>of ${fmtNum(ctx.alert_counts.total || 0)}</small></div><div class="k">Open alerts</div></div>`;
+    <div class="readout"><div class="v">${last ? fmtNum(last.pkts) : "–"}<small>pkt/s</small></div><div class="k">${finished ? "Average packets" : "Packets"}</div></div>
+    <div class="readout"><div class="v">${esc(mbit[0])}<small>${esc(mbit[1] || "")}</small></div><div class="k">${finished ? "Average throughput" : "Throughput"}</div></div>
+    <div class="readout"><div class="v">${fmtNum(activeFlows ?? 0)}</div><div class="k">Active flows</div></div>
+    <div class="readout is-failed"><div class="v">${fmtNum(ctx.flows.failed || 0)}</div><div class="k">Failed connections</div></div>
+    <div class="readout${total ? " is-alarm" : ""}">${open
+      ? `<div class="v">${fmtNum(open)}<small>of ${fmtNum(total)}</small></div><div class="k">Open alerts</div>`
+      : `<div class="v">${fmtNum(total)}</div><div class="k">Alerts raised</div>`}</div>`;
 }
 
+let riskByHost = new Map();
 function renderAlerts(d) {
-  const list = d.recent_alerts;
-  $("#alert-note").textContent = d.alert_counts.total ? `${d.alert_counts.rule || 0} rule, ${d.alert_counts.stat || 0} statistical` : "";
+  const list = d.recent_alerts.slice(0, 5);
+  riskByHost = new Map(d.risk.map((r) => [r.host, r.score]));
+  const total = d.alert_counts.total || 0;
+  $("#alert-note").textContent = total ? `${d.alert_counts.rule || 0} rule, ${d.alert_counts.stat || 0} statistical` : "";
+  $("#all-alerts").textContent = total > 1 ? `View all ${fmtNum(total)} alerts` : "View all alerts";
   $("#alist").innerHTML = list.length ? list.map((a) => `
-    <li><a href="#/why/${esc(a.id)}">${sevDot(a.severity, a.active)}
-      <span class="t">${esc(TYPE_NAMES[a.type] || a.title)} <span class="muted" style="font-weight:400">from ${esc(a.src)}</span></span>
-      <span class="when">${a.active ? "active" : fmtTime(a.detected_ts)}</span>
-      <span class="s">${detectorBadge(a.detector)} ${esc(fmtValue(a.peak, a.unit))} at peak, limit ${esc(fmtValue(a.limit, a.unit))}</span></a></li>`).join("")
+    <li><a href="#/why/${esc(a.id)}">
+      <span class="t">${esc(TYPE_NAMES[a.type] || a.title)} ${detectorBadge(a.detector)}</span>
+      <span class="s">${esc(a.src)} · peak ${esc(fmtValue(a.peak, a.unit))}, limit ${esc(fmtValue(a.limit, a.unit))}</span>
+      <span class="when">${riskByHost.has(a.src) ? `<b>Risk ${riskByHost.get(a.src).toFixed(0)}</b>` : ""}${a.active ? '<span class="on">active</span>' : `at ${fmtTime(a.detected_ts)}`}</span></a></li>`).join("")
     : `<li class="empty"><b>No alerts</b>Every alert will appear here with the reason it fired and the packets that prove it.</li>`;
 }
 

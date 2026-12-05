@@ -9,7 +9,7 @@ These events come from the flow table (`sensor/flows.py`):
 
 | Event | When |
 |---|---|
-| **Connection attempt** | A TCP SYN (without ACK) that starts a new flow, or the first packet of a new UDP flow. A retransmitted SYN is the *same* attempt |
+| **Connection attempt** | A TCP SYN (without ACK) that starts a new flow, or the first packet of a new UDP flow. A retransmitted SYN (same sequence number) is the *same* attempt, also when it is sent again after a refusal, as Windows does |
 | **Failed: refused** | The other side answers the SYN with RST, meaning the port is closed |
 | **Failed: no reply** | No SYN-ACK within 3 s, meaning the port is filtered or the host is down |
 | **Failed: unreachable** | The destination answers a UDP packet with ICMP port unreachable (matched using the original header carried inside the ICMP message) |

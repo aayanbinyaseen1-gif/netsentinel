@@ -5,7 +5,7 @@ import { $, esc, fmtDur, fmtTime, pct, fmtNum, ATTACK_NAMES, TYPE_NAMES } from "
 import { C, valueAxis } from "../charts.js";
 
 let charts = [];
-const DETS = [["rule", "Rule-based", C.amber], ["statistical", "Statistical", C.cyan], ["combined", "Both together", C.ink]];
+const DETS = [["rule", "Rule-based", C.amber], ["statistical", "Statistical", C.purple], ["combined", "Both together", C.ink]];
 const TYPES = ["scan", "burst", "brute", "flood"];
 const LEVELS = ["strong", "medium", "low"];
 
@@ -125,8 +125,8 @@ function tile(k, f, sub) {
 function cellStyle(r) {
   if (r == null) return "";
   if (r === 0) return "";
-  const a = 0.14 + 0.5 * r;
-  return `background:rgba(63,224,240,${a.toFixed(2)});color:${r > 0.6 ? "#03222a" : "#d8e7ee"}`;
+  const a = 0.12 + 0.76 * r;
+  return `background:rgba(91,47,214,${a.toFixed(2)});color:${r > 0.55 ? "#ffffff" : "#1c1440"}`;
 }
 
 function matrix(s) {
@@ -147,11 +147,11 @@ function matrix(s) {
 
 function drawSweep(d) {
   if (!d.sweep) { $("#sweep").parentElement.innerHTML = `<p class="muted">Run the evaluation without --quick to compute the trade-off curve.</p>`; return; }
-  const ds = [["rule", C.amber, 1], ["statistical", C.cyan, 3]].map(([det, col, def]) => ({
-    label: det === "rule" ? "Rule-based" : "Statistical", borderColor: col, backgroundColor: col, showLine: true, borderWidth: 1.8, glow: true,
+  const ds = [["rule", C.amber, 1], ["statistical", C.purple, 3]].map(([det, col, def]) => ({
+    label: det === "rule" ? "Rule-based" : "Statistical", borderColor: col, backgroundColor: col, showLine: true, borderWidth: 2,
     pointRadius: d.sweep[det].map((p) => (p.param === def ? 7 : 3.5)),
     pointBorderWidth: d.sweep[det].map((p) => (p.param === def ? 3 : 1)),
-    pointBackgroundColor: d.sweep[det].map((p) => (p.param === def ? "#07131c" : col)),
+    pointBackgroundColor: d.sweep[det].map((p) => (p.param === def ? "#ffffff" : col)),
     data: d.sweep[det].map((p) => ({ x: Math.max(0.01, p.fpr * 100), y: p.detection * 100, label: p.label, fah: p.false_alerts_per_hour, fpr: p.fpr })),
   }));
   charts.push(new Chart($("#sweep").getContext("2d"), {
@@ -173,7 +173,7 @@ function drawDelay(pd) {
   const labels = types.map((t) => `${ATTACK_NAMES[t]} (${pd[t].n})`);
   charts.push(new Chart($("#delay").getContext("2d"), {
     type: "bar",
-    data: { labels, datasets: [["rule", C.amber], ["statistical", C.cyan]].map(([det, col]) => ({
+    data: { labels, datasets: [["rule", C.amber], ["statistical", C.purple]].map(([det, col]) => ({
       label: det === "rule" ? "Rule-based" : "Statistical", backgroundColor: col + "cc", borderRadius: 4, barPercentage: 0.7,
       data: types.map((t) => pd[t][det + "_median"]) })) },
     options: {
@@ -195,8 +195,8 @@ function confusion(cm) {
       return `<tr><th>${esc(r)}</th>${cols.map((c) => {
         const v = cm.matrix[r][c] || 0;
         const share = v / total;
-        const bg = v ? (r === c ? `rgba(91,227,166,${0.2 + 0.6 * share})` : `rgba(255,181,71,${0.2 + 0.6 * share})`) : "rgba(124,151,166,0.07)";
-        return `<td style="background:${bg};color:${v && share > 0.5 ? "#04150e" : "#d8e7ee"}">${v || ""}</td>`;
+        const bg = v ? (r === c ? `rgba(17,115,75,${0.15 + 0.75 * share})` : `rgba(184,80,15,${0.15 + 0.75 * share})`) : "#f3f0f8";
+        return `<td style="background:${bg};color:${v && share > 0.5 ? "#ffffff" : "#1c1440"}">${v || ""}</td>`;
       }).join("")}</tr>`;
     }).join("")}</tbody></table></div>`;
 }

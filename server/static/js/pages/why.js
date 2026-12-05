@@ -50,7 +50,7 @@ async function load(el, id, implicit, live = false) {
         <div class="toolbar" style="justify-content:flex-end">
           ${prev ? `<a class="btn ghost" href="#/why/${esc(prev.id)}" title="Newer alert">Newer</a>` : ""}
           ${next ? `<a class="btn ghost" href="#/why/${esc(next.id)}" title="Older alert">Older</a>` : ""}
-          <a class="btn" href="/api/alerts/${esc(a.id)}/pcap" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download evidence (.pcap)</a>
+          <a class="btn" href="/api/alerts/${esc(a.id)}/pcap" download>Download evidence (.pcap)</a>
         </div>
       </div>
       <div class="because${isStat ? " stat" : ""}" id="because">${esc(a.explanation)}</div>
@@ -58,16 +58,16 @@ async function load(el, id, implicit, live = false) {
     </section>
 
     <div class="grid g-why">
-      <section class="panel">
+      <section class="panel trace-panel">
         <div class="panel-head"><h2>${isStat ? "Value against its learned normal" : "Measurement against the limit"}</h2>
           <span class="note">${esc(metricName(a))}. Ticks along the bottom are the evidence packets.</span></div>
         <div class="trace"><canvas id="trace"></canvas></div>
       </section>
       <div class="side-stack">
         ${truthCard(a)}
-        <section class="panel flat"><div class="panel-head"><h2>Second opinion</h2></div>${corroboration(a)}</section>
-        <section class="panel flat"><div class="panel-head"><h2>Network health at the time</h2></div>${healthCard(a)}</section>
-        <section class="panel flat"><div class="panel-head"><h2>Your verdict</h2><span class="note">feeds the false alarm tracker</span></div>
+        <section class="panel"><div class="panel-head"><h2>Second opinion</h2></div>${corroboration(a)}</section>
+        <section class="panel"><div class="panel-head"><h2>Network health at the time</h2></div>${healthCard(a)}</section>
+        <section class="panel"><div class="panel-head"><h2>Your verdict</h2><span class="note">feeds the false alarm tracker</span></div>
           <div class="toolbar" id="verdict">
             <button class="btn${a.feedback?.verdict === "confirmed" ? " primary" : ""}" data-v="confirmed">Confirm the alert</button>
             <button class="btn${a.feedback?.verdict === "false_alarm" ? " danger" : ""}" data-v="false_alarm">Mark as false alarm</button>
@@ -171,10 +171,10 @@ function buildTrace(a) {
   chart = new Chart($("#trace").getContext("2d"), {
     data: {
       datasets: [
-        { type: "line", label: metricName(a), data: pts, borderColor: C.cyan, borderWidth: 2, pointRadius: 0, stepped: a.type === "high_volume" ? false : "before",
-          glow: true, fill: { target: { value: limit }, above: "rgba(255,77,94,0.22)", below: "rgba(63,224,240,0.05)" } },
+        { type: "line", label: metricName(a), data: pts, borderColor: C.navy, borderWidth: 2, pointRadius: 0, stepped: a.type === "high_volume" ? false : "before",
+          fill: { target: { value: limit }, above: "rgba(179,22,63,0.2)", below: "rgba(91,47,214,0.07)" } },
         { type: "scatter", label: "evidence", data: ev, pointStyle: "line", rotation: 90, radius: 6, hoverRadius: 10,
-          borderColor: ev.length > 60 ? "rgba(255,181,71,0.35)" : "rgba(255,181,71,0.85)", borderWidth: 1, hoverBorderColor: C.amber, hoverBorderWidth: 2 },
+          borderColor: ev.length > 60 ? "rgba(184,80,15,0.4)" : "rgba(184,80,15,0.95)", borderWidth: 1, hoverBorderColor: C.amber, hoverBorderWidth: 2 },
       ],
     },
     options: {
@@ -230,7 +230,7 @@ function renderEvidence(a) {
     <tr data-id="${p.id}"><td class="muted">${i + 1}</td><td class="muted num">+${((p.ts - t0) * 1000).toFixed(1)} ms</td>
       <td><span class="ep">${esc(p.src)}<span class="port">${p.sport ? ":" + p.sport : ""}</span></span></td><td class="arrow">to</td>
       <td><span class="ep">${esc(p.dst)}<span class="port">${p.dport ? ":" + p.dport : ""}</span></span></td>
-      <td class="mono" style="color:${(p.flags || "").includes("R") ? "#ff8f9a" : "inherit"}">${esc(p.flags || p.proto)}</td>
+      <td class="mono" style="color:${(p.flags || "").includes("R") ? "var(--red)" : "inherit"}">${esc(p.flags || p.proto)}</td>
       <td class="r num">${fmtNum(p.length)}</td><td class="mono muted" style="max-width:420px;overflow:hidden;text-overflow:ellipsis">${esc(p.info)}</td></tr>`).join("");
   $$("#ev tr[data-id]").forEach((tr) => tr.addEventListener("click", () => {
     const next = tr.nextElementSibling;

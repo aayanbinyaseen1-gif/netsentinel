@@ -1,5 +1,6 @@
 """Packet sources: live capture (Scapy AsyncSniffer) and saved .pcap files."""
 import queue
+import sys
 import time
 
 from scapy.all import AsyncSniffer, PcapReader, conf
@@ -50,7 +51,13 @@ class LiveCapture:
             self.dropped += 1
 
     def start(self):
-        self.sniffer = AsyncSniffer(iface=self.iface, filter=self.bpf, prn=self._cb, store=False)
+        if sys.platform.startswith("linux") and self.iface == "lo":
+            # Linux shows every loopback packet twice (sent and received). Scapy's two-way
+            # socket drops the "sent" copy, so each packet is counted once.
+            sock = conf.L2socket(iface=self.iface, filter=self.bpf)
+            self.sniffer = AsyncSniffer(opened_socket=sock, prn=self._cb, store=False)
+        else:
+            self.sniffer = AsyncSniffer(iface=self.iface, filter=self.bpf, prn=self._cb, store=False)
         self.sniffer.start()
         time.sleep(0.3)
         if getattr(self.sniffer, "exception", None):

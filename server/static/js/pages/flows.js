@@ -76,7 +76,7 @@ async function openFlow(f) {
   selected = f.id;
   $$("#rows tr").forEach((tr) => tr.classList.toggle("is-selected", tr.dataset.id === f.id));
   const d = openDrawer(`
-    <h2 style="margin:0 0 4px;font-size:22px;font-weight:600">${esc(f.src)}:${f.sport} to ${esc(f.dst)}:${f.dport}</h2>
+    <h2 style="margin:0 90px 4px 0;font-size:22px;font-weight:700">${esc(f.src)}:${f.sport} to ${esc(f.dst)}:${f.dport}</h2>
     <p class="muted" style="margin:0 0 16px">${esc(f.app)} over ${esc(f.proto)}, ${esc(stateName(f))}${f.fail_reason ? ` (${esc(f.fail_reason)})` : ""}</p>
     <dl class="kv" style="margin-bottom:18px">
       <dt>Sent by ${esc(f.src)}</dt><dd>${fmtNum(f.pkts_out)} packets, ${fmtBytes(f.bytes_out)}</dd>
@@ -105,10 +105,10 @@ function ladder(f, pk) {
     const label = `${p.flags ? "[" + p.flags + "] " : ""}${p.payload_len ? p.payload_len + " B" : ""}`.trim() || p.proto;
     return `<g class="msg ${cls}">
       <line x1="${x1}" y1="${y - 8}" x2="${x2}" y2="${y + 8}"/>
-      <path d="M${x2} ${y + 8} L${head} ${y + 2} L${head} ${y + 12} Z" fill="currentColor" style="color:${p.flags.includes("R") ? "#ff4d5e" : fwd ? "#3fe0f0" : "#8fb6c6"}"/>
+      <path d="M${x2} ${y + 8} L${head} ${y + 2} L${head} ${y + 12} Z" fill="currentColor" style="color:${p.flags.includes("R") ? "#b3163f" : fwd ? "#2a1670" : "#8171b5"}"/>
       <text class="flags" x="${(L + R) / 2}" y="${y - 2}" text-anchor="middle">${esc(label)}</text>
       <text class="time" x="${L - 14}" y="${y + 4}" text-anchor="end">+${((p.ts - t0) * 1000).toFixed(1)} ms</text>
-      ${p.evidence ? `<text x="${R + 12}" y="${y + 4}" fill="#ffb547" font-size="11">evidence</text>` : ""}</g>`;
+      ${p.evidence ? `<text x="${R + 12}" y="${y + 4}" fill="#a23808" font-weight="700" font-size="11">evidence</text>` : ""}</g>`;
   }).join("");
   return `<svg class="ladder" viewBox="0 0 ${W} ${H}" role="img" aria-label="Packets exchanged in this flow">
     <text class="host" x="${L}" y="20" text-anchor="middle">${esc(f.src)}</text>
