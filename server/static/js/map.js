@@ -13,11 +13,11 @@ export function createMap(el) {
   let bounds = { w: 600, h: 380 };
   const legend = document.createElement("div");
   legend.className = "legend";
-  legend.innerHTML = `<span><i style="border-color:#3fe0f0"></i>Inside the network</span><span><i style="border-color:#7c97a6"></i>Outside</span>
-    <span><i style="border-color:#ff4d5e;background:rgba(255,77,94,.25)"></i>Raised an alert</span><span>Dashed red: failed connections</span>`;
+  legend.innerHTML = `<span><i style="border-color:#5b2fd6"></i>Inside the network</span><span><i style="border-color:#8d84a8"></i>Outside</span>
+    <span><i style="border-color:#b3163f;background:#ffe0e4"></i>Raised an alert</span><span>Dashed red: failed connections</span>`;
   el.appendChild(legend);
   const tip = document.createElement("div");
-  tip.style.cssText = "position:absolute;pointer-events:none;padding:7px 10px;border-radius:8px;background:rgba(9,23,33,.96);border:1px solid rgba(120,214,240,.25);font-size:12.5px;opacity:0;transition:opacity .12s";
+  tip.className = "tip";
   el.appendChild(tip);
 
   let nodes = [], links = [];
@@ -81,7 +81,7 @@ export function createMap(el) {
         tip.style.left = `${e.clientX - box.left + 14}px`;
         tip.style.top = `${e.clientY - box.top + 10}px`;
         tip.style.opacity = 1;
-        tip.innerHTML = `<b>${esc(d.id)}</b><br>${fmtBytes(d.bytes)} in ${d.flows} flows${d.alerts ? `<br><span style="color:#ff4d5e">${d.alerts} alerts</span>` : ""}<br><span style="color:#7c97a6">Click to see its flows</span>`;
+        tip.innerHTML = `<b>${esc(d.id)}</b><br>${fmtBytes(d.bytes)} in ${d.flows} flows${d.alerts ? `<br><span style="color:#b3163f">${d.alerts} alerts</span>` : ""}<br><span style="color:#55497a">Click to see its flows</span>`;
       })
       .on("mouseleave", () => (tip.style.opacity = 0));
 

@@ -1,15 +1,15 @@
-// Chart.js theme for the instrument look + small plugins (glow, alert markers, limit line).
+// Chart.js theme + small plugins (alert markers, limit line).
 /* global Chart */
 import { fmtTime } from "./util.js";
 
 export const C = {
-  cyan: "#3fe0f0", amber: "#ffb547", red: "#ff4d5e", green: "#5be3a6",
-  ink: "#d8e7ee", muted: "#7c97a6", faint: "#4d6676", grid: "rgba(124,151,166,0.10)",
+  navy: "#2a1670", purple: "#5b2fd6", amber: "#b8500f", red: "#b3163f", green: "#11734b",
+  ink: "#1c1440", muted: "#55497a", faint: "#8d84a8", grid: "#e8e3f2",
 };
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-Chart.defaults.font.family = '"Saira", system-ui, sans-serif';
+Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
 Chart.defaults.font.size = 12;
 Chart.defaults.color = C.muted;
 Chart.defaults.borderColor = C.grid;
@@ -18,30 +18,14 @@ else { Chart.defaults.animation.duration = 500; Chart.defaults.animation.easing 
 // gradients cannot be interpolated between frames, so never animate colours
 Chart.defaults.animations.colors = false;
 Chart.defaults.plugins.legend.display = false;
-Chart.defaults.plugins.tooltip.backgroundColor = "rgba(9,23,33,0.96)";
-Chart.defaults.plugins.tooltip.borderColor = "rgba(120,214,240,0.25)";
+Chart.defaults.plugins.tooltip.backgroundColor = "#ffffff";
+Chart.defaults.plugins.tooltip.borderColor = "#c5b9e0";
 Chart.defaults.plugins.tooltip.borderWidth = 1;
 Chart.defaults.plugins.tooltip.padding = 10;
 Chart.defaults.plugins.tooltip.titleColor = C.ink;
 Chart.defaults.plugins.tooltip.bodyColor = C.ink;
 Chart.defaults.plugins.tooltip.titleFont = { weight: "600" };
 Chart.defaults.maintainAspectRatio = false;
-
-// a soft phosphor glow on datasets that ask for it (dataset.glow = true)
-Chart.register({
-  id: "glow",
-  beforeDatasetDraw(chart, args) {
-    const ds = chart.data.datasets[args.index];
-    if (!ds.glow) return;
-    const ctx = chart.ctx;
-    ctx.save();
-    ctx.shadowColor = typeof ds.borderColor === "string" ? ds.borderColor : C.cyan;
-    ctx.shadowBlur = 10;
-  },
-  afterDatasetDraw(chart, args) {
-    if (chart.data.datasets[args.index].glow) chart.ctx.restore();
-  },
-});
 
 // vertical alert markers: options.plugins.markers = { items: [{x, color, label}] }
 Chart.register({
@@ -51,7 +35,7 @@ Chart.register({
     if (!items || !items.length) return;
     const { ctx, chartArea: a, scales: { x } } = chart;
     ctx.save();
-    ctx.font = '600 11px "Saira", sans-serif';
+    ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
     const rowEnds = [-1e9, -1e9, -1e9, -1e9];   // right edge of the last label in each row
     for (const m of items.slice().sort((p, q) => p.x - q.x)) {
       const px = x.getPixelForValue(m.x);
@@ -64,7 +48,6 @@ Chart.register({
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
       ctx.fillStyle = m.color;
-      ctx.beginPath(); ctx.arc(px, a.top + 8, 4, 0, Math.PI * 2); ctx.fill();
       if (m.label) {
         // put the label in the first row where it does not overlap; skip it if every row is taken
         const tw = ctx.measureText(m.label).width;
@@ -95,7 +78,7 @@ Chart.register({
     ctx.beginPath(); ctx.moveTo(a.left, y); ctx.lineTo(a.right, y); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = opts.color || C.amber;
-    ctx.font = '600 11.5px "Saira", sans-serif';
+    ctx.font = '600 11.5px "Plus Jakarta Sans", sans-serif';
     const tw = ctx.measureText(opts.label).width;
     ctx.fillText(opts.label, a.right - tw - 4, y - 6);
     ctx.restore();
@@ -122,10 +105,10 @@ export function valueAxis(fmt, extra = {}) {
   };
 }
 
-export function traceGradient(ctx, area, color = "63,224,240") {
+export function traceGradient(ctx, area, color = "91,47,214") {
   const g = ctx.createLinearGradient(0, area.top, 0, area.bottom);
-  g.addColorStop(0, `rgba(${color},0.28)`);
-  g.addColorStop(1, `rgba(${color},0)`);
+  g.addColorStop(0, `rgba(${color},0.24)`);
+  g.addColorStop(1, `rgba(${color},0.06)`);
   return g;
 }
 

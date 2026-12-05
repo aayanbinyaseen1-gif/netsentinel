@@ -1,11 +1,15 @@
-"""Live loopback lab: REAL traffic between the lab addresses on lo0 (see setup_lab.sh).
+"""Live loopback lab: REAL traffic between the lab addresses on the loopback interface.
 
-Everything uses ordinary sockets bound to the lab addresses, so the macOS kernel builds
+Everything uses ordinary sockets bound to the lab addresses, so the operating system builds
 and answers every packet: closed ports really reply with RST, a full HTTP exchange really
-happens. Nothing leaves this Mac, and every target address is checked to be in 10.10.0.0/16.
+happens. Nothing leaves this computer, and every target address is checked to be inside the
+lab network (10.10.0.0/16 on macOS, 127.10.0.0/16 on Windows and Linux; see lab/net.py).
 
   python -m lab.live serve                 lab server only (HTTP 8080, sink 5201, UDP sink 9999)
   python -m lab.live run scan              one attack (scan | burst | brute | flood | normal | goodput)
+  python -m lab.live run flood --rate 5    the same with your own speed (--rate, --count, --seconds)
+  python -m lab.live learn                 record normal traffic for the statistical detector
+  python -m lab.live check                 test that packets between the lab addresses are captured
   python -m lab.live demo                  normal traffic with four attacks, about 2.5 minutes
   python -m lab.live experiment            labelled experiment: records, then evaluates both detectors
   python -m lab.live health                speed test under each dummynet condition (asks for sudo)
@@ -19,6 +23,7 @@ import http.server
 import ipaddress
 import json
 import os
+import queue
 import random
 import socket
 import socketserver
@@ -29,23 +34,42 @@ import time
 
 import requests
 
-CLIENT, ATTACKER, SERVER = "10.10.1.2", "10.10.1.66", "10.10.2.2"
-LAB_NET = ipaddress.ip_network("10.10.0.0/16")
+from sensor.config import SensorConfig
+from .net import ATTACKER, BPF, CLIENT, IFACE, NET, SERVER, SETUP_HINT
+
+LAB_NET = ipaddress.ip_network(NET)
 HTTP_PORT, SINK_PORT, UDP_PORT, CLOSED_PORT = 8080, 5201, 9999, 2222
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SERVER_URL = os.environ.get("NS_SERVER", "http://127.0.0.1:5050")
 API_KEY = os.environ.get("NS_API_KEY", "lab-secret-key")
+LAB_BASELINE = os.path.join(ROOT, "results", "lab_baseline.json")
+CONNECT_TIMEOUT = 0.3   # give up before Windows retries a refused connection (about 0.5 s)
 
 
 def in_lab(ip):
     if ipaddress.ip_address(ip) not in LAB_NET:
-        raise SystemExit(f"refusing to send traffic to {ip}: only the loopback lab 10.10.0.0/16 is allowed")
+        raise SystemExit(f"refusing to send traffic to {ip}: only the loopback lab {NET} is allowed")
     return ip
 
 
 def lab_ready():
-    out = subprocess.run(["ifconfig", "lo0"], capture_output=True, text=True).stdout
-    missing = [a for a in (CLIENT, ATTACKER, SERVER) if f"inet {a} " not in out]
+    """Return a list of what is missing before the lab can be used (empty = ready)."""
+    addrs = (CLIENT, ATTACKER, SERVER)
+    if sys.platform == "darwin":
+        out = subprocess.run(["ifconfig", "lo0"], capture_output=True, text=True).stdout
+        return [a for a in addrs if f"inet {a} " not in out]
+    missing = []
+    for a in addrs:
+        try:
+            with socket.socket() as s:
+                s.bind((a, 0))
+        except OSError:
+            missing.append(a)
+    if sys.platform == "win32":
+        import scapy.all  # noqa: F401  (loading it finds the capture driver)
+        from scapy.config import conf
+        if not conf.use_pcap:
+            missing.append("Npcap packet capture driver")
     return missing
 
 
@@ -132,37 +156,45 @@ def normal(seconds, stop=None):
         time.sleep(random.uniform(0.6, 3.0))
 
 
-def scan(ports=range(1, 1025), rate=200.0):
-    """TCP connect scan: closed ports answer RST, open ones complete the handshake."""
-    for p in ports:
-        s = socket.socket()
-        s.bind((ATTACKER, 0))
-        s.settimeout(0.5)
-        s.connect_ex((in_lab(SERVER), p))
+def try_connect(src, port):
+    """One TCP connection attempt. A closed port answers RST, an open one completes the handshake."""
+    s = socket.socket()
+    try:
+        s.bind((src, 0))
+        s.settimeout(CONNECT_TIMEOUT)
+        s.connect_ex((in_lab(SERVER), port))
+    finally:
         s.close()
-        time.sleep(1.0 / rate)
+
+
+def paced(rate, calls):
+    """Start one call every 1/rate seconds, each in its own thread, so that a slow answer
+    (Windows takes longer than macOS to report a refused port) does not slow the attack down."""
+    threads = []
+    t0 = time.time()
+    for i, (fn, args) in enumerate(calls):
+        wait = t0 + i / rate - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        t = threading.Thread(target=fn, args=args)
+        t.start()
+        threads.append(t)
+    [t.join() for t in threads]
+
+
+def scan(ports=range(1, 1025), rate=200.0):
+    """TCP connect scan across many ports."""
+    paced(rate, [(try_connect, (ATTACKER, p)) for p in ports])
 
 
 def burst(n=150, rate=30.0):
     """Connection flood: many complete HTTP requests to the web server."""
-    threads = []
-    for _ in range(n):
-        t = threading.Thread(target=http_get, args=(ATTACKER, "/"))
-        t.start()
-        threads.append(t)
-        time.sleep(1.0 / rate)
-    [t.join() for t in threads]
+    paced(rate, [(http_get, (ATTACKER, "/"))] * n)
 
 
 def brute(n=30, rate=2.0, port=CLOSED_PORT):
     """Repeated failed connections, like a login tool hammering a service that is not there."""
-    for _ in range(n):
-        s = socket.socket()
-        s.bind((ATTACKER, 0))
-        s.settimeout(1.0)
-        s.connect_ex((in_lab(SERVER), port))
-        s.close()
-        time.sleep(1.0 / rate)
+    paced(rate, [(try_connect, (ATTACKER, port))] * n)
 
 
 def flood(bytes_per_s=3_000_000, seconds=12):
@@ -224,21 +256,24 @@ def current_live_run():
 
 
 def report(incident):
+    """Tell the dashboard when the attack ran. Returns False if no live session is open."""
     rid = current_live_run()
-    if rid:
-        try:
-            requests.post(f"{SERVER_URL}/api/labels", json={"run_id": rid, "incidents": [incident]},
-                          headers={"X-API-Key": API_KEY}, timeout=2)
-        except requests.RequestException:
-            pass
+    if not rid:
+        return False
+    try:
+        requests.post(f"{SERVER_URL}/api/labels", json={"run_id": rid, "incidents": [incident]},
+                      headers={"X-API-Key": API_KEY}, timeout=2)
+    except requests.RequestException:
+        return False
+    return True
 
 
-def run_attack(kind):
-    fn, src, label = ATTACKS[kind]
+def run_attack(kind, fn=None):
+    default, src, label = ATTACKS[kind]
     t0 = time.time()
-    fn()
+    (fn or default)()
     inc = {"type": label, "src": src, "target": SERVER, "start": t0, "end": time.time(), "level": "live"}
-    report(inc)
+    inc["reported"] = report(inc)
     return inc
 
 
@@ -253,15 +288,110 @@ def cmd_serve(_a):
         pass
 
 
+def plan_attack(kind, rate=None, count=None, seconds=None):
+    """Turn the command-line choices into (function to run, what is sent, which rule limit applies)."""
+    rc = SensorConfig().rules
+    if kind == "flood":
+        mb, secs = rate or 3.0, seconds or 12
+        return (lambda: flood(int(mb * 1_000_000), secs),
+                f"UDP flood of {mb:g} MB/s for {secs} s",
+                f"more than {rc.volume_limit / 1e6:g} MB/s for {rc.volume_seconds} s in a row")
+    burst_limit = f"more than {rc.burst_limit} connection attempts in {rc.burst_window:g} s"
+    fail_limit = f"more than {rc.fail_limit} failed connections in {rc.fail_window:g} s"
+    if kind == "scan":
+        n, r = count or 1024, rate or 200.0
+        return lambda: scan(range(1, n + 1), r), f"port scan of {n} ports at {r:g} per second", f"{burst_limit}, or {fail_limit}"
+    if kind == "burst":
+        n, r = count or 150, rate or 30.0
+        return lambda: burst(n, r), f"{n} web requests at {r:g} per second", burst_limit
+    n, r = count or 30, rate or 2.0
+    return lambda: brute(n, r), f"{n} connections to a closed port at {r:g} per second", fail_limit
+
+
 def cmd_run(a):
     start_services()
     if a.kind == "normal":
-        normal(a.seconds)
+        normal(a.seconds or 30)
     elif a.kind == "goodput":
-        print(f"uploaded {goodput(a.seconds) / 1e6:.1f} MB")
+        print(f"uploaded {goodput(a.seconds or 30) / 1e6:.1f} MB")
     else:
-        inc = run_attack(a.kind)
-        print(f"{a.kind}: {inc['end'] - inc['start']:.1f} s from {inc['src']}")
+        fn, what, limit = plan_attack(a.kind, a.rate, a.count, a.seconds)
+        print(f"Sending: {what}\n  from {ATTACKER} to {SERVER}\n  rule limit: {limit}", flush=True)
+        inc = run_attack(a.kind, fn)
+        print(f"Finished after {inc['end'] - inc['start']:.1f} s.")
+        if not inc["reported"]:
+            print("Note: no live capture session was found in the dashboard, so nothing recorded this.\n"
+                  "      Start the dashboard, then Start a session > Capture live, and run this again.")
+
+
+def cmd_learn(a):
+    """Capture normal lab traffic and save it as the statistical detector's idea of 'normal'."""
+    from sensor.capture import LiveCapture
+    from sensor.engine import Engine
+
+    start_services()
+    cap = LiveCapture(IFACE, BPF)
+    cap.start()
+    eng = Engine(SensorConfig(), run_id="learn", detectors=("statistical",), learn_seconds=a.seconds,
+                 keep_packets=False)
+    stop = threading.Event()
+    bg = threading.Thread(target=normal, args=(a.seconds + 30, stop), daemon=True)
+    bg.start()
+    print(f"Learning normal traffic for about {a.seconds} s. Do not run attacks now.", flush=True)
+    deadline = time.time() + a.seconds + 20
+    try:
+        while eng.stat.learning and time.time() < deadline:
+            try:
+                eng.process(cap.queue.get(timeout=0.2))
+            except queue.Empty:
+                pass
+            eng.advance(time.time() - 0.5)
+    finally:
+        stop.set()
+        cap.stop()
+    if eng.stat.learning or not eng.total_packets:
+        raise SystemExit("Not enough traffic was captured. Run the capture check first: python -m lab.live check")
+    eng.stat.baseline.source = f"live lab, {a.seconds} s of normal traffic"
+    eng.stat.baseline.save(LAB_BASELINE)
+    print(f"Saved {os.path.relpath(LAB_BASELINE, ROOT)} from {eng.total_packets} packets.")
+
+
+def cmd_check(_a):
+    """Send a little traffic of each kind and confirm that the capture sees it."""
+    from sensor.capture import LiveCapture
+
+    start_services()
+    cap = LiveCapture(IFACE, BPF)
+    try:
+        cap.start()
+    except Exception as e:
+        raise SystemExit(f"FAIL: cannot capture on {IFACE}: {e}\n{SETUP_HINT}")
+    time.sleep(1.0)
+    for port in (2201, 2202, 2203):          # closed ports
+        try_connect(ATTACKER, port)
+    http_get(CLIENT, "/")
+    u = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    u.bind((ATTACKER, 0))
+    u.sendto(b"x" * 200, (in_lab(SERVER), UDP_PORT))
+    u.close()
+    time.sleep(2.0)
+    cap.stop()
+    recs = []
+    while not cap.queue.empty():
+        recs.append(cap.queue.get())
+    closed = [r for r in recs if r.proto == "TCP" and r.dport == 2201 and r.flags == 0x02]
+    refused = [r for r in recs if r.proto == "TCP" and r.sport == 2201 and r.flags & 0x04]
+    web = [r for r in recs if r.proto == "TCP" and r.sport == HTTP_PORT and r.payload_len]
+    udp = [r for r in recs if r.proto == "UDP" and r.dport == UDP_PORT]
+    print(f"Interface {IFACE}, lab network {NET}: captured {len(recs)} packets")
+    print(f"  SYN to a closed port : {len(closed)}  (1 expected)")
+    print(f"  refusal (RST) back   : {len(refused)}  (1 expected)")
+    print(f"  web server replies   : {len(web)}  (at least 1 expected)")
+    print(f"  UDP datagrams        : {len(udp)}  (1 expected)")
+    if len(closed) == 1 and refused and web and len(udp) == 1:
+        print("PASS: the live demo can capture this computer's lab traffic.")
+    else:
+        raise SystemExit("FAIL: the counts differ from what was sent. Copy this output and send it to Claude.")
 
 
 def cmd_demo(_a):
@@ -292,7 +422,7 @@ def cmd_experiment(a):
 
     def capture(name, body):
         path = os.path.join(outdir, f"{name}.pcap")
-        proc = subprocess.Popen([sys.executable, "-m", "sensor", "--iface", "lo0", "--bpf", "net 10.10.0.0/16",
+        proc = subprocess.Popen([sys.executable, "-m", "sensor", "--iface", IFACE, "--bpf", BPF,
                                  "--save-pcap", path, "--sensor-id", "live-lab", "--learn", "1"], cwd=ROOT,
                                 stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
         time.sleep(2.0)
@@ -361,6 +491,8 @@ def cmd_experiment(a):
 
 def cmd_health(a):
     """Speed test under each network condition. Calls impair.sh, which uses sudo."""
+    if sys.platform != "darwin":
+        raise SystemExit("The network-condition experiment uses macOS dummynet. Replay 'demo_health' instead.")
     start_services()
     impair = os.path.join(ROOT, "lab", "impair.sh")
     log = []
@@ -389,7 +521,12 @@ def main():
     sub.add_parser("serve")
     r = sub.add_parser("run")
     r.add_argument("kind", choices=["scan", "burst", "brute", "flood", "normal", "goodput"])
-    r.add_argument("--seconds", type=int, default=30)
+    r.add_argument("--seconds", type=int, help="flood, normal, goodput: how long to send")
+    r.add_argument("--rate", type=float, help="flood: MB per second; scan, burst, brute: attempts per second")
+    r.add_argument("--count", type=int, help="scan: number of ports; burst, brute: number of attempts")
+    ln = sub.add_parser("learn")
+    ln.add_argument("--seconds", type=int, default=90)
+    sub.add_parser("check")
     sub.add_parser("demo")
     sub.add_parser("experiment")
     h = sub.add_parser("health")
@@ -397,8 +534,12 @@ def main():
     a = ap.parse_args()
     missing = lab_ready()
     if missing:
-        raise SystemExit(f"The loopback lab is not set up (missing {', '.join(missing)}). Run ./lab/setup_lab.sh first.")
-    {"serve": cmd_serve, "run": cmd_run, "demo": cmd_demo, "experiment": cmd_experiment, "health": cmd_health}[a.cmd](a)
+        raise SystemExit(f"The loopback lab is not set up (missing {', '.join(missing)}). {SETUP_HINT}")
+    for name in ("rate", "count", "seconds"):
+        value = getattr(a, name, None)
+        if value is not None and value <= 0:
+            ap.error(f"--{name} must be greater than 0")
+    {"serve": cmd_serve, "learn": cmd_learn, "check": cmd_check, "run": cmd_run, "demo": cmd_demo, "experiment": cmd_experiment, "health": cmd_health}[a.cmd](a)
 
 
 if __name__ == "__main__":

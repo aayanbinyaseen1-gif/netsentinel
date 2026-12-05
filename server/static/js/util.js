@@ -105,5 +105,5 @@ export function detectorBadge(det) {
 }
 
 export function sevDot(sev, active) {
-  return `<span class="sev sev-${esc(sev)}${active ? " is-live" : ""}" title="${esc(sev)} severity${active ? ", still active" : ""}"></span>`;
+  return `<span class="sev sev-${esc(sev)}" title="${esc(sev)} severity${active ? ", still active" : ""}">${esc(sev)}</span>`;
 }

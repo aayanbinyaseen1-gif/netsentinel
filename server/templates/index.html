@@ -5,43 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NetSentinel</title>
   <meta name="description" content="Network traffic analyzer with explainable alerts">
-  <link rel="preload" href="/static/vendor/fonts/saira-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/vendor/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/vendor/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/css/app.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2307131c' stroke='%233fe0f0' stroke-width='2'/%3E%3Cpath d='M5 18h6l3-8 4 13 3-7h6' fill='none' stroke='%233fe0f0' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a1670'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial' font-weight='700' font-size='19' fill='%23fff'%3EN%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <div class="shell">
-  <nav class="rail" aria-label="Pages">
-    <div class="brandmark" aria-hidden="true">
-      <svg viewBox="0 0 40 40">
-        <circle cx="20" cy="20" r="17" fill="rgba(63,224,240,0.06)" stroke="#3fe0f0" stroke-width="1.5"/>
-        <path d="M6 22h7l3.5-10 5 17 3.5-9H34" fill="none" stroke="#3fe0f0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <a href="#/overview" data-route="overview">
-      <svg viewBox="0 0 24 24"><path d="M3 13h4l2.5-6 4 11 2.5-5H21"/></svg>Overview</a>
-    <a href="#/flows" data-route="flows">
-      <svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Flows</a>
-    <a href="#/alerts" data-route="alerts">
-      <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8.1-8 9-4.7-.9-8-4.5-8-9V6z"/><path d="M12 8v5M12 16.5v.01"/></svg>Alerts<span class="badge" id="alert-badge" hidden></span></a>
-    <a href="#/why" data-route="why">
-      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"/></svg>Why?</a>
-    <a href="#/results" data-route="results">
-      <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Results</a>
-  </nav>
-
-  <div class="main">
-    <header class="topbar">
-      <div class="wordmark">NetSentinel<span>Traffic analyzer with explainable alerts</span></div>
-      <div class="spacer"></div>
-      <label class="sr" for="run-select" style="position:absolute;left:-9999px">Session</label>
-      <select class="select" id="run-select" title="Which session to show"></select>
-      <span class="pill" id="sensor-pill"><span class="dot"></span><span id="sensor-text">No sensor connected</span></span>
-      <button class="btn" id="session-btn" aria-haspopup="dialog" aria-expanded="false">
-        <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg><span>Start a session</span></button>
-    </header>
-    <main id="page" tabindex="-1"></main>
+  <header class="topbar">
+    <div class="wordmark">Net<b>Sentinel</b></div>
+    <nav class="nav" aria-label="Pages">
+      <a href="#/overview" data-route="overview">Overview</a>
+      <a href="#/flows" data-route="flows">Flows</a>
+      <a href="#/alerts" data-route="alerts">Alerts<span class="badge" id="alert-badge" hidden></span></a>
+      <a href="#/why" data-route="why">Why?</a>
+      <a href="#/results" data-route="results">Results</a>
+    </nav>
+    <button class="btn primary" id="session-btn" aria-haspopup="dialog" aria-expanded="false"><span>Start a session</span></button>
+  </header>
+  <div class="statusbar">
+    <label for="run-select" style="position:absolute;left:-9999px">Session</label>
+    <select class="select" id="run-select" title="Which session to show"></select>
+    <span class="pill" id="sensor-pill"><span id="sensor-text">No sensor connected</span></span>
   </div>
+  <main id="page" tabindex="-1"></main>
 </div>
 
 <div class="popover" id="session-pop" role="dialog" aria-label="Start a session">
@@ -60,8 +47,8 @@
   </div>
   <div data-pane="live" hidden>
     <div class="field"><label for="iface-select">Interface</label><select class="select" id="iface-select"></select></div>
-    <div class="field"><label for="bpf-input">Capture filter (optional)</label><input class="input" id="bpf-input" placeholder="net 10.10.0.0/16"></div>
-    <div class="field"><label for="learn-input">Learn normal traffic first for (seconds, 0 = use the saved synthetic baseline)</label><input class="input" id="learn-input" type="number" min="0" value="60"></div>
+    <div class="field"><label for="bpf-input">Capture filter (optional)</label><input class="input" id="bpf-input"></div>
+    <div class="field"><label for="learn-input">Learn normal traffic first for (seconds, 0 = use the saved baseline)</label><input class="input" id="learn-input" type="number" min="0" value="60"></div>
     <div class="field"><span>Loopback lab traffic <span class="muted" id="lab-state"></span></span>
       <div class="chips" id="lab-actions">
         <button class="chip" data-kind="normal">Normal browsing, 60 s</button><button class="chip" data-kind="scan">Port scan</button>

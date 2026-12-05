@@ -20,6 +20,8 @@ import time
 
 from flask import Flask, Response, abort, jsonify, request, send_file, send_from_directory
 
+from lab import net as labnet
+from sensor.config import RuleConfig
 from .db import DB
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -234,6 +236,7 @@ def create_app(db_path=None, api_key=None, port=5050):
             a.pop("evidence_ids", None)
         return jsonify(run=run, seconds=secs, protocol_mix=mix, talkers=talkers, alert_counts=counts,
                        health=health, flows=flows, recent_alerts=recent, risk=risk_scores(rid, run),
+                       volume_limit=RuleConfig().volume_limit,
                        online=time.time() - (run["last_seen"] or 0) < 5)
 
     def risk_scores(rid, run):
@@ -434,7 +437,10 @@ def create_app(db_path=None, api_key=None, port=5050):
     def sensor_status():
         from sensor.capture import list_interfaces
         st = sensor.status()
-        st["interfaces"] = [i for i in list_interfaces() if i.startswith(("lo", "en", "bridge", "utun"))]
+        others = [i for i in list_interfaces() if i.startswith(("lo", "en", "bridge", "utun")) and i != labnet.IFACE]
+        st["interfaces"] = [labnet.IFACE] + others
+        st["lab"] = {"iface": labnet.IFACE, "bpf": labnet.BPF, "net": labnet.NET,
+                     "baseline_saved": os.path.exists(os.path.join(RESULTS, "lab_baseline.json"))}
         return jsonify(st)
 
     @app.post("/api/sensor/start")
@@ -442,11 +448,15 @@ def create_app(db_path=None, api_key=None, port=5050):
         b = request.get_json(force=True)
         args = []
         if b.get("mode") == "live":
-            args += ["--iface", b.get("iface") or "lo0"]
+            iface = b.get("iface") or labnet.IFACE
+            args += ["--iface", iface]
             if b.get("bpf"):
                 args += ["--bpf", b["bpf"]]
+            saved = os.path.join(RESULTS, "lab_baseline.json")
             if b.get("learn"):
                 args += ["--learn", str(int(b["learn"]))]
+            elif iface == labnet.IFACE and os.path.exists(saved):
+                args += ["--baseline", saved]
         else:
             rec = b.get("recording")
             full = os.path.realpath(os.path.join(ROOT, rec or ""))
@@ -461,7 +471,7 @@ def create_app(db_path=None, api_key=None, port=5050):
         sensor.stop()
         return jsonify(sensor.status())
 
-    # ---------------- live loopback lab (traffic stays on lo0, see lab/live.py) ----------------
+    # ---------------- live loopback lab (traffic stays on this computer, see lab/live.py) ----------------
     lab_procs = []
 
     @app.post("/api/lab/run")
@@ -473,7 +483,7 @@ def create_app(db_path=None, api_key=None, port=5050):
         missing = lab_ready()
         if missing:
             return jsonify(error=f"The loopback lab is not set up (missing {', '.join(missing)}). "
-                                 "Run ./lab/setup_lab.sh in a terminal first."), 409
+                                 f"{labnet.SETUP_HINT}"), 409
         args = [sys.executable, "-m", "lab.live", "run", kind] + (["--seconds", "60"] if kind == "normal" else [])
         lab_procs.append(subprocess.Popen(args, cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         return jsonify(ok=True, kind=kind)
@@ -483,7 +493,7 @@ def create_app(db_path=None, api_key=None, port=5050):
         from lab.live import lab_ready
         missing = lab_ready()
         running = sum(1 for p in lab_procs if p.poll() is None)
-        return jsonify(ready=not missing, missing=missing, running=running)
+        return jsonify(ready=not missing, missing=missing, running=running, hint=labnet.SETUP_HINT)
 
     @app.get("/api/config")
     def config():

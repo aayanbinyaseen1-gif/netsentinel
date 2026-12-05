@@ -85,6 +85,35 @@ already includes, so your own firewall rules are untouched. `off` (also run by
 This runs a 20-second speed test under each condition in turn. Compare the dashboard's
 health panel with `results/live_health_phases.json`.
 
+## Live demo on Windows
+
+No addresses need to be added: every 127.x.x.x address already works, so the lab uses
+127.10.1.2 (client), 127.10.1.66 (attacker) and 127.10.2.2 (server). This traffic never leaves
+the computer.
+
+1. Install [Npcap](https://npcap.com) once. It lets programs capture packets.
+2. Start the dashboard, then in a second terminal in the project folder:
+
+   ```
+   .\attack check      (confirms that capture works)
+   .\attack learn      (once: 90 s of normal traffic for the statistical detector)
+   ```
+
+3. In the dashboard: **Start a session**, **Capture live**, **Loopback (lab)**, **Start sensor**.
+4. Send traffic:
+
+   | Command | What is sent | Rule limit it tests |
+   |---|---|---|
+   | `.\attack burst --count 40 --rate 4` | slow web requests | stays under the burst limit |
+   | `.\attack burst` | 150 requests at 30 per second | more than 50 attempts in 10 s |
+   | `.\attack brute` | 30 connections to a closed port | more than 10 failures in 60 s |
+   | `.\attack flood --rate 0.5` | UDP at 0.5 MB/s | stays under the volume limit |
+   | `.\attack flood` | UDP at 3 MB/s for 12 s | more than 1 MB/s for 5 s |
+   | `.\attack scan` | 1024 ports | burst and failed connections |
+
+All attacks come from one address, so a repeat within a short time extends the same alert, and
+failures are counted over 60 s. Start a new session for a clean slate.
+
 ## Optional: a Linux VM (only if your instructor asks for tc/netem)
 
 The code is unchanged in a VM. With the free UTM app on Apple Silicon:

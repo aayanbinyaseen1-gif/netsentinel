@@ -30,7 +30,8 @@ Read `README.md` first, then `docs/ARCHITECTURE.md` and `docs/DETECTION_LOGIC.md
 - Explain what a command does and wait for the user's approval before running anything with
   `sudo`, `pfctl`, `dnctl`, network-setting changes, file deletion, or system-wide installs.
   `lab/setup_lab.sh`, `lab/teardown_lab.sh` and `lab/impair.sh` all use sudo.
-- All generated or attack traffic stays inside the loopback lab (10.10.0.0/16 on `lo0`).
+- All generated or attack traffic stays inside the loopback lab (10.10.0.0/16 on `lo0` on macOS,
+  127.10.0.0/16 on the loopback interface on Windows and Linux; see `lab/net.py`).
   Never send test traffic to real networks or other machines without explicit approval.
 - Work in small, tested steps. Run the tests before committing.
 - We are students still learning networking and Python: explain important decisions in plain
@@ -51,7 +52,7 @@ Read `README.md` first, then `docs/ARCHITECTURE.md` and `docs/DETECTION_LOGIC.md
 
 ## Platform notes
 
-Developed and tested on macOS (Apple Silicon, Python 3.14). Replaying recordings and the
-dashboard need only Python. The live loopback lab and `impair.sh` are macOS-only
-(they use `lo0` aliases and dummynet). On Windows, live capture would need Npcap and the
-lab scripts would need rewriting; use replayed recordings instead.
+Developed on macOS (Apple Silicon, Python 3.14). On Windows, replaying and the dashboard need
+only Python; live capture needs Npcap, and the lab commands are `attack.bat` (see
+`docs/LAB_SETUP.md`). `impair.sh` and the network-condition experiment remain macOS-only.
+On Windows use `.venv\Scripts\python` where this file says `.venv/bin/python`.

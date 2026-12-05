@@ -51,7 +51,7 @@ async function route() {
   pageSubs = [];
   if (current && current.unmount) current.unmount();
   closeDrawer();
-  $$(".rail a").forEach((a) => a.classList.toggle("is-active", a.dataset.route === r.name));
+  $$(".nav a").forEach((a) => a.classList.toggle("is-active", a.dataset.route === r.name));
   const el = $("#page");
   el.innerHTML = "";
   current = PAGES[r.name];
@@ -140,7 +140,7 @@ function toast(group) {
   t.className = "toast";
   t.href = `#/why/${a.id}`;
   const others = group.length - 1;
-  t.innerHTML = `<span class="sev sev-${esc(a.severity)}"></span><div><div class="t">${esc(TYPE_NAMES[a.type] || a.title)} from ${esc(a.src)}</div>
+  t.innerHTML = `<span class="sev sev-${esc(a.severity)}">${esc(a.severity)}</span><div><div class="t">${esc(TYPE_NAMES[a.type] || a.title)} from ${esc(a.src)}</div>
     <div class="s">${others ? `Plus ${others} more alert${others > 1 ? "s" : ""} for this host. ` : ""}Open the evidence.</div></div>`;
   box.prepend(t);
   while (box.children.length > 4) box.lastChild.remove();
@@ -189,6 +189,8 @@ async function pollSensor() {
 }
 
 let mode = "replay";
+let labInfo = { iface: "", bpf: "", net: "" };
+$("#learn-input").addEventListener("input", (e) => (e.target.dataset.edited = "1"));
 async function fillLauncher() {
   const [recs, s] = await Promise.all([api("/api/recordings", { noRun: true }), api("/api/sensor", { noRun: true })]);
   const groups = { "Demos": [], "Attack runs": [], "Normal traffic": [], "Network health": [], "Other recordings": [] };
@@ -201,13 +203,17 @@ async function fillLauncher() {
   const nice = { demo_mixed: "Office day with four attacks (3 min)", demo_health: "Speed test through five network conditions (2 min)" };
   $("#rec-select").innerHTML = Object.entries(groups).filter(([, v]) => v.length).map(([g, v]) =>
     `<optgroup label="${esc(g)}">${v.map((r) => `<option value="${esc(r.path)}">${esc(nice[r.name] || r.name.replaceAll("_", " "))}${r.incidents.length && !nice[r.name] ? ` (${esc(r.incidents.join(", "))})` : ""}</option>`).join("")}</optgroup>`).join("");
-  const ifs = s.interfaces && s.interfaces.length ? s.interfaces : ["lo0", "en0"];
+  labInfo = s.lab;
+  $("#bpf-input").placeholder = labInfo.bpf;
+  // with a saved "normal", nothing needs to be learned first (unless the user typed a value)
+  if (labInfo.baseline_saved && !$("#learn-input").dataset.edited) $("#learn-input").value = 0;
   try {
     const lab = await api("/api/lab", { noRun: true });
-    $("#lab-state").textContent = lab.ready ? "(only between 10.10.x.x addresses on this Mac)" : "(run ./lab/setup_lab.sh first)";
+    $("#lab-state").textContent = lab.ready ? `(stays inside this computer, ${labInfo.net})` : `(${lab.hint})`;
     $$("#lab-actions .chip").forEach((c) => (c.disabled = !lab.ready));
   } catch (_) { /* server without the lab endpoint */ }
-  $("#iface-select").innerHTML = ifs.map((i) => `<option${i === "lo0" ? " selected" : ""}>${esc(i)}</option>`).join("");
+  $("#iface-select").innerHTML = s.interfaces.map((i) =>
+    `<option value="${esc(i)}"${i === labInfo.iface ? " selected" : ""}>${esc(i === labInfo.iface ? "Loopback (lab)" : i)}</option>`).join("");
 }
 
 function togglePop(open) {
@@ -228,7 +234,7 @@ $$("#session-pop [data-mode]").forEach((b) => b.addEventListener("click", () => 
 $("#start-btn").addEventListener("click", async () => {
   const body = mode === "live"
     ? { mode: "live", iface: $("#iface-select").value,
-        bpf: $("#bpf-input").value.trim() || ($("#iface-select").value === "lo0" ? "net 10.10.0.0/16" : ""),
+        bpf: $("#bpf-input").value.trim() || ($("#iface-select").value === labInfo.iface ? labInfo.bpf : ""),
         learn: +$("#learn-input").value || 0 }
     : { mode: "replay", recording: $("#rec-select").value, speed: +$("#speed-select").value };
   $("#start-btn").disabled = true;

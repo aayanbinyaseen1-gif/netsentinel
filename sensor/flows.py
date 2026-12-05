@@ -17,7 +17,7 @@ from .protocols import flow_app
 class Flow:
     __slots__ = ("id", "key", "proto", "a", "ap", "b", "bp", "start", "last", "pkts_ab", "bytes_ab",
                  "pkts_ba", "bytes_ba", "state", "app", "syn_ts", "synack_ts", "failed", "fail_reason",
-                 "closed_ts", "syn_ids", "packet_ids", "is_attempt")
+                 "closed_ts", "syn_ids", "packet_ids", "is_attempt", "syn_seq")
 
     def __init__(self, fid, key, proto, a, ap, b, bp, ts):
         self.id, self.key, self.proto = fid, key, proto
@@ -26,7 +26,7 @@ class Flow:
         self.pkts_ab = self.bytes_ab = self.pkts_ba = self.bytes_ba = 0
         self.state = "ACTIVE"
         self.app = None
-        self.syn_ts = self.synack_ts = self.closed_ts = None
+        self.syn_ts = self.synack_ts = self.closed_ts = self.syn_seq = None
         self.failed = False
         self.fail_reason = None
         self.syn_ids = []
@@ -75,14 +75,18 @@ class FlowTable:
 
         if proto == "TCP":
             syn_only = (rec.flags & SYN) and not (rec.flags & ACK)
-            # A new SYN on a finished conversation (same ports reused) starts a new flow
-            if f is not None and syn_only and f.state in ("CLOSED", "RESET", "REFUSED", "TIMEOUT") and rec.src == f.a:
+            # A new SYN on a finished conversation (same ports reused) starts a new flow. A SYN with
+            # the SAME sequence number is the old one sent again (Windows retries refused connections).
+            resent = f is not None and f.state in ("REFUSED", "TIMEOUT") and rec.seq == f.syn_seq
+            if (f is not None and syn_only and not resent and rec.src == f.a
+                    and f.state in ("CLOSED", "RESET", "REFUSED", "TIMEOUT")):
                 self._finish(f)
                 f = None
             if f is None:
                 f = self._new(key, rec, ts)
                 if syn_only:
                     f.state, f.syn_ts, f.is_attempt = "SYN_SENT", ts, True
+                    f.syn_seq = rec.seq
                     self._pending_syn[key] = f
                     events.append(("attempt", f, rec))
                 else:
