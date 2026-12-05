@@ -10,3 +10,4 @@ results/cache/
 server/*.sqlite*
 sensor/*.sqlite*
 *.spool.sqlite*
+.claude/settings.local.json
